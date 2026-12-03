@@ -1826,6 +1826,31 @@
   #panel-assign .assign-task-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; }
   #panel-assign .assign-task-wide{ grid-column:1/-1; }
   #panel-assign input[type=file]{ min-width:0; padding:0.55rem; }
+  #panel-assign .assign-task-fields, #panel-assign .task-assignee-picker{ min-width:0; padding:0; border:0; }
+  #panel-assign .assign-task-fields{ margin:0; }
+  #panel-assign .task-assignee-picker{ margin:0 0 1.15rem; }
+  #panel-assign .task-assignee-picker legend{ padding:0; margin-bottom:.4rem; font-size:.9rem; font-weight:600; }
+  #panel-assign .task-assignee-toolbar{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  #panel-assign .task-assignee-toolbar input{
+    flex:1 1 14rem; min-width:0; min-height:44px; padding:.55rem .7rem; border-radius:8px;
+    border:1px solid rgba(124,58,16,.36); background:#fff; color:var(--parchment); font-size:1rem;
+  }
+  #panel-assign .task-assignee-toolbar button{ min-height:44px; }
+  #panel-assign .task-assignee-options{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); align-content:start; gap:.25rem;
+    max-height:14rem; overflow:auto; margin-top:.5rem; padding:.35rem;
+    border:1px solid var(--gold-border); border-radius:8px; background:var(--surface-card);
+  }
+  #panel-assign .task-assignee-option{
+    display:flex; align-items:center; gap:.55rem; min-width:0; min-height:44px; padding:.35rem .5rem; border-radius:6px;
+    font-size:.9rem; line-height:1.35; overflow-wrap:anywhere; cursor:pointer;
+  }
+  #panel-assign .task-assignee-option:hover, #panel-assign .task-assignee-option:has(:checked){ background:var(--night-alt); }
+  #panel-assign .task-assignee-option input{ flex:none; width:1rem; height:1rem; margin:0; accent-color:var(--gold); }
+  #panel-assign .task-assignee-option small{ display:block; color:var(--text-muted); font-size:.82rem; }
+  #panel-assign .task-assignee-picker :focus-visible{ outline:2px solid #9A3412; outline-offset:2px; }
+  #taskAssigneeCount{ margin:.4rem 0 0; color:var(--text-muted); font-size:.9rem; }
+  #panel-assign .task-assignee-options .empty-note{ grid-column:1/-1; margin:0; padding:.6rem; }
   #panel-submissions .task-top{ align-items:flex-start; flex-wrap:wrap; }
   #panel-submissions .task-top h3{ min-width:0; overflow-wrap:anywhere; }
   #panel-submissions .admin-task-meta{ display:flex; flex-wrap:wrap; gap:0.3rem 1rem; margin:0.55rem 0; color:#7C3A10; font-size:0.9rem; overflow-wrap:anywhere; }
@@ -2920,16 +2945,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       <section id="panel-assign" class="dash-panel admin-only">
         <h2>Assign a Task</h2>
         <form id="assignTaskForm" onsubmit="createTask(event)">
+          <fieldset id="assignTaskFields" class="assign-task-fields" aria-label="Task details">
           <div class="assign-task-grid">
-            <div class="field"><label for="taskTitle">Title</label><input type="text" id="taskTitle" maxlength="180" placeholder="e.g. Write MOA for Tech Summit 2026" required></div>
-            <div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee" required><option value="">Select a member</option></select></div>
+            <div class="field assign-task-wide"><label for="taskTitle">Title</label><input type="text" id="taskTitle" maxlength="180" placeholder="e.g. Write MOA for Tech Summit 2026" required></div>
             <div class="field"><label for="taskEvent">Event / partnership</label><input type="text" id="taskEvent" maxlength="180" placeholder="e.g. Tech Summit 2026"></div>
             <div class="field"><label for="taskDue">Due date</label><input type="date" id="taskDue"></div>
+            <fieldset class="assign-task-wide task-assignee-picker" aria-describedby="taskAssigneeCount">
+              <legend>Assign to</legend>
+              <div class="task-assignee-toolbar">
+                <input type="search" id="taskAssigneeSearch" aria-label="Search members to assign" placeholder="Search members">
+                <button type="button" class="btn btn-ghost btn-sm" id="taskAssigneeSelect">Select all</button>
+              </div>
+              <div class="task-assignee-options" id="taskAssigneeList"></div>
+              <p id="taskAssigneeCount" role="status">0 selected</p>
+            </fieldset>
             <div class="field assign-task-wide"><label for="taskDesc">Instructions</label><textarea id="taskDesc" maxlength="20000" placeholder="What needs to be done"></textarea></div>
             <div class="field"><label for="taskMoaRef">Reference MOA (optional)</label><select id="taskMoaRef"><option value="">No reference MOA</option></select></div>
             <div class="field"><label for="taskReferenceLink">Reference link (optional)</label><input type="url" id="taskReferenceLink" maxlength="2048" placeholder="https://"></div>
             <div class="field assign-task-wide"><label for="taskReferenceFile">Reference file (optional)</label><input type="file" id="taskReferenceFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.txt,.csv" aria-describedby="taskReferenceHint"><small id="taskReferenceHint">Up to 500 KB. For larger files, share a link.</small></div>
           </div>
+          </fieldset>
           <button type="submit" class="btn btn-gold" id="assignTaskButton">Assign Task &amp; Notify</button>
           <p class="form-note" id="taskMsg" role="status"></p>
         </form>
@@ -4172,16 +4207,57 @@ window.signInWithGoogle=async()=>{
   window.addMember=async()=>{if(currentProfile?.role!=="admin")return;const email=$("newMemberEmail").value.trim().toLowerCase(),role=$("newMemberRole").value;if(!email||!email.includes("@")){$("addMemberMsg").textContent="Enter a valid email.";return;}const existing=await rosterByEmail(email);if(existing){$("addMemberMsg").textContent="That email is already on the roster.";return;}await setDoc(doc(db,"roster",emailKey(email)),{email,name:"",role,active:true,createdAt:serverTimestamp(),createdBy:currentUser.uid});$("newMemberEmail").value="";$("addMemberMsg").textContent="Roster entry created. The member can now create a password account or use Google.";showToast("Envoy added to the roster.");};
 
   // ---------- Admin tasks ----------
+  const selectedTaskAssignees=new Set();
+  function activeTaskMembers(){return (realtime.members||[]).filter(member=>member.active!==false);}
+  function taskAssigneeCheckboxes(){return [...$("taskAssigneeList").querySelectorAll("input[type=checkbox]")];}
+  function updateTaskAssigneeSelection(){
+    $("taskAssigneeCount").textContent=`${selectedTaskAssignees.size} selected`;
+    const choices=taskAssigneeCheckboxes();
+    const selectButton=$("taskAssigneeSelect");
+    const allChecked=choices.length>0&&choices.every(choice=>choice.checked);
+    const filtered=$("taskAssigneeSearch").value.trim().length>0;
+    selectButton.disabled=!choices.length;
+    selectButton.textContent=`${allChecked?"Clear":"Select"} ${filtered?"matches":"all"}`;
+  }
+  function renderTaskAssignees(){
+    const list=$("taskAssigneeList");
+    const focused=list.contains(document.activeElement)?document.activeElement.value:null;
+    const scrollTop=list.scrollTop;
+    const active=activeTaskMembers();
+    const activeIds=new Set(active.map(member=>member.id));
+    for(const id of selectedTaskAssignees){if(!activeIds.has(id))selectedTaskAssignees.delete(id);}
+    const search=$("taskAssigneeSearch").value.trim().toLowerCase();
+    const matching=active.filter(member=>[member.displayName,member.email].some(value=>String(value||"").toLowerCase().includes(search)));
+    list.innerHTML=matching.length?matching.map(member=>{
+      const name=member.displayName||member.email||"Envoy";
+      return `<label class="task-assignee-option"><input type="checkbox" value="${esc(member.id)}" ${selectedTaskAssignees.has(member.id)?"checked":""}>
+        <span>${esc(name)}${member.displayName&&member.email?`<small>${esc(member.email)}</small>`:""}</span></label>`;
+    }).join(""):`<p class="empty-note">${active.length?"No members match your search.":"No active members available."}</p>`;
+    list.scrollTop=scrollTop;
+    if(focused)taskAssigneeCheckboxes().find(choice=>choice.value===focused)?.focus({preventScroll:true});
+    updateTaskAssigneeSelection();
+  }
+  $("taskAssigneeSearch").addEventListener("input",renderTaskAssignees);
+  $("taskAssigneeList").addEventListener("change",event=>{
+    const choice=event.target;
+    if(choice.type!=="checkbox")return;
+    if(choice.checked)selectedTaskAssignees.add(choice.value);
+    else selectedTaskAssignees.delete(choice.value);
+    updateTaskAssigneeSelection();
+  });
+  $("taskAssigneeSelect").addEventListener("click",()=>{
+    const choices=taskAssigneeCheckboxes();
+    const select=choices.some(choice=>!choice.checked);
+    for(const choice of choices){
+      choice.checked=select;
+      if(select)selectedTaskAssignees.add(choice.value);
+      else selectedTaskAssignees.delete(choice.value);
+    }
+    updateTaskAssigneeSelection();
+  });
   window.renderAssign=()=>{
     if(!isCurrentSession()||currentProfile.role!=="admin")return;
-    const active=(realtime.members||[]).filter(m=>m.active!==false);
-    const assigneeSelect=$("taskAssignee");
-    if(assigneeSelect){
-      const selected=assigneeSelect.value;
-      const options=active.map(m=>`<option value="${esc(m.id)}">${esc(m.displayName||m.email)}${m.displayName&&m.email?` · ${esc(m.email)}`:""}</option>`);
-      assigneeSelect.innerHTML='<option value="">Select a member</option>'+options.join("");
-      if(active.some(m=>m.id===selected))assigneeSelect.value=selected;
-    }
+    renderTaskAssignees();
     populateMoaSelectors();
     updateBadge("assignBadge",0);
     renderSubmissions();
@@ -4191,11 +4267,16 @@ window.signInWithGoogle=async()=>{
   let submissionFilter="review";
   let adminTaskListError=false;
   let latestAssignment;
+  let assignmentEmailQueue=Promise.resolve();
   function resetAdminTaskPanels(){
     adminTaskListError=false;
     submissionFilter="review";
     latestAssignment=undefined;
+    selectedTaskAssignees.clear();
     $("assignTaskForm").reset();
+    $("assignTaskFields").disabled=false;
+    $("taskAssigneeList").replaceChildren();
+    updateTaskAssigneeSelection();
     $("assignTaskButton").disabled=false;
     $("taskMsg").textContent="";
     $("submissionSearch").value="";
@@ -4286,66 +4367,125 @@ window.signInWithGoogle=async()=>{
     if(!isCurrentSession()||currentProfile.role!=="admin"||button.disabled)return;
     const admin=currentUser;
     const title=$("taskTitle").value.trim();
-    const assignedTo=$("taskAssignee").value;
-    const eventName=$("taskEvent").value.trim();
-    const description=$("taskDesc").value.trim();
-    const dueDate=$("taskDue").value;
-    const moaRefId=$("taskMoaRef").value||null;
-    const selectedMember=(realtime.members||[]).find(m=>m.id===assignedTo&&m.active!==false);
-    if(!title||!selectedMember){message.textContent="Add a title and select an active member.";return;}
-    const {name,email}=taskAssignee({assignedTo});
+    const selectedIds=[...selectedTaskAssignees];
+    if(!title||!selectedIds.length){
+      message.textContent="Add a title and select at least one member.";
+      if(!selectedIds.length)$("taskAssigneeSearch").focus();
+      return;
+    }
     const adminName=currentProfile.displayName||admin.email;
+    const task={
+      title,event:$("taskEvent").value.trim(),description:$("taskDesc").value.trim(),dueDate:$("taskDue").value,
+      moaRefId:$("taskMoaRef").value||null
+    };
+    const fields=$("assignTaskFields");
     button.disabled=true;
+    fields.disabled=true;
     const assignment=Symbol();
     latestAssignment=assignment;
-    message.textContent="Assigning task…";
+    const assigned=[];
+    let assignmentError;
+    message.textContent=`Assigning to ${selectedIds.length} ${selectedIds.length===1?"member":"members"}…`;
     try{
       const referenceLink=taskLink($("taskReferenceLink").value);
       const referenceFile=await readTaskFile($("taskReferenceFile").files[0]);
-      if(!isCurrentSession(admin))return;
+      if(referenceLink)task.referenceLink=referenceLink;
+      if(referenceFile)task.referenceFile=referenceFile;
+      // Each task carries its own reference file. Ten pairs fit within Firestore's 10 MiB request limit.
+      const batchSize=10;
+      for(let offset=0;offset<selectedIds.length;offset+=batchSize){
+        if(!isCurrentSession(admin))return;
+        const ids=selectedIds.slice(offset,offset+batchSize);
+        const activeIds=new Set(activeTaskMembers().map(member=>member.id));
+        if(ids.some(id=>!activeIds.has(id)))throw new Error("A selected member is no longer active. Review the selection and try again.");
+        const members=ids.map(id=>({id,...taskAssignee({assignedTo:id})}));
+        await assignTaskBatch(task,members,admin,adminName);
+        if(!isCurrentSession(admin))return;
+        assigned.push(...members);
+        for(const id of ids)selectedTaskAssignees.delete(id);
+        renderTaskAssignees();
+        message.textContent=`Assigned to ${assigned.length} of ${selectedIds.length} selected members…`;
+      }
+    }catch(err){
+      assignmentError=err?.message||"Could not assign the task. Please try again.";
+    }finally{
+      if(latestAssignment===assignment){
+        button.disabled=false;
+        fields.disabled=false;
+      }
+    }
+    if(!isCurrentSession(admin))return;
+    if(!assigned.length){
+      message.textContent=assignmentError;
+      return;
+    }
+    if(!assignmentError){
+      $("assignTaskForm").reset();
+      renderTaskAssignees();
+    }
+    const memberCount=`${assigned.length} ${assigned.length===1?"member":"members"}`;
+    const summary=assignmentError
+      ? `Assigned to ${assigned.length} of ${selectedIds.length} selected members. Remaining active members stay selected. ${assignmentError}`
+      : `Task assigned to ${memberCount} with in-app notifications.`;
+    message.textContent=summary;
+    showToast(`Task assigned to ${memberCount}.`);
+    queueAssignmentEmails(task,assigned,admin,assignment,summary);
+  };
+
+  async function assignTaskBatch(task,members,admin,adminName){
+    const batch=writeBatch(db);
+    for(const member of members){
       const taskRef=doc(collection(db,"tasks"));
-      const batch=writeBatch(db);
       batch.set(taskRef,{
-        title,assignedTo,assignedToEmail:email,assignedToName:name,event:eventName,description,dueDate,moaRefId,
-        ...(referenceLink?{referenceLink}:{}),...(referenceFile?{referenceFile}:{}),
+        ...task,assignedTo:member.id,assignedToEmail:member.email,assignedToName:member.name,
         status:"pending",submission:null,createdBy:admin.uid,createdByName:adminName,createdAt:serverTimestamp()
       });
       batch.set(doc(collection(db,"notifications")),{
-        userId:assignedTo,type:"task_assigned",title:"New task assigned",
-        body:`${adminName} assigned you "${title}"${eventName?` for ${eventName}`:""}.`,
+        userId:member.id,type:"task_assigned",title:"New task assigned",
+        body:`${adminName} assigned you "${task.title}"${task.event?` for ${task.event}`:""}.`,
         taskId:taskRef.id,read:false,createdAt:serverTimestamp()
       });
-      await batch.commit();
-    }catch(err){
-      if(isCurrentSession(admin))message.textContent=err.message||"Could not assign the task. Please try again.";
-      return;
-    }finally{
-      if(latestAssignment===assignment)button.disabled=false;
     }
-    if(!isCurrentSession(admin))return;
-    $("assignTaskForm").reset();
-    message.textContent="Task assigned. The member received an in-app notification.";
-    showToast("Task assigned.");
-    if(email){
-      const result=await sendAssignmentEmail({title,eventName,description,dueDate,name,email});
-      if(isCurrentSession(admin)&&latestAssignment===assignment) message.textContent+=` ${result}`;
-    }
-  };
+    await batch.commit();
+  }
 
-  async function sendAssignmentEmail(task){
-    const {email,name,title,eventName,description,dueDate}=task;
-    const [direct,queued]=await Promise.allSettled([
-      sendTaskEmail(email,name,title,description,dueDate),
-      addDoc(collection(db,"mail"),{
+  function queueAssignmentEmails(task,members,admin,assignment,summary){
+    const recipients=members.filter(member=>member.email);
+    if(!recipients.length)return;
+    $("taskMsg").textContent=`${summary} Sending email notices…`;
+    assignmentEmailQueue=assignmentEmailQueue.then(async()=>{
+      const counts={sent:0,queued:0,failed:0};
+      for(const recipient of recipients){
+        if(!isCurrentSession(admin))return;
+        const result=await sendAssignmentEmail(task,recipient,admin);
+        counts[result]++;
+        // EmailJS accepts one request per second. Keep consecutive assignment sends spaced apart.
+        if(window.emailjs)await new Promise(resolve=>setTimeout(resolve,1000));
+      }
+      const delivery=[counts.sent&&`sent to ${counts.sent}`,counts.queued&&`queued for ${counts.queued}`,counts.failed&&`failed for ${counts.failed}`].filter(Boolean);
+      if(isCurrentSession(admin)&&latestAssignment===assignment)$("taskMsg").textContent=`${summary} Email ${delivery.join(", ")}.`;
+    });
+  }
+
+  async function sendAssignmentEmail(task,recipient,admin){
+    const {email,name}=recipient;
+    const {title,event:eventName,description,dueDate}=task;
+    try{
+      await sendTaskEmail(email,name,title,description,dueDate);
+      return "sent";
+    }catch{
+      if(!isCurrentSession(admin))return "failed";
+    }
+    try{
+      await addDoc(collection(db,"mail"),{
         to:email,
         message:{
           subject:`[TSA External Affairs] Task Assigned: ${title}`,
           html:`<p>Hello ${esc(name)},</p><p>You have been assigned a task for the <strong>External Affairs Committee</strong>.</p><h3>${esc(title)}</h3>${eventName?`<p><strong>Event:</strong> ${esc(eventName)}</p>`:""}${dueDate?`<p><strong>Due date:</strong> ${esc(dueDate)}</p>`:""}<p>${esc(description||"Open the portal for task details.")}</p><p><a href="https://tsa-external-envoys.web.app">Open TSA External Envoys Portal</a></p>`
         }
-      })
-    ]);
-    if(direct.status==="fulfilled")return "Email sent.";
-    return queued.status==="fulfilled"?"Email queued.":"Email could not be sent.";
+      });
+      return "queued";
+    }catch{return "failed";}
   }
 
   async function emailTaskAssignee(button){
