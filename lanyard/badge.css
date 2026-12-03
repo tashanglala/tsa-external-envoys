@@ -1,0 +1,225 @@
+#homepage .cmd-hero:has(#idLanyard) {
+  padding-block: 0;
+}
+
+#homepage .cmd-hero-text {
+  padding-block: 1rem;
+}
+
+#homepage #welcomeName {
+  overflow-wrap: anywhere;
+}
+
+#homepage .cmd-hero .id-lanyard {
+  --lanyard-card: clamp(84px, 10.4vw, 119px);
+  --lanyard-graphite: #25211f;
+  --lanyard-paper: #fffaf4;
+  --lanyard-portrait: #f5e5d6;
+  --lanyard-metal: #a4a6aa;
+  position: relative;
+  inset: auto;
+  align-self: flex-start;
+  flex: none;
+  width: clamp(132px, 20vw, 246px);
+  height: clamp(207px, 23vw, 282px);
+}
+
+.id-lanyard-stage,
+.id-lanyard-static {
+  position: absolute;
+  inset: 0 0 40px;
+}
+
+.id-lanyard-stage {
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.id-lanyard-stage .lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.id-lanyard.has-lanyard-scene .id-lanyard-stage {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.id-lanyard.has-lanyard-scene .id-lanyard-static {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#homepage .id-lanyard .id-lanyard-strap {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: clamp(13px, 1.45vw, 18px);
+  height: 19%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(0deg, transparent 0 1px, #ffffff10 1px 2px), var(--lanyard-graphite);
+  box-shadow: inset 1px 0 #ffffff24, inset -1px 0 #0005;
+}
+
+.id-lanyard-strap::after {
+  content: '';
+  position: absolute;
+  inset: auto -2px -2px;
+  height: 9px;
+  border: 1px solid #77777d;
+  border-radius: 3px;
+  background: linear-gradient(#d3d4d9, var(--lanyard-metal) 50%, #717379);
+}
+
+.id-lanyard .id-lanyard-strap-label {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  color: #f4e6d8;
+  font-size: .46rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#homepage .id-lanyard .id-card {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: var(--lanyard-card);
+  aspect-ratio: 1.6 / 2.25;
+  padding: clamp(14px, 1.7vw, 21px) 0 0;
+  padding-inline: clamp(5px, .76vw, 9px);
+  transform: translateX(-50%);
+  border: 1px solid #c9bcb0;
+  border-bottom: 3px solid #b7430e;
+  border-radius: clamp(6px, .8vw, 10px);
+  background: var(--lanyard-paper);
+  box-shadow: 0 8px 14px #2b120625;
+  color: #2b1206;
+  text-align: left;
+}
+
+.id-card-slot,
+.id-card-ring {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.id-card-slot {
+  top: 6px;
+  width: 23%;
+  height: 4px;
+  border-radius: 4px;
+  background: #292624;
+  box-shadow: inset 0 1px 1px #0009;
+}
+
+.id-card-ring {
+  top: -9px;
+  width: 9px;
+  height: 18px;
+  border: 2px solid var(--lanyard-metal);
+  border-bottom-color: #d3d4d8;
+  border-radius: 45%;
+  box-shadow: 0 0 1px #413e3e, inset 0 0 1px #413e3e;
+}
+
+.id-card-print {
+  overflow: hidden;
+  margin-bottom: clamp(3px, .5vw, 6px);
+  color: #2b1206;
+  white-space: nowrap;
+  font-size: clamp(.44rem, .65vw, .57rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#homepage .id-lanyard .id-card-avatar {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 4px;
+  background: var(--lanyard-portrait);
+  color: #9a3f16;
+  font-size: clamp(1.25rem, 3vw, 2.45rem);
+}
+
+.id-lanyard .id-card-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: grayscale(1);
+}
+
+#homepage .id-lanyard .id-card-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin-top: .29rem;
+  font-size: clamp(.59rem, .92vw, .82rem);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+#homepage .id-lanyard .id-card-role {
+  margin: .24rem 0 .36rem;
+  font-size: clamp(.4rem, .61vw, .53rem);
+  letter-spacing: 0;
+  line-height: 1.05;
+  color: #9e360d;
+}
+
+.id-lanyard-controls {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  color: var(--text-muted);
+  font-size: clamp(.69rem, 1vw, .78rem);
+  white-space: nowrap;
+}
+
+.id-lanyard-controls[hidden] {
+  display: none;
+}
+
+.id-lanyard-flip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .32rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #943a13;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.id-lanyard-flip:focus-visible {
+  outline: 2px solid #943a13;
+  outline-offset: -3px;
+}
+
+@media (max-width: 360px) {
+  #homepage .cmd-hero-top { gap: .4rem; }
+  #homepage .cmd-hero .id-lanyard { width: 112px; }
+}
