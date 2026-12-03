@@ -3,6 +3,7 @@ serviceAccountKey.json
 
 # Local dependency / log noise
 node_modules/
+.firebase/
 firebase-debug.log
 *.log
 
@@ -11,3 +12,7 @@ firebase-debug.log
 Thumbs.db
 .vercel
 .env*
+
+# Local agent settings and personal design references
+/.agents/
+/GEMINI.md

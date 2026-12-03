@@ -82,7 +82,6 @@ function frontArt(profile, portrait, logo) {
     const scale = Math.max(frame.width / portrait.width, frame.height / portrait.height);
     const w = portrait.width * scale;
     const h = portrait.height * scale;
-    ctx.filter = 'grayscale(100%)';
     ctx.drawImage(portrait, frame.x + (frame.width - w) / 2, frame.y + (frame.height - h) * 0.4, w, h);
   } else {
     ctx.textAlign = 'center';

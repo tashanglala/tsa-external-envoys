@@ -159,7 +159,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  filter: grayscale(1);
 }
 
 #homepage .id-lanyard .id-card-name {
