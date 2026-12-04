@@ -1,8 +1,7 @@
 # TSA External Envoys — Firebase Build
 
-This version upgrades the original single-file portal to Firebase-backed authentication,
-shared Firestore data, Cloud Storage MOA files, real-time dashboard updates, in-app
-notifications, and Firebase Trigger Email notifications.
+This version uses Firebase Authentication, shared Firestore data, real-time
+dashboard updates, in-app notifications, and EmailJS messages.
 
 ## What changed
 
@@ -14,7 +13,7 @@ notifications, and Firebase Trigger Email notifications.
 - Firestore:
   - Replaces localStorage for members, tasks, partners, applications, documents, and notifications.
   - Real-time listeners update dashboards without refreshing.
-- Cloud Storage:
+- MOA files in Firestore:
   - Admin-only MOA uploads.
   - Members can view/download MOAs.
   - MOAs have an event, title, type (Reference/Final), notes, and file metadata.
@@ -24,10 +23,11 @@ notifications, and Firebase Trigger Email notifications.
   - Members cannot upload or delete MOAs.
   - Admin can attach a reference MOA to a task.
 - Task workflow:
-  - Admin assigns a task, event, priority, due date, and optional reference MOA.
-  - Member receives an in-app notification.
-  - A document is written to the `mail` collection so Firebase Trigger Email can send the email.
-- Admin/member permissions are enforced by Firestore/Storage rules rather than only by UI.
+  - An admin assigns a task type, instructions, and a deadline to one or more members.
+  - The task can include a separate event, partnership, and supporting references.
+  - Each member receives an in-app notification. The app also attempts a task email through EmailJS.
+  - After a definite EmailJS failure, the app can queue the task email in Firestore.
+- Firestore rules enforce admin and member permissions.
 
 ## Important: Firebase setup
 
@@ -38,13 +38,15 @@ notifications, and Firebase Trigger Email notifications.
    - Authentication > Sign-in method > Email/Password
    - Authentication > Sign-in method > Google
    - Firestore Database
-   - Storage
 5. Deploy the included rules/indexes:
    - `firestore.rules`
    - `firestore.indexes.json`
-   - `storage.rules`
-6. Install the official Firebase Trigger Email extension and configure your SMTP provider.
-   The app writes task email jobs to the `mail` collection.
+6. Connect the sending service in EmailJS. The configured template uses
+   `{{to_email}}` for the recipient, `{{subject}}` for the subject, and
+   `{{message}}` for the body. Media applications also pass `{{reply_to}}`.
+   If using an origin allowlist, include the portal and any local test origin.
+7. To enable the Firestore email fallback, install the official Firebase Trigger
+   Email extension and configure its SMTP provider.
 
 ## First admin
 
@@ -81,7 +83,7 @@ After that, the admin can add member emails from Manage Members.
    - Continue with Google.
 4. Their Firebase UID/profile is stored in `users/{uid}`.
 
-## Trigger Email extension
+## Trigger Email fallback
 
 Install the official `firestore-send-email` extension and configure the SMTP
 connection. The app creates documents such as:
@@ -90,8 +92,8 @@ connection. The app creates documents such as:
 
 with a `to` address and a `message` containing the task notification.
 
-Do not open the `mail` collection to normal members. The included rules only allow
-admins to create mail documents.
+Only admins can create these jobs. A job being queued confirms the Firestore
+write. Check the extension’s delivery status to confirm that the provider handled it.
 
 ## Deploy to Firebase Hosting
 
@@ -110,8 +112,8 @@ The included `firebase.json` serves this directory as the Hosting public folder.
 - Never put a Firebase Admin SDK service-account key in this frontend.
 - The app intentionally uses Firestore, not Realtime Database, because the requested
   shared-data model is implemented with Firestore real-time listeners.
-- The Trigger Email extension requires an SMTP delivery provider configured in Firebase;
-  the frontend cannot send arbitrary email by itself.
+- Firebase Authentication sends password-reset emails independently of EmailJS
+  and the Trigger Email extension.
 
 ## Source UI
 

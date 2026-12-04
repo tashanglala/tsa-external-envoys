@@ -1651,7 +1651,6 @@
     #homepage .topbar .brand-text .t2{ font-size:0.88rem; line-height:1.15; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     #homepage .topbar .nav-actions{ flex:0 0 auto; flex-wrap:nowrap; gap:0.4rem; }
     #homepage .topbar .header-user{ flex-wrap:nowrap; gap:0.4rem; }
-    #homepage .header-user .status-pill, #homepage #roleBadge{ display:none; }
     #homepage .header-user .btn{ padding:0.45rem 0.7rem; font-size:0.78rem; min-height:38px; white-space:nowrap; }
     #homepage .header-user .notif-btn{ padding:0.45rem 0.6rem !important; }
   }
@@ -1822,14 +1821,22 @@
   .toast{ background:#2B1206; color:#FFF1E3; border-color:#2B1206; }
   .media-notice{ background:#FFF1E3; border:1px dashed #E8590C; border-radius:12px; padding:0.75rem 0.9rem; font-size:0.86rem; color:#2B1206; margin:0.2rem 0 1rem; line-height:1.45; }
   .media-check{ color:#2B1206; }
+  .media-fields{ min-width:0; margin:0; padding:0; border:0; }
   .media-fallback{ margin-top:0.9rem; font-size:0.85rem; color:#9A3412; } .media-fallback a{ color:#C2410C; font-weight:700; text-decoration:underline; }
-  #panel-assign .assign-task-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; }
+  #panel-assign .assign-task-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.95rem 1rem; }
   #panel-assign .assign-task-wide{ grid-column:1/-1; }
-  #panel-assign input[type=file]{ min-width:0; padding:0.55rem; }
-  #panel-assign .assign-task-fields, #panel-assign .task-assignee-picker{ min-width:0; padding:0; border:0; }
+  #panel-assign .assign-task-section .field{ margin:0; min-width:0; }
+  #panel-assign .assign-task-grid select, #panel-assign .assign-task-grid input:not([type=checkbox]){ min-height:44px; }
+  #panel-assign .assign-task-grid input[type=file]{ min-width:0; padding:.55rem; }
+  #panel-assign .assign-task-fields{ min-width:0; padding:0; border:0; }
   #panel-assign .assign-task-fields{ margin:0; }
-  #panel-assign .task-assignee-picker{ margin:0 0 1.15rem; }
-  #panel-assign .task-assignee-picker legend{ padding:0; margin-bottom:.4rem; font-size:.9rem; font-weight:600; }
+  #panel-assign .assign-task-section{ padding:.95rem 0 1.2rem; border-bottom:1px solid var(--gold-border); }
+  #panel-assign .assign-task-section h3{ margin:0 0 .9rem; font-size:1.08rem; line-height:1.35; letter-spacing:normal; }
+  #panel-assign .assign-task-section small{ font-weight:400; color:#7C3A10; }
+  #panel-assign .assign-task-help{ margin:.35rem 0 0; font-size:.87rem; color:#7C3A10; }
+  #panel-assign .assign-task-submit{ margin-top:1.1rem; display:flex; align-items:center; flex-wrap:wrap; gap:.4rem 1rem; }
+  #panel-assign .assign-task-submit .btn{ min-height:44px; }
+  #panel-assign .assign-task-submit .form-note{ margin:0; }
   #panel-assign .task-assignee-toolbar{ display:flex; flex-wrap:wrap; gap:.5rem; }
   #panel-assign .task-assignee-toolbar input{
     flex:1 1 14rem; min-width:0; min-height:44px; padding:.55rem .7rem; border-radius:8px;
@@ -1843,13 +1850,14 @@
   }
   #panel-assign .task-assignee-option{
     display:flex; align-items:center; gap:.55rem; min-width:0; min-height:44px; padding:.35rem .5rem; border-radius:6px;
-    font-size:.9rem; line-height:1.35; overflow-wrap:anywhere; cursor:pointer;
+    font-size:.95rem; line-height:1.35; overflow-wrap:anywhere; cursor:pointer;
   }
   #panel-assign .task-assignee-option:hover, #panel-assign .task-assignee-option:has(:checked){ background:var(--night-alt); }
   #panel-assign .task-assignee-option input{ flex:none; width:1rem; height:1rem; margin:0; accent-color:var(--gold); }
   #panel-assign .task-assignee-option small{ display:block; color:var(--text-muted); font-size:.82rem; }
-  #panel-assign .task-assignee-picker :focus-visible{ outline:2px solid #9A3412; outline-offset:2px; }
-  #taskAssigneeCount{ margin:.4rem 0 0; color:var(--text-muted); font-size:.9rem; }
+  #panel-assign .task-assignee-field :focus-visible{ outline:2px solid #9A3412; outline-offset:2px; }
+  #taskAssigneeCount{ margin:.65rem 0 0; color:var(--text-muted); font-size:.95rem; font-weight:700; }
+  #taskAssigneeNames{ margin:.2rem 0 0; max-height:6.25rem; overflow:auto; overflow-wrap:anywhere; color:#7C3A10; font-size:.88rem; }
   #panel-assign .task-assignee-options .empty-note{ grid-column:1/-1; margin:0; padding:.6rem; }
   #panel-submissions .task-top{ align-items:flex-start; flex-wrap:wrap; }
   #panel-submissions .task-top h3{ min-width:0; overflow-wrap:anywhere; }
@@ -1862,6 +1870,7 @@
   .admin-task-review [role=alert]:empty{ display:none; }
   @media (max-width:640px){
     #panel-assign .assign-task-grid{ grid-template-columns:minmax(0,1fr); }
+    #panel-assign .assign-task-grid :is(input,select,textarea), #panel-assign .task-assignee-toolbar input{ font-size:1rem; }
   }
   @media (max-width:780px){
     #homepage .dash-tabs{ background:rgba(255,248,240,0.97) !important; border-top:1px solid rgba(232,89,12,0.35); box-shadow:0 -8px 22px rgba(232,89,12,0.14) !important; }
@@ -1891,11 +1900,32 @@ select option:checked, select option:hover{background-color:#FFE9D6 !important;c
 #homepage .profile-card-info .email{color:#7C3A10}
 
 /* My Tasks and the shared task dialog */
+#panel-tasks .task-summary{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1rem 0;
+}
+.task-summary > div{
+  min-width:0; padding:.6rem .9rem; border:1px solid var(--gold-border);
+  border-radius:10px; background:var(--surface-card);
+}
+.task-summary dt{color:var(--text-muted); font-size:.85rem; font-weight:650; line-height:1.35;}
+.task-summary dd{
+  margin:.1rem 0 0; color:var(--parchment); font-size:1.65rem; font-weight:800;
+  line-height:1.15; font-variant-numeric:tabular-nums;
+}
+.task-summary .task-summary-overdue{border-inline-start:3px solid #BB4229;}
+.task-summary .task-summary-overdue dd{color:#982F1B;}
+.task-summary .task-summary-submitted{border-inline-start:3px solid #44734C;}
+.task-summary .task-summary-submitted dd{color:#305D37;}
 #panel-tasks .task-list-views{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem;}
 #panel-tasks .task-list-views .filter-chip{min-height:44px;}
+#panel-tasks .task-list-views .filter-chip[hidden], #panel-tasks .task-reset-filters[hidden]{display:none;}
+#panel-tasks .task-list-surface{
+  margin-top:.75rem; padding:.95rem; border:1px solid var(--gold-border);
+  border-radius:12px; background:var(--surface-card);
+}
 #panel-tasks .task-toolbar{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(9rem,.56fr) minmax(15rem,.72fr);
-  align-items:end; gap:.75rem; margin:1rem 0 .65rem;
+  display:grid; grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.9fr)) minmax(0,1.18fr);
+  align-items:end; gap:.65rem;
 }
 .task-toolbar label{display:block; margin-bottom:.25rem; font-size:.875rem; font-weight:700; color:var(--parchment);}
 .task-toolbar input, .task-toolbar select{
@@ -1905,29 +1935,44 @@ select option:checked, select option:hover{background-color:#FFE9D6 !important;c
 .task-search-input{position:relative;}
 .task-search-input svg{position:absolute; left:.7rem; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none;}
 .task-search-input input{padding-left:2.15rem;}
-#taskResultCount{color:var(--text-muted); font-size:.9rem; margin:.65rem 0 .7rem; font-variant-numeric:tabular-nums;}
-.my-task-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap:.8rem;}
-.my-task-card{
-  display:grid; grid-template-rows:auto 1fr auto; align-items:start; gap:.6rem; padding:.88rem;
-  border:1px solid var(--gold-border); border-radius:12px; background:var(--surface-card);
-  box-shadow:0 2px 7px rgba(43,18,6,.06); transition:border-color .18s, box-shadow .18s;
+.task-list-meta{
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  min-height:2.9rem; margin-top:.35rem;
 }
-.my-task-card:hover, .my-task-card:focus-within{border-color:#E8590C; box-shadow:0 5px 14px rgba(43,18,6,.09);}
-.my-task-card-header{display:flex; align-items:flex-start; justify-content:space-between; gap:.55rem;}
-#homepage .my-task-card h3{margin:0; font-size:1.125rem; line-height:1.3; letter-spacing:normal; overflow-wrap:anywhere;}
+#taskResultCount{color:var(--text-muted); font-size:.9rem; margin:0; font-variant-numeric:tabular-nums;}
+#panel-tasks .task-reset-filters{min-height:44px; padding-inline:.6rem; white-space:nowrap;}
+.my-task-row{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:.65rem 1rem; padding:.65rem 0; border-top:1px solid var(--gold-border);
+}
+.my-task-row-heading{display:flex; flex-wrap:wrap; align-items:center; gap:.28rem .55rem;}
+#homepage .my-task-row h3{margin:0; font-size:1.05rem; line-height:1.35; letter-spacing:normal; overflow-wrap:anywhere;}
+.my-task-row-meta{display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .75rem; margin-top:.3rem; color:var(--text-muted); font-size:.9rem;}
+.my-task-row-meta time{display:inline-flex; align-items:center; gap:.3rem;}
+.my-task-row-meta time[data-overdue]{color:#982F1B; font-weight:650;}
+.my-task-row-meta svg{margin:0 !important;}
+.my-task-row .btn{min-height:44px; padding:.42rem .76rem; white-space:nowrap;}
+.my-task-list .empty-note{margin:0; padding:1.05rem .8rem; border-top:1px solid var(--gold-border);}
 .task-state{
   display:inline-flex; flex:none; align-items:center; padding:.17rem .48rem; border:1px solid #E7B394;
   border-radius:99px; background:#FFF1E3; color:#86360D; font-size:.77rem; font-weight:750; line-height:1.45; white-space:nowrap;
 }
-.task-state[data-status="submitted"]{background:#FFEDD7; border-color:#DCA36C; color:#7B3907;}
+.task-state[data-status="submitted"]{background:#EDF4FD; border-color:#B9CCDF; color:#2E5077;}
+.task-state[data-status="overdue"],
 .task-state[data-status="revision_required"]{background:#FFE5DC; border-color:#DA917B; color:#932C14;}
-.task-state[data-status="approved"]{background:#F5EEE9; border-color:#C5ADA0; color:#492719;}
+.task-state[data-status="approved"], .task-state[data-status="completed"]{background:#EDF7EB; border-color:#A9CCA5; color:#345D30;}
+.task-state[data-status="cancelled"]{background:#F5EEE9; border-color:#C5ADA0; color:#492719;}
 .task-context{display:flex; flex-wrap:wrap; gap:.24rem .9rem; color:var(--text-muted); font-size:.9rem; line-height:1.45;}
-.my-task-card .task-context{display:grid;}
 .task-context span{display:flex; align-items:flex-start; gap:.34rem; overflow-wrap:anywhere; min-width:0;}
 .task-context svg{flex:none; margin:2px 0 0 !important;}
-.my-task-card .btn{justify-self:end; min-height:44px; padding:.42rem .76rem;}
-.my-task-grid .empty-note{grid-column:1/-1; margin:0; padding:1.05rem; border:1px dashed var(--gold-border-strong); background:var(--night);}
+.task-detail-meta{
+  display:flex; flex-wrap:wrap; gap:.45rem 1rem; min-width:0; margin:0;
+  color:var(--text-muted); font-size:.875rem; overflow-wrap:anywhere;
+}
+.task-detail-meta:empty{display:none;}
+.task-detail-meta div{min-width:0;}
+.task-detail-meta dt{font-size:.8rem; font-weight:650;}
+.task-detail-meta dd{margin:0; color:var(--parchment);}
 
 .task-dialog{
   position:fixed; inset:0; margin:auto; width:min(44rem,calc(100% - 2rem));
@@ -1982,7 +2027,9 @@ body:has(.task-dialog[open]){overflow:hidden;}
 .task-file-field input::file-selector-button{color:var(--parchment); background:#FFF1E3; border:1px solid var(--gold-border-strong); border-radius:6px; padding:.45rem .6rem; margin-right:.5rem; font:inherit; cursor:pointer;}
 .task-file-preview{display:flex; align-items:flex-start; flex-direction:column; gap:.25rem; margin-top:.35rem; overflow-wrap:anywhere;}
 .task-file-preview img{display:block; max-height:8rem; max-width:100%; object-fit:contain; border-radius:6px;}
-.task-dialog-feedback time{display:block; margin-top:.23rem;}
+.task-dialog-feedback .task-latest-update{border-inline-start:3px solid #D94608;}
+.task-update-latest{color:#8A3310; font-size:.8rem; font-weight:700;}
+.task-dialog-feedback .task-file-link{margin-top:.5rem; min-height:44px;}
 .task-dialog-footer{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.5rem; border-top:1px solid var(--gold-border);}
 .task-dialog-footer .btn{min-height:44px; border-radius:8px; font-size:.9rem; padding:.5rem .8rem;}
 .task-dialog-footer .btn-ghost{color:var(--parchment); border-color:var(--gold-border-strong);}
@@ -1991,19 +2038,24 @@ body:has(.task-dialog[open]){overflow:hidden;}
 .task-dialog-message:empty{display:none;}
 .task-dialog [hidden]{display:none !important;}
 #panel-tasks :focus-visible, .task-dialog :focus-visible{outline:2px solid #9A3412; outline-offset:3px;}
-@media(max-width:980px){
-  #panel-tasks .task-toolbar{grid-template-columns:minmax(0,1fr) minmax(15rem,1.3fr);}
-  .task-toolbar-search{grid-column:1/-1;}
+@media(max-width:1050px){
+  #panel-tasks .task-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:480px){
-  #panel-tasks .task-toolbar{grid-template-columns:minmax(0,1fr); gap:.5rem;}
+  #panel-tasks .task-toolbar{gap:.5rem;}
+  .task-toolbar-search, .task-toolbar-sort{grid-column:1/-1;}
+  #panel-tasks .task-summary{gap:.4rem;}
+  .task-summary > div{padding:.55rem .5rem;}
+  #panel-tasks .task-list-surface{padding:.7rem;}
+  .my-task-row{grid-template-columns:minmax(0,1fr); gap:.35rem;}
+  .my-task-row .btn{justify-self:start;}
   .task-dialog{width:calc(100% - 1rem); max-height:calc(100dvh - 1rem);}
   .task-dialog-header, .task-dialog-footer{padding:.65rem .8rem;}
   .task-dialog-body{padding-inline:.8rem;}
   .task-dialog .field input,.task-dialog .field textarea{font-size:1rem;}
 }
 @media(prefers-reduced-motion:reduce){
-  .my-task-card, .task-dialog[open], .task-dialog .field input, .task-dialog .field textarea{transition:none; animation:none;}
+  .task-dialog[open], .task-dialog .field input, .task-dialog .field textarea{transition:none; animation:none;}
 }
 
 /* MOA Library document rows */
@@ -2023,6 +2075,107 @@ body:has(.task-dialog[open]){overflow:hidden;}
   #panel-documents .document-card{grid-template-columns:auto minmax(0,1fr); align-items:start; gap:.65rem;}
   #panel-documents .doc-actions{grid-column:1/-1; justify-content:flex-start;}
   #panel-documents .doc-actions .btn{flex:1 1 auto;}
+}
+
+#homepage > .topbar{z-index:40;}
+#homepage .header-user{display:flex; align-items:center; gap:.5rem;}
+#homepage .account-control{position:relative; flex:none;}
+#homepage .header-user .account-toggle{
+  display:inline-flex; align-items:center; justify-content:center; gap:.42rem;
+  min-height:44px; min-width:44px; padding:.3rem .45rem;
+}
+#homepage .header-user .notif-btn{min-width:44px; min-height:44px;}
+.account-avatar{
+  flex:none; display:grid; place-items:center; width:30px; height:30px; overflow:hidden;
+  border-radius:50%; background:#FFE3CC; color:#7C3A10; font-weight:750; font-size:.78rem;
+}
+.account-avatar img{display:block; width:100%; height:100%; object-fit:cover;}
+.account-toggle svg{width:13px; height:13px; flex:none; transition:transform .16s ease;}
+#homepage .header-user .account-toggle[aria-expanded="true"]{
+  border-color:var(--gold-border-strong); background:var(--night-alt);
+}
+.account-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+.account-menu{
+  position:absolute; top:calc(100% + .55rem); right:0; z-index:2;
+  width:min(19rem, calc(100vw - 1.5rem)); padding:.4rem; border:1px solid var(--gold-border);
+  max-height:calc(100dvh - var(--topbar-h, 65px) - 1rem); overflow-y:auto;
+  border-radius:16px; background:var(--surface-card); color:var(--parchment);
+  box-shadow:0 16px 36px rgba(43,18,6,.14), 0 2px 6px rgba(43,18,6,.05);
+}
+.account-menu-identity{
+  display:flex; align-items:center; gap:.7rem; padding:.75rem;
+  background:var(--night); border-radius:11px;
+}
+.account-menu-identity .account-avatar{width:42px; height:42px; font-size:.9rem;}
+.account-menu-info{min-width:0; overflow-wrap:anywhere;}
+.account-menu-identity strong,.account-menu-identity small{display:block;}
+.account-menu-identity strong{font-size:.95rem; line-height:1.3;}
+.account-menu-identity small{margin-top:.2rem; color:var(--text-muted); font-size:.81rem; line-height:1.4;}
+.account-menu-actions{display:grid; gap:.1rem; padding-top:.35rem;}
+.account-menu button{
+  display:flex; align-items:center; gap:.65rem; width:100%; min-height:44px;
+  border:0; border-radius:9px; padding:.5rem .75rem; background:transparent; color:inherit;
+  text-align:left; font-size:.9rem; font-weight:600;
+  transition:background-color .16s ease;
+}
+.account-menu button svg{flex:none; width:17px; height:17px; color:var(--text-muted);}
+.account-menu button:hover{background:var(--night-alt);}
+.account-menu button:focus-visible{outline:2px solid var(--gold-dark); outline-offset:-2px;}
+.account-menu .account-menu-signout,.account-menu .account-menu-signout svg{color:#9D2D15;}
+#notificationPanel{top:calc(var(--topbar-h, 65px) + .55rem);}
+#notificationPanel .notification-item{
+  display:block; width:100%; border:0; border-bottom:1px solid #F4DFD2; border-left:3px solid #E8590C;
+  background:#fff; text-align:left; white-space:normal; overflow-wrap:anywhere;
+}
+#notificationPanel .notification-item:hover,#notificationPanel .notification-item:focus-visible{background:#FFF1E3;}
+#notificationPanel .notification-item time{color:#7C3A10;}
+.field-error{
+  margin:.35rem 0 0; color:#A32117; font-size:.85rem; line-height:1.4; font-weight:500;
+}
+#homepage .field [aria-invalid="true"],.scroll-modal .field [aria-invalid="true"],
+.task-dialog .field [aria-invalid="true"]{border-color:#B42318;}
+#actionConfirmDialog{
+  width:min(28rem, calc(100% - 2rem)); border-color:var(--gold-border); border-radius:20px;
+  background:var(--surface-card); box-shadow:0 22px 64px rgba(43,18,6,.24);
+}
+#actionConfirmDialog[open]{grid-template-rows:minmax(0,1fr) auto;}
+#actionConfirmDialog::backdrop{background:rgba(43,18,6,.44);}
+.action-confirm-body{min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:1.45rem 1.45rem 0;}
+.action-confirm-head{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:.85rem;}
+.action-confirm-icon{
+  display:grid; place-items:center; width:44px; height:44px; border-radius:12px;
+  background:var(--night-alt); color:var(--gold-dark);
+}
+.action-confirm-icon svg{width:21px; height:21px;}
+.action-confirm-icon [data-logout-icon], #actionConfirmDialog[data-action="logout"] .action-confirm-icon [data-confirm-icon]{display:none;}
+#actionConfirmDialog[data-action="logout"] .action-confirm-icon [data-logout-icon]{display:block;}
+#actionConfirmDialog h2{font-size:1.3rem; line-height:1.25; letter-spacing:-.018em; font-weight:750;}
+.action-confirm-copy{
+  margin:.35rem 0 0; color:var(--text-muted);
+  font-size:.94rem; line-height:1.5; overflow-wrap:anywhere;
+}
+.action-confirm-details{
+  display:grid; gap:.55rem; margin:1rem 0 0; padding:.8rem .9rem;
+  border-radius:10px; background:var(--night);
+  font-size:.88rem; line-height:1.45;
+}
+.action-confirm-details div{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:.65rem;}
+.action-confirm-details dt{color:var(--text-muted); font-weight:600; overflow-wrap:anywhere;}
+.action-confirm-details dd{min-width:0; margin:0; overflow-wrap:anywhere;}
+.action-confirm-actions{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.55rem; padding:1.2rem 1.45rem 1.45rem;}
+.action-confirm-actions .btn{
+  min-height:44px; min-width:5.2rem; border-radius:10px; padding:.55rem .95rem;
+  font:600 .9rem/1.25 'Inter', system-ui, sans-serif; letter-spacing:normal;
+  transition:background-color .16s ease, border-color .16s ease;
+}
+.action-confirm-actions .btn-ghost{border-color:var(--gold-border); color:var(--parchment); background:var(--surface-card);}
+.action-confirm-actions .btn-ghost:hover{border-color:var(--gold-border-strong); background:var(--night); box-shadow:none;}
+#actionConfirmButton{background:var(--gold); color:var(--ink); box-shadow:none;}
+#actionConfirmButton:hover{background:#FF8C40; transform:none;}
+@media(max-width:480px){
+  .action-confirm-body{padding:1.1rem 1.1rem 0;}
+  .action-confirm-actions{padding:1rem 1.1rem 1.1rem;}
+  .action-confirm-actions .btn{flex:1 1 7rem;}
 }
 </style>
 <link rel="stylesheet" href="./lanyard/badge.css">
@@ -2314,7 +2467,7 @@ const Words=({t,hl})=>t.split(' ').map((w,i)=>html`<span className=&quot;w&quot;
 function Nav({s}){
   return html`<nav className=${s>20?'s':''}><div className=&quot;wrap nv&quot;>
     <a href=&quot;#top&quot; className=&quot;logo&quot;><i className=&quot;lg&quot; aria-hidden=&quot;true&quot;></i><span><small>Bicol University · Polangui</small>TSA External</span></a>
-    <div className=&quot;links&quot;><a href=&quot;#what&quot;>What we do</a><a href=&quot;#how&quot;>How we work</a><a href=&quot;#media&quot;>Media partners</a><a href=&quot;#team&quot;>Committee</a><a href=&quot;#faq&quot;>Join</a></div>
+    <div className=&quot;links&quot;><a href=&quot;#what&quot;>What we do</a><a href=&quot;#how&quot;>How we work</a><a href=&quot;#media&quot;>Media partners</a><a href=&quot;#team&quot;>Committee</a></div>
     <div className=&quot;act&quot;><button className=&quot;btn g&quot; onClick=${()=>go('login')}>Member Login</button><button className=&quot;btn p&quot; onClick=${()=>go('media')}>Media Partner</button></div>
   </div></nav>`;
 }
@@ -2501,7 +2654,7 @@ function App(){
   return html`<div>
     <${Sky}/><div className=&quot;prog&quot; style=${{transform:`scaleX(${Math.min(1,y/max)})`}}></div>
     <${Nav} s=${y}/><${Hero} y=${y}/><${Marquee}/><${What}/><${How} y=${y}/><${Media}/><${Team}/><${Faq}/><${Cta}/>
-    <footer><div className=&quot;wrap&quot;><span><b>TechSystems Association</b> · External Affairs Committee</span><span>Bicol University Polangui</span><div className='credit'>Website created by<div className='crew'><span><b>Natasha Nicole E. Remoto</b><small>Full Stack Developer</small></span><span><b>Angel Baldonado</b><small>Front-End Developer</small></span><span><b>Francheska Jean Precioso</b><small>Back-End Developer</small></span></div></div></div></footer>
+    <footer><div className=&quot;wrap&quot;><span><b>TechSystems Association</b> · External Affairs Committee</span><span>Bicol University Polangui</span><div className='credit'>Website created by<div className='crew'><span><b>Natasha Nicole E. Remoto</b><small>Full Stack Developer</small></span><span><b>Angel Baldonado</b><small>QA and Tester</small></span><span><b>Francheska Jean Precioso</b><small>Back-End Developer</small></span></div></div></div></footer>
     <div className=${'toast'+(t?' on':'')} role=&quot;status&quot;>${t}</div>
   </div>`;
 }
@@ -2774,9 +2927,29 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     </div>
     <div class="nav-actions">
       <div class="header-user">
-        <button class="btn btn-ghost notif-btn" onclick="toggleNotifications()" aria-label="Notifications"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-count" id="notifCount" style="display:none">0</span></button>
-        <span class="status-pill" id="roleBadge"></span>
-        <button class="btn btn-ghost" onclick="logout()">Log Out</button>
+        <button type="button" class="btn btn-ghost notif-btn" id="notificationToggle" onclick="toggleNotifications()" aria-label="Notifications" aria-controls="notificationPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-count" id="notifCount" style="display:none">0</span></button>
+        <div class="account-control" id="accountControl">
+          <button type="button" class="btn btn-ghost account-toggle" id="accountToggle" onclick="toggleAccountMenu(event)" aria-label="Account options" aria-controls="accountMenu" aria-expanded="false">
+            <span class="account-avatar" id="accountAvatar" aria-hidden="true">T</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <div class="account-menu-identity">
+              <span class="account-avatar" id="accountMenuAvatar" aria-hidden="true">T</span>
+              <div class="account-menu-info"><strong id="accountName"></strong><small id="accountEmail"></small></div>
+            </div>
+            <div class="account-menu-actions">
+              <button type="button" onclick="showPanel('profile'); document.getElementById('profileHeading').focus()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                My Profile
+              </button>
+              <button type="button" class="account-menu-signout" onclick="logout()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m5-12 4 4-4 4m4-4H9"/></svg>
+                Log Out
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -2791,8 +2964,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       <button class="tab-btn admin-only" data-tab="assign" onclick="showPanel('assign')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 5l7 3-7 3"/></svg></span> Assign Tasks</span><span class="tab-badge" id="assignBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="submissions" onclick="showPanel('submissions')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span> Submitted Tasks</span><span class="tab-badge" id="submissionsBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="applications" onclick="showPanel('applications')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></span> Applications</span><span class="tab-badge" id="applicationBadge" style="display:none"></span></button>
-      <hr class="tab-divider">
-      <button class="tab-btn" data-tab="profile" onclick="showPanel('profile')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span> My Profile</span></button>
     </nav>
 
     <div class="dash-content">
@@ -2834,33 +3005,48 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       <!-- MY TASKS -->
       <section id="panel-tasks" class="dash-panel active">
         <h2>My Tasks</h2>
+        <dl class="task-summary" aria-label="My task counts">
+          <div><dt>To do</dt><dd id="taskCountTodo">—</dd></div>
+          <div class="task-summary-overdue"><dt>Overdue</dt><dd id="taskCountOverdue">—</dd></div>
+          <div class="task-summary-submitted"><dt>Submitted</dt><dd id="taskCountSubmitted">—</dd></div>
+        </dl>
         <div id="taskListViews" class="task-list-views" role="group" aria-label="Task views">
           <button type="button" class="filter-chip active" data-task-list-view="todo" aria-controls="tasksList" aria-pressed="true">To do</button>
           <button type="button" class="filter-chip" data-task-list-view="submitted" aria-controls="tasksList" aria-pressed="false">Submitted</button>
+          <button type="button" class="filter-chip" data-task-list-view="past" aria-controls="tasksList" aria-pressed="false" hidden>Past</button>
         </div>
-        <div class="task-toolbar">
-          <div class="task-toolbar-search">
-            <label for="taskSearch">Search Tasks</label>
-            <div class="task-search-input">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-              <input id="taskSearch" type="search" placeholder="Search tasks...">
+        <div class="task-list-surface">
+          <div class="task-toolbar">
+            <div class="task-toolbar-search">
+              <label for="taskSearch">Search tasks</label>
+              <div class="task-search-input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+                <input id="taskSearch" type="search" placeholder="Search tasks…">
+              </div>
+            </div>
+            <div>
+              <label for="taskStatusFilter">Status</label>
+              <select id="taskStatusFilter"><option value="">All statuses</option></select>
+            </div>
+            <div>
+              <label for="taskTypeFilter">Task type</label>
+              <select id="taskTypeFilter"><option value="">All types</option></select>
+            </div>
+            <div class="task-toolbar-sort">
+              <label for="taskSort">Sort by</label>
+              <select id="taskSort">
+                <option value="due-asc">Due date · earliest first</option>
+                <option value="due-desc">Due date · latest first</option>
+                <option value="assigned">Newest assigned</option>
+              </select>
             </div>
           </div>
-          <div>
-            <label for="taskEventFilter">Event</label>
-            <select id="taskEventFilter"><option value="">All Events</option></select>
+          <div class="task-list-meta">
+            <p id="taskResultCount" role="status">Loading tasks…</p>
+            <button type="button" class="btn btn-ghost btn-sm task-reset-filters" id="taskResetFilters" hidden>Reset filters</button>
           </div>
-          <div>
-            <label for="taskSort">Sort By</label>
-            <select id="taskSort">
-              <option value="due-asc">Due Date — Nearest First</option>
-              <option value="due-desc">Due Date — Latest First</option>
-              <option value="assigned">Newest Assigned</option>
-            </select>
-          </div>
+          <div id="tasksList" class="my-task-list" aria-busy="true"></div>
         </div>
-        <p id="taskResultCount" role="status">Loading tasks…</p>
-        <div id="tasksList" class="my-task-grid" aria-busy="true"></div>
       </section>
 
 
@@ -2944,29 +3130,77 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       <!-- ASSIGN TASKS (admin) -->
       <section id="panel-assign" class="dash-panel admin-only">
         <h2>Assign a Task</h2>
-        <form id="assignTaskForm" onsubmit="createTask(event)">
-          <fieldset id="assignTaskFields" class="assign-task-fields" aria-label="Task details">
-          <div class="assign-task-grid">
-            <div class="field assign-task-wide"><label for="taskTitle">Title</label><input type="text" id="taskTitle" maxlength="180" placeholder="e.g. Write MOA for Tech Summit 2026" required></div>
-            <div class="field"><label for="taskEvent">Event / partnership</label><input type="text" id="taskEvent" maxlength="180" placeholder="e.g. Tech Summit 2026"></div>
-            <div class="field"><label for="taskDue">Due date</label><input type="date" id="taskDue"></div>
-            <fieldset class="assign-task-wide task-assignee-picker" aria-describedby="taskAssigneeCount">
-              <legend>Assign to</legend>
-              <div class="task-assignee-toolbar">
-                <input type="search" id="taskAssigneeSearch" aria-label="Search members to assign" placeholder="Search members">
-                <button type="button" class="btn btn-ghost btn-sm" id="taskAssigneeSelect">Select all</button>
+        <form id="assignTaskForm" onsubmit="createTask(event)" novalidate>
+          <fieldset id="assignTaskFields" class="assign-task-fields" aria-label="Task assignment">
+            <section class="assign-task-section" aria-labelledby="assignTaskDetailsTitle">
+              <h3 id="assignTaskDetailsTitle">Task details</h3>
+              <div class="assign-task-grid">
+                <div class="field assign-task-wide">
+                  <label for="taskTitle">Task title <small>(required)</small></label>
+                  <input type="text" id="taskTitle" maxlength="180" placeholder="e.g. Draft the TechCon invitation email" required>
+                </div>
+                <div class="field">
+                  <label for="taskType">Task type <small>(required)</small></label>
+                  <select id="taskType" required><option value="">Choose a task type</option></select>
+                </div>
+                <div class="field">
+                  <label for="taskDue">Due date <small>(required)</small></label>
+                  <input type="date" id="taskDue" required>
+                </div>
+                <div class="field">
+                  <label for="taskEvent">Related event <small>(optional)</small></label>
+                  <select id="taskEvent"><option value="">No event</option></select>
+                </div>
+                <div class="field">
+                  <label for="taskPartnership">Related partnership <small>(optional)</small></label>
+                  <select id="taskPartnership"><option value="">No partnership</option></select>
+                </div>
+                <div class="field assign-task-wide">
+                  <label for="taskDesc">Instructions <small>(required)</small></label>
+                  <textarea id="taskDesc" maxlength="20000" rows="4" placeholder="Describe what to do, what to submit, and any requirements." required></textarea>
+                </div>
+                <div class="field assign-task-wide">
+                  <label for="taskExpectedOutput">Expected output <small>(optional)</small></label>
+                  <textarea id="taskExpectedOutput" maxlength="2000" rows="2" placeholder="e.g. A link to the draft invitation and a list of recipients."></textarea>
+                </div>
               </div>
-              <div class="task-assignee-options" id="taskAssigneeList"></div>
-              <p id="taskAssigneeCount" role="status">0 selected</p>
-            </fieldset>
-            <div class="field assign-task-wide"><label for="taskDesc">Instructions</label><textarea id="taskDesc" maxlength="20000" placeholder="What needs to be done"></textarea></div>
-            <div class="field"><label for="taskMoaRef">Reference MOA (optional)</label><select id="taskMoaRef"><option value="">No reference MOA</option></select></div>
-            <div class="field"><label for="taskReferenceLink">Reference link (optional)</label><input type="url" id="taskReferenceLink" maxlength="2048" placeholder="https://"></div>
-            <div class="field assign-task-wide"><label for="taskReferenceFile">Reference file (optional)</label><input type="file" id="taskReferenceFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.txt,.csv" aria-describedby="taskReferenceHint"><small id="taskReferenceHint">Up to 500 KB. For larger files, share a link.</small></div>
-          </div>
+            </section>
+            <section class="assign-task-section" aria-labelledby="assignTaskMembersTitle">
+              <h3 id="assignTaskMembersTitle">Assign to <small>(required)</small></h3>
+              <div class="field task-assignee-field">
+                <div class="task-assignee-toolbar">
+                  <input type="search" id="taskAssigneeSearch" aria-label="Search members by name or email" placeholder="Search members by name or email" aria-describedby="taskAssigneeCount">
+                  <button type="button" class="btn btn-ghost btn-sm" id="taskAssigneeSelect">Select all</button>
+                </div>
+                <div class="task-assignee-options" id="taskAssigneeList" role="group" aria-labelledby="assignTaskMembersTitle"></div>
+                <p id="taskAssigneeCount" role="status">0 members selected</p>
+                <p id="taskAssigneeNames" hidden></p>
+              </div>
+            </section>
+            <section class="assign-task-section" aria-labelledby="assignTaskReferencesTitle">
+              <h3 id="assignTaskReferencesTitle">References <small>(optional)</small></h3>
+              <div class="assign-task-grid">
+                <div class="field">
+                  <label for="taskMoaRef">Reference MOA</label>
+                  <select id="taskMoaRef"><option value="">No reference MOA</option></select>
+                </div>
+                <div class="field">
+                  <label for="taskReferenceLink">Reference link</label>
+                  <input type="url" id="taskReferenceLink" maxlength="2048" placeholder="https://" inputmode="url">
+                </div>
+                <div class="field assign-task-wide">
+                  <label for="taskReferenceFile">Reference file</label>
+                  <input type="file" id="taskReferenceFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.txt,.csv" aria-describedby="taskReferenceHint taskReferenceStatus">
+                  <p class="assign-task-help" id="taskReferenceHint">PDF, Word, Excel, PowerPoint, PNG, JPG, WEBP, TXT or CSV. Up to 500 KB. For a larger file, share a link.</p>
+                  <p class="assign-task-help" id="taskReferenceStatus" role="status">No file selected.</p>
+                </div>
+              </div>
+            </section>
           </fieldset>
-          <button type="submit" class="btn btn-gold" id="assignTaskButton">Assign Task &amp; Notify</button>
-          <p class="form-note" id="taskMsg" role="status"></p>
+          <div class="assign-task-submit">
+            <button type="submit" class="btn btn-gold" id="assignTaskButton">Assign Task &amp; Notify</button>
+            <p class="form-note" id="taskMsg" role="status"></p>
+          </div>
         </form>
       </section>
 
@@ -2992,8 +3226,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 
       <!-- MY PROFILE -->
       <section id="panel-profile" class="dash-panel">
-        <h2>My Profile</h2>
-        <p class="panel-hint">Everyone can update their own info and password.</p>
+        <h2 id="profileHeading" tabindex="-1">My Profile</h2>
+        <p class="panel-hint">Update your profile or request a password reset.</p>
 
         <div class="profile-card">
           <div class="profile-avatar-lg" id="profileAvatarBig">T</div>
@@ -3005,23 +3239,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
         </div>
 
         <div class="profile-grid">
-          <div class="field full"><label>Email</label><input type="text" id="profileEmail" disabled></div>
-          <div class="field"><label>Display name</label><input type="text" id="profileName" placeholder="Your name"></div>
-          <div class="field"><label>Year & course</label><input type="text" id="profileCourse" placeholder="e.g. 4th Year, BSIT"></div>
-          <div class="field full"><label>Short bio</label><textarea id="profileBio" placeholder="A line or two about yourself"></textarea></div>
+          <div class="field full"><label for="profileEmail">Email</label><input type="text" id="profileEmail" disabled></div>
+          <div class="field"><label for="profileName">Display name</label><input type="text" id="profileName" placeholder="Your name"></div>
+          <div class="field"><label for="profileCourse">Year &amp; course</label><input type="text" id="profileCourse" placeholder="e.g. 4th Year, BSIT"></div>
+          <div class="field full"><label for="profileBio">Short bio</label><textarea id="profileBio" placeholder="A line or two about yourself"></textarea></div>
         </div>
         <button class="btn btn-gold" onclick="saveProfile()">Save Changes</button>
-        <p class="form-note" id="profileMsg"></p>
+        <p class="form-note" id="profileMsg" role="status"></p>
 
         <hr class="rule-line">
-        <h3>Change Password</h3>
-        <div class="profile-grid">
-          <div class="field full"><label>Current password</label><input type="password" id="pwCurrent"></div>
-          <div class="field"><label>New password</label><input type="password" id="pwNew"></div>
-          <div class="field"><label>Confirm new password</label><input type="password" id="pwConfirm"></div>
-        </div>
-        <button class="btn btn-ghost" onclick="changePassword()">Update Password</button>
-        <p class="form-note" id="pwMsg"></p>
+        <h3>Password reset</h3>
+        <p class="panel-hint">Send a reset link to the email address on your account.</p>
+        <button type="button" class="btn btn-ghost" id="profileResetButton" onclick="changePassword()">Send reset email</button>
+        <p class="form-note" id="pwMsg" role="status"></p>
       </section>
     </div>
     </div>
@@ -3034,7 +3264,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <button class="modal-close" onclick="closeModal('login')">✕</button>
     <h3>Member Login</h3>
     <p class="modal-sub">Present your credentials to enter the guild hall.</p>
-    <form id="loginForm" onsubmit="handleLogin(event)">
+    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
       <div class="field">
         <label for="loginEmail">Email</label>
         <input type="email" id="loginEmail" required placeholder="you@bicol-u.edu.ph">
@@ -3046,7 +3276,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
           <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
-      <p class="form-error" id="loginError"></p>
+      <p class="form-error" id="loginError" role="status"></p>
       <button type="submit" class="seal-submit" id="loginSubmitBtn">Enter the Guild Hall</button>
     </form>
     <div class="oauth-divider">or</div>
@@ -3057,7 +3287,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <p class="oauth-hint">Google sign-in is verified by Firebase Authentication.</p>
     <div class="auth-switch">
       <button type="button" class="btn btn-ghost btn-sm" onclick="openSignup()">Create account</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="sendPasswordReset()">Forgot password?</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="loginResetButton" onclick="sendPasswordReset()">Forgot password?</button>
     </div>
 
   </div>
@@ -3070,11 +3300,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <button class="modal-close" onclick="closeModal('signup')">✕</button>
     <h3>Create Your Firebase Account</h3>
     <p class="modal-sub">Your email must already be approved on the TSA roster.</p>
-    <form id="signupForm" onsubmit="handleSignup(event)">
-      <div class="field"><label>Email</label><input type="email" id="signupEmail" required placeholder="you@bicol-u.edu.ph"></div>
-      <div class="field"><label>Password</label><input type="password" id="signupPassword" minlength="6" required placeholder="At least 6 characters"></div>
-      <div class="field"><label>Confirm password</label><input type="password" id="signupConfirm" minlength="6" required></div>
-      <p class="form-error" id="signupError"></p>
+    <form id="signupForm" onsubmit="handleSignup(event)" novalidate>
+      <div class="field"><label for="signupEmail">Email</label><input type="email" id="signupEmail" required placeholder="you@bicol-u.edu.ph"></div>
+      <div class="field"><label for="signupPassword">Password</label><input type="password" id="signupPassword" minlength="6" required placeholder="At least 6 characters"></div>
+      <div class="field"><label for="signupConfirm">Confirm password</label><input type="password" id="signupConfirm" minlength="6" required></div>
+      <p class="form-error" id="signupError" role="status"></p>
       <button class="seal-submit" type="submit" id="signupBtn">Create Account</button>
     </form>
     <p class="form-note">Already have an account? <button class="switch-link" onclick="switchModal('login')">Log in</button></p>
@@ -3088,7 +3318,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <div id="applyFormWrap">
       <h3>Apply to the External Committee</h3>
       <p class="modal-sub">Send your scroll of intent to the Royal Envoys.</p>
-      <form id="applyForm" onsubmit="handleApply(event)">
+      <form id="applyForm" onsubmit="handleApply(event)" novalidate>
         <div class="field">
           <label for="applyName">Full name</label>
           <input type="text" id="applyName" required placeholder="Your name">
@@ -3128,7 +3358,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <div id="mediaFormWrap">
       <h3>Apply as a Media Partner</h3>
       <p class="modal-sub">Your application is sent by email to the TSA External Affairs Committee (tsa.externalcommittee@gmail.com). We will reply to the email you give below.</p>
-      <form id="mediaForm" onsubmit="handleMediaApply(event)">
+      <form id="mediaForm" onsubmit="handleMediaApply(event)" novalidate>
+        <fieldset class="media-fields" id="mediaFields">
         <div class="field"><label for="mediaOrg">Media organization / page name</label><input type="text" id="mediaOrg" required maxlength="120" placeholder="e.g. TechSystems Association"></div>
         <div class="field"><label for="mediaTerm">How long do you want to partner?</label>
           <select id="mediaTerm" required>
@@ -3139,13 +3370,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
         <div class="field"><label for="mediaRole">Your position</label><input type="text" id="mediaRole" required maxlength="100" placeholder="e.g. External Vice-President"></div>
         <div class="field"><label for="mediaEmail">Email</label><input type="email" id="mediaEmail" required maxlength="120" placeholder="tsa.externalcommittee@gmail.com"></div>
         <div class="field"><label for="mediaPhone">Phone or Messenger (optional)</label><input type="text" id="mediaPhone" maxlength="60" placeholder="09XX XXX XXXX"></div>
-        <div class="field"><label for="mediaLink">Website or social page link</label><input type="text" id="mediaLink" required maxlength="200" placeholder="Your page"></div>
+        <div class="field"><label for="mediaLink">Website or social page link</label><input type="url" id="mediaLink" required maxlength="200" placeholder="https://" inputmode="url"></div>
         <div class="field"><label for="mediaAudience">Audience reach (optional)</label><input type="text" id="mediaAudience" maxlength="120" placeholder="e.g. 12,000 followers"></div>
         <div class="field"><label for="mediaWhy">How would you like to partner with TSA?</label><textarea id="mediaWhy" required maxlength="1200" placeholder="Tell us how you would cover our events and support our projects…"></textarea></div>
         <input type="text" id="mediaHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
         <label class="media-check"><input type="checkbox" id="mediaAgree" required><span>I understand that once we avail this partnership, it is a <b>mutual commitment of both organizations</b> for the whole term I selected.</span></label>
+        </fieldset>
         <button type="submit" class="btn btn-gold btn-wide" id="mediaSubmitBtn">Send Application</button>
-        <p class="media-fallback" id="mediaFallback" style="display:none;">Could not send automatically. <a id="mediaMailto" href="#">Send it from your own email app instead</a>.</p>
+        <p class="form-note" id="mediaEmailStatus" role="status" hidden></p>
+        <p class="media-fallback" id="mediaFallback" hidden>Could not send automatically. <a id="mediaMailto">Send it from your own email app instead</a>.</p>
       </form>
     </div>
     <div id="mediaConfirm" style="display:none;">
@@ -3161,7 +3394,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 
 
 
-<div class="notification-panel" id="notificationPanel"></div>
+<div class="notification-panel" id="notificationPanel" role="region" aria-label="Notifications"></div>
+<dialog id="actionConfirmDialog" class="task-dialog" aria-labelledby="actionConfirmTitle" aria-describedby="actionConfirmDescription">
+  <div class="action-confirm-body">
+    <header class="action-confirm-head">
+      <span class="action-confirm-icon" aria-hidden="true">
+        <svg data-confirm-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.25 2.25 4.75-5"/></svg>
+        <svg data-logout-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m5-12 4 4-4 4m4-4H9"/></svg>
+      </span>
+      <div>
+        <h2 id="actionConfirmTitle"></h2>
+        <p class="action-confirm-copy" id="actionConfirmDescription"></p>
+      </div>
+    </header>
+    <dl id="actionConfirmDetails" class="action-confirm-details" hidden></dl>
+  </div>
+  <form method="dialog" class="action-confirm-actions">
+    <button class="btn btn-ghost" value="cancel" autofocus>Cancel</button>
+    <button class="btn btn-gold" id="actionConfirmButton" value="confirm">Confirm</button>
+  </form>
+</dialog>
 <dialog id="taskDialog" class="task-dialog" aria-labelledby="taskDialogHeading">
   <header class="task-dialog-header">
     <div class="task-dialog-heading">
@@ -3171,35 +3423,58 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <button type="button" class="task-dialog-close" data-task-close aria-label="Close task" autofocus>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <div class="task-context" id="taskDialogContext"></div>
+    <dl class="task-detail-meta" id="taskDialogContext"></dl>
   </header>
   <div class="task-dialog-body">
     <p id="taskDialogNotice" class="task-dialog-muted task-dialog-section" role="status" hidden></p>
-    <section class="task-dialog-section">
-      <h3>Task Description / Instructions</h3>
+    <section class="task-dialog-section" id="taskDialogInstructions" hidden>
+      <h3>Instructions</h3>
       <p class="task-dialog-copy" id="taskDialogDescription"></p>
     </section>
-    <section class="task-dialog-section">
-      <h3>Attachments / References</h3>
+    <section class="task-dialog-section" id="taskDialogExpectedOutput" hidden>
+      <h3>Expected output</h3>
+      <p class="task-dialog-copy" id="taskDialogOutput"></p>
+    </section>
+    <section class="task-dialog-section" id="taskDialogReferences" hidden>
+      <h3>References</h3>
       <div id="taskDialogAttachments"></div>
     </section>
-    <section class="task-dialog-section">
-      <h3>Admin Feedback</h3>
-      <div class="task-dialog-feedback" id="taskDialogFeedback"></div>
+    <section class="task-dialog-section" aria-labelledby="taskFollowupHeading">
+      <h3 id="taskFollowupHeading">Admin Updates / Follow-up History</h3>
+      <div class="task-dialog-feedback" id="taskDialogFeedback" aria-live="polite"></div>
     </section>
     <section class="task-dialog-section">
       <h3>Submission History</h3>
       <div id="taskDialogHistory" aria-live="polite"></div>
     </section>
     <div id="taskDialogAdminReview" class="task-dialog-section" hidden></div>
-    <form id="taskSubmissionForm" class="task-dialog-form task-dialog-section" hidden>
-      <h3>Submission File or Link</h3>
-      <p class="task-dialog-muted">Provide a file, a link, or a text submission.</p>
+    <form id="taskFollowupForm" class="task-dialog-form task-dialog-section" hidden novalidate>
+      <h3>Send a task update</h3>
+      <fieldset id="taskFollowupFields">
+        <div class="field">
+          <label for="taskFollowupType">Update type</label>
+          <select id="taskFollowupType">
+            <option value="task_reminder">Follow-up reminder</option>
+            <option value="task_progress_requested">Progress update request</option>
+            <option value="task_announcement">Task announcement</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taskFollowupMessage">Message</label>
+          <textarea id="taskFollowupMessage" required maxlength="2000" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold">Review update</button>
+      </fieldset>
+      <p id="taskFollowupStatus" class="task-dialog-message" role="status"></p>
+    </form>
+    <form id="taskSubmissionForm" class="task-dialog-form task-dialog-section" novalidate hidden>
+      <h3>Submit your work</h3>
+      <p class="task-dialog-muted">Add a file, a link, or a text submission. You can also include notes.</p>
       <fieldset id="taskSubmissionFields">
         <div class="field task-file-field">
           <label for="taskSubmissionFile">File</label>
           <input id="taskSubmissionFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.txt,.csv" aria-describedby="taskSubmissionFileHint">
-          <p id="taskSubmissionFileHint" class="task-dialog-muted">Documents, spreadsheets, slides, and images up to 500 KB.</p>
+          <p id="taskSubmissionFileHint" class="task-dialog-muted">PDF, Word, Excel, PowerPoint, PNG, JPEG, WebP, TXT or CSV up to 500 KB.</p>
           <div id="taskSubmissionFilePreview" class="task-file-preview" aria-live="polite"></div>
         </div>
         <div class="field">
@@ -3208,7 +3483,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
           <a id="taskSubmissionLinkPreview" target="_blank" rel="noopener noreferrer" hidden>Preview link</a>
         </div>
         <div class="field">
-          <label for="taskSubmissionText">Text submission</label>
+          <label for="taskSubmissionText">Text submission or notes</label>
           <textarea id="taskSubmissionText" maxlength="5000" rows="3"></textarea>
         </div>
         <div class="field">
@@ -3259,15 +3534,39 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
   const EMAILJS_SERVICE_ID = "service_y323jrh";
   const EMAILJS_TEMPLATE_ID = "template_f8rnf17";
   const EMAILJS_PUBLIC_KEY = "vhvb8uqMserrufl1U";
-  if(window.emailjs) emailjs.init({publicKey: EMAILJS_PUBLIC_KEY});
-  async function sendTaskEmail(toEmail, toName, taskTitle, taskDescription, taskDue){
-    if(!window.emailjs) throw new Error("Email service failed to load.");
+  if(window.emailjs) window.emailjs.init({publicKey: EMAILJS_PUBLIC_KEY});
+  let emailDispatchQueue=Promise.resolve();
+  let lastEmailDispatch=-Infinity;
+  function sendEmail(params,isAllowed=()=>true){
+    const request=emailDispatchQueue.then(async()=>{
+      if(!isAllowed())return "cancelled";
+      const client=window.emailjs;
+      if(!client?.send)return "failed";
+      // EmailJS permits one request per second. Space starts across all send actions.
+      const wait=1000-(performance.now()-lastEmailDispatch);
+      if(wait>0)await new Promise(resolve=>setTimeout(resolve,Math.ceil(wait)));
+      if(!isAllowed())return "cancelled";
+      lastEmailDispatch=performance.now();
+      try{
+        await client.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,params);
+        return "accepted";
+      }catch(error){
+        const status=Number(error?.status);
+        const rejected=status>=400&&status<500&&status!==408&&status!==499;
+        console.warn("EmailJS request did not complete successfully.",Number.isFinite(status)?status:"Unknown status");
+        return rejected?"failed":"unconfirmed";
+      }
+    });
+    emailDispatchQueue=request.catch(()=>{});
+    return request;
+  }
+  function sendTaskEmail(toEmail,toName,taskTitle,taskDescription,taskDue,isAllowed){
     const message = `Hello ${toName},\n\nYou have been assigned the following task for the External Affairs Committee:\n\nTask: ${taskTitle}\nDetails: ${taskDescription || "See portal"}\nDue Date: ${taskDue || "N/A"}\n\nAccess portal: https://tsa-external-envoys.web.app`;
-    return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    return sendEmail({
       to_email: toEmail,
       subject: `[TSA Task] ${taskTitle}`,
       message
-    });
+    },isAllowed);
   }
   let app, auth, db, googleProvider;
   let currentUser = null;
@@ -3330,12 +3629,27 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     if(!d||!d.downloadUrl)return;
     window.open(dataUrlToBlobUrl(d.downloadUrl,d.contentType),"_blank","noopener");
   };
-  window.downloadMoaDoc=(id)=>{
+  function triggerFileDownload(dataUrl,contentType,name,container=document.body){
+    const url=dataUrlToBlobUrl(dataUrl,contentType);
+    const anchor=document.createElement("a");
+    anchor.href=url;
+    anchor.download=name;
+    container.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  window.downloadMoaDoc=async(id)=>{
+    const user=currentUser;
+    if(!isCurrentSession(user))return;
     const d=realtime.documents.find(x=>x.id===id);
     if(!d||!d.downloadUrl)return;
-    const url=dataUrlToBlobUrl(d.downloadUrl,d.contentType);
-    const a=document.createElement("a");a.href=url;a.download=d.fileName||"document";document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    const name=d.fileName||d.title||"document";
+    if(!await confirmAction({
+      title:"Download file?",description:"Save this file to your device.",confirmLabel:"Download",details:[["File",name]]
+    })||!isCurrentSession(user))return;
+    try{triggerFileDownload(d.downloadUrl,d.contentType,name);}
+    catch(error){console.error("MOA download",error);showToast("This file could not be downloaded.","error");}
   };
   const showToast = (msg,type="ok") => {
     let t=$("toast"); if(!t){t=document.createElement("div");t.id="toast";t.className="toast";document.body.appendChild(t);}
@@ -3369,26 +3683,124 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     const snap=await getDoc(doc(db,"users",uid));
     return snap.exists()?{id:snap.id,...snap.data()}:null;
   }
+  async function createRosterProfile(user,roster){
+    const email=emailKey(user.email);
+    const role=roster.role==="admin"?"admin":"member";
+    const profileRef=doc(db,"users",user.uid);
+    await runTransaction(db,async transaction=>{
+      if((await transaction.get(profileRef)).exists())return;
+      transaction.set(profileRef,{
+        email,displayName:roster.name||user.displayName||email.split("@")[0],
+        role,active:true,course:roster.course||"",bio:"",
+        createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+      });
+    });
+    return getProfile(user.uid);
+  }
   async function rosterByEmail(email){
     if(!email) return null;
     const normalized = email.trim().toLowerCase();
-    try {
-      let direct = await getDoc(doc(db, "roster", normalized));
-      if(direct.exists()) return { id: direct.id, ...direct.data() };
-      const sanitized = normalized.replace(/[^a-z0-9]/g, "_");
-      direct = await getDoc(doc(db, "roster", sanitized));
-      if(direct.exists()) return { id: direct.id, ...direct.data() };
-      const q = query(collection(db, "roster"), where("email", "==", normalized));
-      const snap = await getDocs(q);
-      if(!snap.empty) return { id: snap.docs[0].id, ...snap.docs[0].data() };
-    } catch(err) {
-      console.warn("rosterByEmail error:", err);
+    const sanitized = normalized.replace(/[^a-z0-9]/g, "_");
+    for(const id of new Set([normalized,sanitized])){
+      const record=await getDoc(doc(db,"roster",id));
+      if(record.exists())return {id:record.id,...record.data()};
+    }
+    if(isCurrentSession()&&currentProfile.role==="admin"){
+      const records=await getDocs(query(collection(db,"roster"),where("email","==",normalized)));
+      if(!records.empty)return {id:records.docs[0].id,...records.docs[0].data()};
     }
     return null;
   }
   function emailKey(email){ return email.trim().toLowerCase(); }
 
   // ---------- UI ----------
+  function setFieldError(control,message){
+    if(!control?.id)return;
+    const id=control.id+"ErrorMessage";
+    let error=$(id);
+    if(message&&!error){
+      error=document.createElement("p");
+      error.id=id;
+      error.className="field-error";
+      const field=control.closest(".field");
+      if(field)field.append(error);
+      else (control.closest("label")||control).after(error);
+    }
+    if(error){
+      error.textContent=message;
+      error.hidden=!message;
+    }
+    const descriptions=(control.getAttribute("aria-describedby")||"").split(/\s+/).filter(value=>value&&value!==id);
+    if(message){
+      descriptions.push(id);
+      control.setAttribute("aria-invalid","true");
+    }else control.removeAttribute("aria-invalid");
+    if(descriptions.length)control.setAttribute("aria-describedby",descriptions.join(" "));
+    else control.removeAttribute("aria-describedby");
+  }
+  function fieldValidationMessage(control){
+    const {validity,type,value}=control;
+    if(!control.willValidate)return "";
+    if(validity.customError)return control.validationMessage;
+    if(validity.valueMissing||(control.required&&(type==="text"||type==="textarea")&&!value.trim())){
+      if(type==="checkbox")return "Please acknowledge the partnership commitment.";
+      if(type==="email")return "Enter your email address.";
+      if(type==="password")return "Enter a password.";
+      if(control.id==="mediaTerm")return "Choose a partnership term.";
+      return "This field is required.";
+    }
+    if(validity.typeMismatch&&type==="email")return "Enter a valid email address.";
+    if(type==="url"&&value&&!safeTaskLink(value))return "Enter a complete web address, including https://.";
+    if(value&&control.minLength>0&&value.length<control.minLength)return `Use at least ${control.minLength} characters.`;
+    if(control.id==="signupConfirm"&&value!==$("signupPassword").value)return "Passwords do not match.";
+    return validity.valid?"":control.validationMessage;
+  }
+  function validateFormFields(form){
+    let firstInvalid;
+    for(const control of form.elements){
+      if(!control.id||!control.willValidate)continue;
+      const message=fieldValidationMessage(control);
+      setFieldError(control,message);
+      if(message&&!firstInvalid)firstInvalid=control;
+    }
+    firstInvalid?.focus();
+    return !firstInvalid;
+  }
+  for(const id of ["loginForm","signupForm","applyForm","mediaForm"]){
+    const updateError=event=>{
+      const control=event.target;
+      if(control.getAttribute("aria-invalid")==="true")setFieldError(control,fieldValidationMessage(control));
+      const confirmation=$("signupConfirm");
+      if(control.id==="signupPassword"&&confirmation.getAttribute("aria-invalid")==="true"){
+        setFieldError(confirmation,fieldValidationMessage(confirmation));
+      }
+    };
+    $(id).addEventListener("input",updateError);
+    $(id).addEventListener("change",updateError);
+  }
+  function confirmAction({title,description,confirmLabel="Confirm",details=[],action="confirm"}){
+    const dialog=$("actionConfirmDialog");
+    if(dialog.open)return Promise.resolve(false);
+    dialog.dataset.action=action;
+    $("actionConfirmTitle").textContent=title;
+    $("actionConfirmDescription").textContent=description;
+    $("actionConfirmButton").textContent=confirmLabel;
+    const list=$("actionConfirmDetails");
+    list.replaceChildren(...details.map(([label,value])=>{
+      const term=document.createElement("dt"), description=document.createElement("dd"), row=document.createElement("div");
+      term.textContent=label;
+      description.textContent=value;
+      row.append(term,description);
+      return row;
+    }));
+    list.hidden=!details.length;
+    dialog.returnValue="cancel";
+    return new Promise(resolve=>{
+      dialog.addEventListener("close",()=>resolve(dialog.returnValue==="confirm"),{once:true});
+      dialog.showModal();
+      dialog.querySelector(".action-confirm-body").scrollTop=0;
+    });
+  }
   window.openModal = which => { if(which==="media"&&window.resetMedia)window.resetMedia(); const x=$(which+"Overlay"); if(x)x.classList.add("open"); };
   window.closeModal = which => { const x=$(which+"Overlay"); if(x)x.classList.remove("open"); };
   window.switchModal = target => { document.querySelectorAll(".overlay.open").forEach(x=>x.classList.remove("open")); openModal(target); };
@@ -3398,6 +3810,8 @@ const EYE_OFF=`<svg viewBox='0 0 24 24' width='18' height='18' fill='none' strok
 window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=showing?"password":"text";btn.innerHTML=showing?EYE:EYE_OFF;btn.setAttribute('aria-label',showing?'Show password':'Hide password');};
   window.openSignup=()=>{closeModal("login");openModal("signup");};
   window.showPanel=name=>{
+    closeAccountMenu();
+    closeNotifications();
     document.querySelectorAll(".dash-panel").forEach(p=>p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
     const p=$("panel-"+name); if(!p)return; p.classList.add("active");
@@ -3420,21 +3834,71 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
     document.body.classList.toggle("sidebar-lock", open);
   };
 
+  function closeAccountMenu(restoreFocus=false){
+    const menu=$("accountMenu");
+    if(menu.hidden)return;
+    menu.hidden=true;
+    $("accountToggle").setAttribute("aria-expanded","false");
+    if(restoreFocus)$("accountToggle").focus();
+  }
+  function closeNotifications(restoreFocus=false){
+    if(!$("notificationPanel").classList.contains("open"))return;
+    $("notificationPanel").classList.remove("open");
+    $("notificationToggle").setAttribute("aria-expanded","false");
+    if(restoreFocus)$("notificationToggle").focus();
+  }
+  window.toggleAccountMenu=event=>{
+    if(!isCurrentSession())return;
+    const menu=$("accountMenu");
+    if(!menu.hidden){closeAccountMenu(true);return;}
+    closeNotifications();
+    menu.hidden=false;
+    $("accountToggle").setAttribute("aria-expanded","true");
+    if(!event||event.detail===0)menu.querySelector("button").focus();
+  };
   window.toggleNotifications=()=>{
     if(!isCurrentSession())return;
-    const panel=$("notificationPanel"); if(!panel)return;
-    panel.classList.toggle("open"); renderNotifications();
+    const panel=$("notificationPanel");
+    if(panel.classList.contains("open")){closeNotifications(true);return;}
+    closeAccountMenu();
+    renderNotifications();
+    panel.classList.add("open");
+    $("notificationToggle").setAttribute("aria-expanded","true");
+    (panel.querySelector(".notification-item")||panel.querySelector(".notification-head strong"))?.focus();
   };
+  document.addEventListener("click",event=>{
+    if(!$("accountControl").contains(event.target))closeAccountMenu();
+    if(!$("notificationPanel").contains(event.target)&&!$("notificationToggle").contains(event.target))closeNotifications();
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key!=="Escape")return;
+    closeAccountMenu(true);
+    closeNotifications(true);
+  });
 
   function initials(name,email){ return (name||email||"T").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(); }
   function renderUserHeader(){
     if(!isCurrentSession())return;
-    $("roleBadge").textContent=currentProfile?.role==="admin"?"COUNCIL ADMIN":"ENVOY";
+    const name=currentProfile.displayName||currentUser.email.split("@")[0];
+    const fallback=initials(name,currentUser.email);
+    $("accountName").textContent=name;
+    const email=currentUser.email;
+    const domainStart=email.lastIndexOf("@")+1;
+    $("accountEmail").replaceChildren(email.slice(0,domainStart),document.createElement("wbr"),email.slice(domainStart));
+    for(const avatar of [$("accountAvatar"),$("accountMenuAvatar")]){
+      avatar.textContent=fallback;
+      if(!currentUser.photoURL)continue;
+      const photo=document.createElement("img");
+      photo.alt="";
+      photo.referrerPolicy="no-referrer";
+      photo.addEventListener("error",()=>{if(avatar.contains(photo))avatar.textContent=fallback;},{once:true});
+      photo.src=currentUser.photoURL;
+      avatar.replaceChildren(photo);
+    }
     const lanyard=$("idLanyard");
     const updateBadgeProfile=()=>lanyard.dispatchEvent(new Event("badgeprofilechange"));
-    $("idCardName").textContent=currentProfile.displayName||currentUser.email.split("@")[0];
+    $("idCardName").textContent=name;
     const idAv=$("idCardAvatar");
-    const fallback=initials(currentProfile.displayName,currentUser.email);
     idAv.dataset.initials=fallback;
     idAv.textContent=fallback;
     if(currentUser.photoURL){
@@ -3456,49 +3920,69 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
   // ---------- Auth ----------
   window.handleLogin=async e=>{
     e.preventDefault();
+    $("loginError").textContent="";
+    if(!validateFormFields(e.currentTarget))return;
     if(!firebaseConfigured){$("loginError").textContent="Firebase configuration is missing.";return;}
     const email=$("loginEmail").value.trim().toLowerCase(), pass=$("loginPassword").value;
-    $("loginError").textContent=""; $("loginSubmitBtn").disabled=true; $("loginSubmitBtn").textContent="Authenticating…";
+    $("loginSubmitBtn").disabled=true; $("loginSubmitBtn").textContent="Authenticating…";
     try{
       const roster=await rosterByEmail(email);
-      if(!roster || roster.active===false) throw new Error("This email is not active on the TSA roster. Ask an admin to add or activate you.");
+      if(!roster || roster.active===false){
+        setFieldError($("loginEmail"),"This email is not active on the TSA roster. Ask an admin to add or activate it.");
+        return;
+      }
       await signInWithEmailAndPassword(auth,email,pass);
-    }catch(e){$("loginError").textContent=friendlyAuthError(e);}
+    }catch(error){
+      const message=friendlyAuthError(error);
+      if(["auth/invalid-credential","auth/wrong-password"].includes(error?.code))setFieldError($("loginPassword"),message);
+      else if(["auth/invalid-email","auth/user-not-found"].includes(error?.code))setFieldError($("loginEmail"),message);
+      else $("loginError").textContent=message;
+    }
     finally{$("loginSubmitBtn").disabled=false;$("loginSubmitBtn").textContent="Enter the Guild Hall";}
   };
 
   window.handleSignup=async e=>{
     e.preventDefault();
+    if(authFlowBusy)return;
     $("signupError").textContent="";
-    const email=$("signupEmail").value.trim().toLowerCase(), p=$("signupPassword").value, c=$("signupConfirm").value;
-    if(p!==c){$("signupError").textContent="Passwords do not match.";return;}
+    if(!validateFormFields(e.currentTarget))return;
+    const email=$("signupEmail").value.trim().toLowerCase(), p=$("signupPassword").value;
+    const button=$("signupBtn");
+    let createdUser=null;
+    authFlowBusy=true;
+    button.disabled=true;
     try{
       if(!firebaseConfigured) throw new Error("Firebase configuration is missing.");
-      authFlowBusy=true;
-      const cred=await createUserWithEmailAndPassword(auth,email,p);
-      let roster=null;
-      try{ roster=await rosterByEmail(email); }catch(_){}
-      if(!roster || roster.active===false){
-        await signOut(auth);
-        $("signupError").textContent="Your account was created, but this email is not on the active TSA roster. Ask an admin to add it before signing in.";
+      const roster=await rosterByEmail(email);
+      if(!roster||roster.active===false){
+        setFieldError($("signupEmail"),"Ask an admin to add this email to the active TSA roster before creating an account.");
         return;
       }
-      const role=roster.role==="admin"?"admin":"member";
-      await setDoc(doc(db,"users",cred.user.uid),{
-        email, displayName:roster.name||cred.user.displayName||email.split("@")[0],
-        role, active:true, course:roster.course||"", bio:"",
-        createdAt:serverTimestamp(), updatedAt:serverTimestamp()
-      });
-      const profile=await getProfile(cred.user.uid);
+      if(roster.role==="admin"){
+        setFieldError($("signupEmail"),"Council admin accounts require a verified email. Use Google sign-in or ask the council to set up your account.");
+        return;
+      }
+      const cred=await createUserWithEmailAndPassword(auth,email,p);
+      createdUser=cred.user;
+      const profile=await createRosterProfile(cred.user,roster);
       if(auth.currentUser?.uid!==cred.user.uid)return;
       currentUser=cred.user; currentProfile=profile;
       closeModal("signup"); closeModal("login"); if(currentProfile) await enterHomepage();
       showToast("Account created. Welcome to the guild.");
-    }catch(e){$("signupError").textContent=friendlyAuthError(e);}
-    finally{authFlowBusy=false;}
+    }catch(error){
+      if(createdUser&&auth.currentUser?.uid===createdUser.uid){
+        try{await signOut(auth);}catch(signOutError){console.warn("Could not clear the incomplete sign-up session",signOutError);}
+      }
+      const message=friendlyAuthError(error);
+      if(["auth/email-already-in-use","auth/invalid-email"].includes(error?.code))setFieldError($("signupEmail"),message);
+      else if(error?.code==="auth/weak-password")setFieldError($("signupPassword"),message);
+      else $("signupError").textContent=message;
+    }
+    finally{authFlowBusy=false;button.disabled=false;}
   };
 
 window.signInWithGoogle=async()=>{
+  if(authFlowBusy)return;
   if(!firebaseConfigured){showToast("Firebase configuration is missing.","error");return;}
   $("loginError").textContent="";
   if(/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent)){
@@ -3515,23 +3999,18 @@ window.signInWithGoogle=async()=>{
       $("loginError").textContent="This Google account is not on the active TSA roster. Ask an admin to add you first.";
       return;
     }
-    const existing=await getDoc(doc(db,"users",result.user.uid));
-    if(!existing.exists()){
-      await setDoc(doc(db,"users",result.user.uid),{
-        email,
-        displayName:roster.name||result.user.displayName||email.split("@")[0],
-        role:roster.role==="admin"?"admin":"member",
-        active:true,
-        course:roster.course||"",
-        bio:"",
-        createdAt:serverTimestamp(),
-        updatedAt:serverTimestamp()
-      });
-      const profile=await getProfile(result.user.uid);
-      if(auth.currentUser?.uid!==result.user.uid)return;
+    let profile=await getProfile(result.user.uid);
+    if(!profile)profile=await createRosterProfile(result.user,roster);
+    if(auth.currentUser?.uid!==result.user.uid)return;
+    if(!profile||profile.active===false){
+      await signOut(auth);
+      $("loginError").textContent="Your account is not active.";
+      return;
+    }
+    if(!isCurrentSession()){
       currentUser=result.user; currentProfile=profile;
       closeModal("login"); closeModal("signup");
-      if(currentProfile) await enterHomepage();
+      await enterHomepage();
     }
     showToast("Signed in with Google.");
   }catch(e){
@@ -3543,17 +4022,38 @@ window.signInWithGoogle=async()=>{
   }finally{ authFlowBusy=false; }
 };
   window.sendPasswordReset=async()=>{
-    const email=$("loginEmail").value.trim().toLowerCase();
-    if(!email){$("loginError").textContent="Enter your email first, then tap Forgot password.";return;}
+    const button=$("loginResetButton");
+    if(button.disabled)return;
+    const input=$("loginEmail");
+    const message=fieldValidationMessage(input);
+    $("loginError").textContent="";
+    setFieldError(input,message);
+    if(message){input.focus();return;}
+    const email=input.value.trim().toLowerCase();
+    button.disabled=true;
     try{
       const roster=await rosterByEmail(email);
-      if(!roster){$("loginError").textContent="That email is not on the TSA roster.";return;}
+      if(!roster||roster.active===false){
+        setFieldError(input,"We could not verify an active TSA roster entry for this email. Check the address or contact a TSA officer.");
+        input.focus();
+        return;
+      }
       await sendPasswordResetEmail(auth,email);
-      $("loginError").textContent="Password reset email sent. Check your inbox.";
+      $("loginError").textContent="If a TSA account exists for this email, you’ll receive a password reset link.";
     }catch(e){$("loginError").textContent=friendlyAuthError(e);}
+    finally{button.disabled=false;}
   };
 
-  window.logout=async()=>{if(auth)await signOut(auth);};
+  window.logout=async()=>{
+    const user=currentUser;
+    if(!isCurrentSession(user))return;
+    closeAccountMenu(true);
+    closeNotifications();
+    if(!await confirmAction({title:"Log out?",description:"You’ll return to the TSA External welcome page.",confirmLabel:"Log out",action:"logout"}))return;
+    if(!isCurrentSession(user))return;
+    try{await signOut(auth);}
+    catch(error){showToast(friendlyAuthError(error),"error");}
+  };
   function isCurrentSession(user=currentUser){
     return Boolean(user && currentProfile && currentUser===user && auth?.currentUser?.uid===user.uid);
   }
@@ -3561,6 +4061,12 @@ window.signInWithGoogle=async()=>{
     currentUser=null;
     currentProfile=null;
     clearListeners();
+    closeAccountMenu();
+    $("accountName").textContent="";
+    $("accountEmail").textContent="";
+    $("accountAvatar").textContent="T";
+    $("accountMenuAvatar").textContent="T";
+    if($("actionConfirmDialog").open)$("actionConfirmDialog").close("cancel");
     resetNotifications();
     resetTaskView();
     delete realtime.myTasks;
@@ -3569,9 +4075,9 @@ window.signInWithGoogle=async()=>{
     setTaskListView("todo");
     $("tasksList").replaceChildren();
     resetAdminTaskPanels();
-    $("taskSearch").value="";
-    $("taskEventFilter").innerHTML='<option value="">All Events</option>';
-    $("taskSort").value="due-asc";
+    resetTaskFilters();
+    updateTaskCounts();
+    $("taskListViews").querySelector('[data-task-list-view="past"]').hidden=true;
     $("taskResultCount").textContent="Loading tasks…";
     updateBadge("taskBadge",0);
     updateBadge("submissionsBadge",0);
@@ -3616,10 +4122,20 @@ window.signInWithGoogle=async()=>{
     if(!currentProfile)return;
     if(target==="myTasks" || target==="tasks") renderTasks();
     if(target==="allTasks" && currentProfile.role==="admin") renderAssign();
-    if(target==="partners") renderPartners();
+    if(target==="partners"){
+      renderPartners();
+      if(currentProfile.role==="admin")populateTaskContextSelectors();
+    }
     if(target==="applications" && currentProfile.role==="admin") renderApplications();
-    if(target==="documents"){renderDocuments();populateMoaSelectors();syncTaskDialog();}
-    if(target==="notifications") renderNotifications();
+    if(target==="documents"){
+      renderDocuments();
+      if(currentProfile.role==="admin")populateTaskContextSelectors();
+      syncTaskDialog();
+    }
+    if(target==="notifications"){
+      renderNotifications();
+      if(taskDialogView?.mode==="member")renderTaskDialogFeedback(taskDialogView);
+    }
     if(target==="members" && currentProfile.role==="admin"){renderMembers();renderAssign();}
   }
 
@@ -3657,9 +4173,21 @@ window.signInWithGoogle=async()=>{
       if(!user || (currentUser && currentUser.uid!==user.uid)) leaveHomepage();
       if(!user)return;
       try{
-        const profile=await getProfile(user.uid);
+        let profile=await getProfile(user.uid);
         if(auth.currentUser!==user)return;
         if(!profile && authFlowBusy) return;
+        if(!profile&&user.email){
+          const roster=await rosterByEmail(user.email);
+          if(roster&&roster.active===true){
+            if(roster.role==="admin"&&!user.emailVerified){
+              await signOut(auth);
+              showToast("Verify the council admin email address or sign in with Google.","error");
+              return;
+            }
+            profile=await createRosterProfile(user,roster);
+          }
+          if(auth.currentUser!==user)return;
+        }
         if(!profile || profile.active===false){await signOut(auth);showToast("Your account is not active.","error");return;}
         currentUser=user;currentProfile=profile;closeModal("login");closeModal("signup");await enterHomepage();
       }catch(e){console.error(e);showToast("Could not load your profile.","error");}
@@ -3667,8 +4195,17 @@ window.signInWithGoogle=async()=>{
   }
 
   // ---------- Tasks ----------
-  const taskStatusLabels={pending:"Pending",submitted:"Under Review",revision_required:"Revision Required",approved:"Approved"};
+  const taskStatusLabels={
+    pending:"Pending",overdue:"Overdue",submitted:"Under review",revision_required:"Revision required",
+    approved:"Approved",cancelled:"Cancelled",completed:"Completed"
+  };
+  const taskViewStatuses={
+    todo:["pending","overdue","revision_required"],submitted:["submitted","approved"],past:["cancelled","completed"]
+  };
   const taskDueFormat=new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeZone:"UTC"});
+  const taskTodayFormat=new Intl.DateTimeFormat("en-PH",{
+    year:"numeric",month:"numeric",day:"numeric",timeZone:"Asia/Manila"
+  });
   let taskListError=false;
   let taskListView="todo";
   let taskDialogView=null;
@@ -3684,6 +4221,19 @@ window.signInWithGoogle=async()=>{
     return Number.isFinite(due)?`Due ${taskDueFormat.format(due)}`:"No due date";
   }
   function taskEventName(task){return String(task.event||"").trim();}
+  function taskTypeName(task){
+    const type=String(task.taskType||"").trim();
+    return TASK_TYPES.includes(type)?type:"Uncategorized";
+  }
+  function taskDayStart(){
+    const parts=Object.fromEntries(taskTodayFormat.formatToParts().map(part=>[part.type,part.value]));
+    return Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day));
+  }
+  function taskIsOverdue(task,today){
+    const status=taskStatus(task);
+    const due=taskDateValue(task.dueDate);
+    return status==="overdue"||((status==="pending"||status==="revision_required")&&due<today);
+  }
   function taskStatusBadge(task,status=taskStatus(task)){
     return `<span class="task-state" data-status="${status}">${taskStatusLabels[status]}</span>`;
   }
@@ -3703,66 +4253,105 @@ window.signInWithGoogle=async()=>{
       button.setAttribute("aria-pressed",String(active));
     }
   }
+  function taskListGroup(task){
+    const status=taskStatus(task);
+    if(taskViewStatuses.past.includes(status))return "past";
+    if(taskViewStatuses.submitted.includes(status))return "submitted";
+    return "todo";
+  }
+  function updateTaskCounts(todo="—",overdue="—",submitted="—"){
+    $("taskCountTodo").textContent=todo;
+    $("taskCountOverdue").textContent=overdue;
+    $("taskCountSubmitted").textContent=submitted;
+  }
+  function resetTaskFilters(){
+    $("taskSearch").value="";
+    $("taskStatusFilter").value="";
+    $("taskTypeFilter").value="";
+    $("taskSort").value="due-asc";
+    $("taskResetFilters").hidden=true;
+  }
+  function setTaskFilterOptions(select,label,options){
+    const selected=select.value;
+    const markup=`<option value="">${label}</option>`+options.map(([value,text])=>
+      `<option value="${esc(value)}">${esc(text)}</option>`).join("");
+    if(select.innerHTML===markup)return;
+    select.innerHTML=markup;
+    if(options.some(([value])=>value===selected))select.value=selected;
+  }
   function renderTasks(){
     if(!isCurrentSession())return;
-    const mine=(realtime.myTasks||realtime.tasks||[]).filter(t=>t.assignedTo===currentUser.uid);
     const wrap=$("tasksList");
     const count=$("taskResultCount");
-    const eventFilter=$("taskEventFilter");
+    const statusFilter=$("taskStatusFilter");
+    const typeFilter=$("taskTypeFilter");
     const focusedId=wrap.contains(document.activeElement)?document.activeElement.dataset.taskView:null;
     const loading=!Array.isArray(realtime.myTasks)&&!taskListError;
     wrap.setAttribute("aria-busy",String(loading));
     if(loading||taskListError){
       count.textContent=loading?"Loading tasks…":"Tasks could not be loaded.";
       wrap.innerHTML=loading?'<div class="skeleton-row" aria-hidden="true"></div>':'<p class="empty-note">Refresh the page to try loading your tasks again.</p>';
+      updateTaskCounts();
       updateBadge("taskBadge",0);
       return;
     }
 
-    const toDo=[], submitted=[];
-    for(const task of mine){
-      const status=taskStatus(task);
-      if(status==="pending"||status==="revision_required")toDo.push(task);
-      else submitted.push(task);
-    }
-    const tasks=taskListView==="submitted"?submitted:toDo;
-    const events=[...new Set(tasks.map(taskEventName).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-    const event=eventFilter.value;
-    const options='<option value="">All Events</option>'+events.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join("");
-    if(eventFilter.innerHTML!==options)eventFilter.innerHTML=options;
-    eventFilter.value=events.includes(event)?event:"";
+    const mine=realtime.myTasks.filter(task=>task.assignedTo===currentUser.uid);
+    const groups={todo:[],submitted:[],past:[]};
+    const today=taskDayStart();
+    for(const task of mine)groups[taskListGroup(task)].push(task);
+    $("taskListViews").querySelector('[data-task-list-view="past"]').hidden=!groups.past.length;
+    if(taskListView==="past"&&!groups.past.length)setTaskListView("todo");
+    const tasks=groups[taskListView];
+    const types=[...new Set([...TASK_TYPES,...mine.map(taskTypeName)])];
+    setTaskFilterOptions(typeFilter,"All types",types.map(type=>[type,type]));
+    setTaskFilterOptions(statusFilter,"All statuses",taskViewStatuses[taskListView].map(status=>[status,taskStatusLabels[status]]));
     const queryText=$("taskSearch").value.trim().toLowerCase();
     const sort=$("taskSort").value;
+    const type=typeFilter.value;
+    const selectedStatus=statusFilter.value;
+    const filtersActive=Boolean(queryText||type||selectedStatus||sort!=="due-asc");
+    $("taskResetFilters").hidden=!filtersActive;
     const matching=tasks.filter(task=>{
-      const event=taskEventName(task);
-      return (!eventFilter.value||event===eventFilter.value)&&
-        (!queryText||String(task.title||"").toLowerCase().includes(queryText)||event.toLowerCase().includes(queryText));
+      const status=taskStatus(task);
+      const overdue=taskIsOverdue(task,today);
+      const matchesStatus=!selectedStatus||(selectedStatus==="overdue"?overdue:
+        status===selectedStatus&&(status!=="pending"||!overdue));
+      const matchesSearch=!queryText||[task.title,task.taskType,task.event,task.partnership]
+        .some(value=>String(value||"").toLowerCase().includes(queryText));
+      return matchesStatus&&matchesSearch&&(!type||taskTypeName(task)===type);
     }).sort((a,b)=>{
       const byDate=sort==="assigned"
         ?compareTaskDates(taskDateValue(a.createdAt),taskDateValue(b.createdAt),true)
         :compareTaskDates(taskDateValue(a.dueDate),taskDateValue(b.dueDate),sort==="due-desc");
       return byDate||String(a.title||"").localeCompare(String(b.title||""))||a.id.localeCompare(b.id);
     });
-    count.textContent=`${matching.length} ${queryText||eventFilter.value?"matching ":""}${matching.length===1?"task":"tasks"}`;
+    count.textContent=`${matching.length} ${queryText||type||selectedStatus?"matching ":""}${matching.length===1?"task":"tasks"}`;
     const emptyMessage=taskListView==="submitted"?"No submitted tasks yet.":
-      mine.length?"No tasks need your attention right now.":"No tasks have been assigned to you yet.";
-    wrap.innerHTML=matching.length?matching.map(taskCardHTML).join(""):
-      `<p class="empty-note">${tasks.length?"No tasks match your search and event filter.":emptyMessage}</p>`;
+      taskListView==="past"?"No past tasks.":mine.length?"No tasks need your attention right now.":"No tasks have been assigned to you yet.";
+    wrap.innerHTML=matching.length?matching.map(task=>taskRowHTML(task,today)).join(""):
+      `<p class="empty-note">${tasks.length?"No tasks match your filters.":emptyMessage}</p>`;
     if(focusedId) focusTaskTrigger(focusedId,"member");
 
-    animateNumber($("overviewPending"),toDo.length);
-    animateNumber($("overviewSubmitted"),submitted.length);
-    animateNumber($("overviewPartners"),(realtime.partners||[]).length);
-    updateBadge("taskBadge",toDo.length);
+    const overdueCount=groups.todo.filter(task=>taskIsOverdue(task,today)).length;
+    updateTaskCounts(groups.todo.length,overdueCount,groups.submitted.length);
+    updateBadge("taskBadge",groups.todo.length);
     if(taskDialogView?.mode==="member")syncTaskDialog();
   }
-  function animateNumber(el,to){if(!el)return;el.textContent=to;}
-  function taskCardHTML(task){
+  function taskRowHTML(task,today){
     const title=esc(task.title||"Untitled task");
-    return `<article class="my-task-card">
-      <div class="my-task-card-header"><h3>${title}</h3>${taskStatusBadge(task)}</div>
-      <div class="task-context">${taskContextHTML(task)}</div>
-      <button type="button" class="btn btn-gold" aria-label="View Task: ${title}" data-task-view="${esc(task.id)}">View Task</button>
+    const status=taskStatus(task);
+    const overdue=taskIsOverdue(task,today);
+    const due=taskDateValue(task.dueDate);
+    return `<article class="my-task-row">
+      <div>
+        <div class="my-task-row-heading"><h3>${title}</h3>${taskStatusBadge(task,overdue&&status==="pending"?"overdue":status)}</div>
+        <div class="my-task-row-meta">
+          <span>${esc(taskTypeName(task))}</span>
+          ${Number.isFinite(due)?`<time datetime="${new Date(due).toISOString().slice(0,10)}"${overdue?" data-overdue":""}>${ic('cal')}${taskDueText(task)}${overdue&&status==="revision_required"?" · Overdue":""}</time>`:""}
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost" aria-label="View details for ${title}" data-task-view="${esc(task.id)}">View details</button>
     </article>`;
   }
 
@@ -3785,22 +4374,27 @@ window.signInWithGoogle=async()=>{
     if(dialog.open)dialog.close();
     if(view.previewUrl)URL.revokeObjectURL(view.previewUrl);
     $("taskSubmissionForm").reset();
-    $("taskSubmissionFile").setCustomValidity("");
-    $("taskSubmissionLink").setCustomValidity("");
+    $("taskFollowupForm").reset();
+    setFieldError($("taskFollowupMessage"),"");
+    $("taskFollowupStatus").textContent="";
+    for(const id of taskSubmissionInputIds)setFieldError($(id),"");
     $("taskSubmissionLinkPreview").removeAttribute("href");
     $("taskSubmissionLinkPreview").hidden=true;
-    for(const id of ["taskDialogHeading","taskDialogStatus","taskDialogContext","taskDialogDescription","taskDialogNotice",
+    for(const id of ["taskDialogHeading","taskDialogStatus","taskDialogContext","taskDialogDescription","taskDialogOutput","taskDialogNotice",
       "taskDialogAttachments","taskDialogFeedback","taskDialogHistory","taskDialogAdminReview","taskSubmissionFilePreview","taskDialogMessage"]){
       $(id).replaceChildren();
     }
-    if(restoreFocus&&isCurrentSession())focusTaskTrigger(view.task.id,view.mode);
+    if(restoreFocus&&isCurrentSession()){
+      if(view.trigger?.isConnected)view.trigger.focus({preventScroll:true});
+      else focusTaskTrigger(view.task.id,view.mode);
+    }
   }
-  function openTaskDialog(id,mode){
+  function openTaskDialog(id,mode,trigger=null){
     const task=visibleTask(id,mode);
     const dialog=$("taskDialog");
     if(!task||dialog.open)return;
     resetTaskView();
-    taskDialogView={task,mode,history:null,historyRequest:0};
+    taskDialogView={task,mode,trigger,history:null,historyRequest:0};
     syncTaskDialog();
     dialog.querySelector(".task-dialog-body").scrollTop=0;
     dialog.showModal();
@@ -3816,16 +4410,32 @@ window.signInWithGoogle=async()=>{
     if(status!==previousStatus||task.latestSubmissionId!==view.task.latestSubmissionId)view.sent=false;
     view.task=task;
     renderTaskDialogAttachments(view);
+    renderTaskDialogDetails(task);
+    renderTaskDialogStatus(view);
     const key=JSON.stringify([status,task.latestSubmissionId,taskDateValue(task.submittedAt||task.submission?.submittedAt),
       taskDateValue(task.submission?.editedAt),taskDateValue(task.approvedAt),taskDateValue(task.latestReview?.reviewedAt),task.latestReview?.feedback]);
     if(view.historyKey===key)return;
     view.historyKey=key;
-    $("taskDialogHeading").textContent=task.title||"Untitled task";
-    $("taskDialogContext").innerHTML=taskContextHTML(task);
-    $("taskDialogDescription").textContent=task.description||"No description provided.";
     renderTaskDialogFeedback(view);
-    renderTaskDialogStatus(view);
     loadTaskDialogHistory(view);
+  }
+  function renderTaskDialogDetails(task){
+    $("taskDialogHeading").textContent=task.title||"Untitled task";
+    const due=taskDateValue(task.dueDate);
+    const context=[
+      ["Task type",taskTypeName(task)],
+      ["Event",taskEventName(task)],
+      ["Partnership",String(task.partnership||"").trim()],
+      ["Due date",Number.isFinite(due)?taskDueFormat.format(due):""]
+    ];
+    $("taskDialogContext").innerHTML=context.filter(([,value])=>value)
+      .map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("");
+    const instructions=String(task.description||task.desc||"").trim();
+    const expectedOutput=String(task.expectedOutput||"").trim();
+    $("taskDialogDescription").textContent=instructions;
+    $("taskDialogInstructions").hidden=!instructions;
+    $("taskDialogOutput").textContent=expectedOutput;
+    $("taskDialogExpectedOutput").hidden=!expectedOutput;
   }
   function taskDialogLink(value,label){
     const url=safeTaskLink(value);
@@ -3839,9 +4449,10 @@ window.signInWithGoogle=async()=>{
     const task=view.task;
     const moa=task.moaRefId&&realtime.documents.find(item=>item.id===task.moaRefId&&item.downloadUrl);
     const moaLink=moa?`<button class="task-file-link" type="button" data-task-moa="${esc(moa.id)}">${ic('file')}View ${esc(moa.title||"reference MOA")}</button>`:"";
-    const attachments=[moaLink,taskDialogLink(task.referenceLink),taskDownloadButton(task.referenceFile,"reference")].filter(Boolean);
-    const markup=attachments.length?`<ul class="task-dialog-links">${attachments.map(link=>`<li>${link}</li>`).join("")}</ul>`:
-      `<p class="task-dialog-muted">${task.moaRefId?"The reference MOA is unavailable.":"No attachments provided"}</p>`;
+    const unavailableMoa=task.moaRefId&&!moa?'<span class="task-dialog-muted">The reference MOA is unavailable.</span>':"";
+    const attachments=[moaLink||unavailableMoa,taskDialogLink(task.referenceLink),taskDownloadButton(task.referenceFile,"reference")].filter(Boolean);
+    const markup=attachments.length?`<ul class="task-dialog-links">${attachments.map(link=>`<li>${link}</li>`).join("")}</ul>`:"";
+    $("taskDialogReferences").hidden=!attachments.length;
     if(view.attachmentsMarkup!==markup){
       $("taskDialogAttachments").innerHTML=markup;
       view.attachmentsMarkup=markup;
@@ -3851,18 +4462,115 @@ window.signInWithGoogle=async()=>{
     const ms=taskDateValue(value);
     return Number.isFinite(ms)?`<time datetime="${new Date(ms).toISOString()}">${esc(fmtTs(value))}</time>`:"";
   }
-  function renderTaskDialogFeedback(view){
+  const taskFollowupLabels={
+    task_reminder:"Follow-up reminder",
+    task_progress_requested:"Progress update requested",
+    task_deadline_extended:"Deadline extended",
+    task_instructions_updated:"Instructions updated",
+    task_announcement:"Task announcement",
+    task_cancelled:"Task cancelled",
+    task_completed:"Task completed"
+  };
+  const sendableFollowupTypes=new Set(["task_reminder","task_progress_requested","task_announcement"]);
+  function canSendTaskFollowup(view){
+    return view?.mode==="review"&&isCurrentSession()&&currentProfile.role==="admin"&&
+      Boolean(view.task.assignedTo)&&["pending","revision_required","overdue"].includes(taskStatus(view.task));
+  }
+  async function sendTaskFollowup(event){
+    event.preventDefault();
+    const view=taskDialogView;
+    if(!canSendTaskFollowup(view)||view.sendingFollowup)return;
+    const input=$("taskFollowupMessage");
+    const body=input.value.trim();
+    setFieldError(input,body?"":"Enter a message for the member.");
+    if(!body){input.focus();return;}
+    const type=$("taskFollowupType").value;
+    if(!sendableFollowupTypes.has(type))return;
     const task=view.task;
-    const review=task.latestReview;
-    const approved=taskStatus(task)==="approved";
-    const text=review?.feedback||(approved?"Approved by the Council.":review?.status==="revision_required"?"The Council requested revisions.":"");
-    $("taskDialogFeedback").innerHTML=text
-      ?`<p class="task-dialog-copy">${esc(text)}</p><div class="task-dialog-muted">${taskDialogTimestamp(review?.reviewedAt||task.approvedAt)}</div>`
-      :'<p class="task-dialog-muted">No admin feedback yet.</p>';
+    const user=currentUser;
+    const status=$("taskFollowupStatus");
+    view.sendingFollowup=true;
+    renderTaskDialogStatus(view);
+    status.textContent="";
+    try{
+      const confirmed=await confirmAdminAction({
+        title:"Send this task update?",
+        description:"The assigned member will receive this message in their notifications.",
+        confirmLabel:"Send update",
+        details:[["Task",task.title||"Untitled task"],["Member",taskAssignee(task).name],["Update",taskFollowupLabels[type]],["Message",body]]
+      });
+      if(!confirmed||taskDialogView!==view||!canSendTaskFollowup(view)||!isCurrentSession(user))return;
+      await addDoc(collection(db,"notifications"),{
+        userId:task.assignedTo,taskId:task.id,type,title:taskFollowupLabels[type],body,
+        read:false,createdBy:user.uid,createdAt:serverTimestamp()
+      });
+      if(taskDialogView===view&&isCurrentSession(user)){
+        $("taskFollowupForm").reset();
+        status.textContent="Update posted to the member’s notifications.";
+      }
+    }catch(error){
+      console.error("Could not post task update",error);
+      if(taskDialogView===view)status.textContent="Could not post this update. Please try again.";
+    }finally{
+      view.sendingFollowup=false;
+      if(taskDialogView===view)renderTaskDialogStatus(view);
+    }
+  }
+  function taskFollowups(view){
+    const task=view.task;
+    const reviews=new Map();
+    for(const attempt of view.history||[]){
+      if(attempt.review)reviews.set(attempt.id,attempt.review);
+    }
+    if(task.latestReview)reviews.set(task.latestReview.submissionId||"legacy",task.latestReview);
+    else if(task.approvedAt||taskStatus(task)==="approved")reviews.set("legacy",{status:"approved",reviewedAt:task.approvedAt});
+    const updates=[];
+    for(const review of reviews.values()){
+      if(review.status!=="approved"&&review.status!=="revision_required")continue;
+      const approved=review.status==="approved";
+      updates.push({
+        title:approved?"Task approved":"Revisions requested",
+        body:review.feedback||(approved?"Approved by the Council.":"The Council requested revisions."),
+        date:review.reviewedAt
+      });
+    }
+    if(view.mode==="member"){
+      for(const notice of realtime.notifications){
+        if(notice.taskId!==task.id||!Object.hasOwn(taskFollowupLabels,notice.type))continue;
+        updates.push({
+          title:taskFollowupLabels[notice.type], body:notice.body, date:notice.createdAt,
+          progressRequested:notice.type==="task_progress_requested"
+        });
+      }
+    }
+    return updates.sort((a,b)=>compareTaskDates(taskDateValue(a.date),taskDateValue(b.date),true));
+  }
+  function renderTaskDialogFeedback(view){
+    const updates=taskFollowups(view);
+    const canReply=["pending","revision_required","overdue"].includes(taskStatus(view.task));
+    const latestRequest=canReply&&updates.find(update=>update.progressRequested);
+    const reply=latestRequest
+      ?`mailto:${MEDIA_INBOX}?subject=${encodeURIComponent(`Progress update: ${view.task.title||"Assigned task"}`)}`:"";
+    const markup=updates.length?`<ol class="task-attempts">${updates.map((update,index)=>`
+      <li${index===0?' class="task-latest-update"':""}>
+        <header>
+          <strong>${esc(update.title)}</strong>
+          <div class="task-dialog-muted">${index===0?'<span class="task-update-latest">Latest update</span> ':""}${taskDialogTimestamp(update.date)}</div>
+        </header>
+        ${update.body?`<p class="task-dialog-copy">${esc(update.body)}</p>`:""}
+        ${update===latestRequest?`<a class="task-file-link" href="${esc(reply)}">Reply by email</a>`:""}
+      </li>`).join("")}</ol>`:'<p class="task-dialog-muted">No admin updates yet.</p>';
+    if(view.followupsMarkup!==markup){
+      $("taskDialogFeedback").innerHTML=markup;
+      view.followupsMarkup=markup;
+    }
   }
   function renderTaskDialogStatus(view){
     const status=view.sent?"submitted":taskStatus(view.task);
+    const displayStatus=status==="pending"&&taskIsOverdue(view.task,taskDayStart())?"overdue":status;
     const editable=view.mode==="member"&&(status==="pending"||status==="revision_required");
+    $("taskFollowupForm").hidden=!canSendTaskFollowup(view);
+    $("taskFollowupFields").disabled=Boolean(view.sendingFollowup);
     const messages={
       submitted:"Your task has been submitted and is currently under review.",
       approved:"Approved by the Council. It is locked, but you can still view it anytime.",
@@ -3871,7 +4579,7 @@ window.signInWithGoogle=async()=>{
     const notice=$("taskDialogNotice");
     notice.textContent=view.mode==="review"&&status==="submitted"?"This submission is ready for Council review.":messages[status]||"";
     notice.hidden=!notice.textContent;
-    $("taskDialogStatus").innerHTML=taskStatusBadge(view.task,status);
+    $("taskDialogStatus").innerHTML=taskStatusBadge(view.task,displayStatus);
     $("taskSubmissionForm").hidden=!editable;
     $("taskSubmissionForm").setAttribute("aria-busy",String(Boolean(view.saving)));
     $("taskSubmissionFields").disabled=!editable||Boolean(view.saving);
@@ -3907,6 +4615,7 @@ window.signInWithGoogle=async()=>{
       const attempts=await getTaskHistory(view.task);
       if(!active())return;
       view.history=attempts;
+      renderTaskDialogFeedback(view);
       history.innerHTML=attempts.length?`<ol class="task-attempts">${attempts.map(taskAttemptHTML).join("")}</ol>`:
         '<p class="task-dialog-muted">No submissions yet.</p>';
       const reviewFields=view.mode==="review"?adminTaskReviewFields(view.task):"";
@@ -3919,17 +4628,15 @@ window.signInWithGoogle=async()=>{
       if(active())history.setAttribute("aria-busy","false");
     }
   }
-  function downloadTaskFile(file){
+  async function downloadTaskFile(file){
+    const user=currentUser;
     if(!file?.dataUrl)return;
+    const name=file.name||"task-file";
+    if(!await confirmAction({
+      title:"Download file?",description:"Save this file to your device.",confirmLabel:"Download",details:[["File",name]]
+    })||!isCurrentSession(user))return;
     try{
-      const url=dataUrlToBlobUrl(file.dataUrl,"application/octet-stream");
-      const anchor=document.createElement("a");
-      anchor.href=url;
-      anchor.download=file.name||"task-file";
-      $("taskDialog").append(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      triggerFileDownload(file.dataUrl,"application/octet-stream",name,$("taskDialog"));
     }catch(error){
       console.error("Task attachment download",error);
       $("taskDialogMessage").textContent="This file could not be downloaded.";
@@ -3943,37 +4650,64 @@ window.signInWithGoogle=async()=>{
     const input=$("taskSubmissionFile");
     const preview=$("taskSubmissionFilePreview");
     const file=input.files[0];
-    input.setCustomValidity("");
     preview.replaceChildren();
-    if(!file)return;
-    try{
-      validateTaskFile(file);
-      view.previewUrl=URL.createObjectURL(file);
-      const kb=Math.max(1,Math.ceil(file.size/1024));
-      const image=/^image\/(png|jpeg|webp)$/.test(file.type)
-        ?`<img src="${view.previewUrl}" alt="Selected file preview">`:"";
-      preview.innerHTML=`${image}<a href="${view.previewUrl}" target="_blank" rel="noopener noreferrer">${ic('file')}${esc(file.name)} · ${kb} KB</a>`;
-    }catch(error){
-      input.setCustomValidity(error.message);
-      preview.textContent=error.message;
-    }
+    if(!file||input.getAttribute("aria-invalid")==="true")return;
+    view.previewUrl=URL.createObjectURL(file);
+    const kb=Math.max(1,Math.ceil(file.size/1024));
+    const image=/^image\/(png|jpeg|webp)$/.test(file.type)
+      ?`<img src="${view.previewUrl}" alt="Selected file preview">`:"";
+    preview.innerHTML=`${image}<a href="${view.previewUrl}" target="_blank" rel="noopener noreferrer">${ic('file')}${esc(file.name)} · ${kb} KB</a>`;
   }
   function previewTaskLink(){
-    const input=$("taskSubmissionLink");
     const preview=$("taskSubmissionLinkPreview");
-    const value=input.value.trim();
-    const url=safeTaskLink(value);
-    input.setCustomValidity(value&&!url?"Enter a link beginning with https:// or http://.":"");
+    const url=safeTaskLink($("taskSubmissionLink").value);
     preview.hidden=!url;
     if(url)preview.href=url;
     else preview.removeAttribute("href");
   }
+  const taskSubmissionInputIds=["taskSubmissionFile","taskSubmissionLink","taskSubmissionText","taskSubmissionNotes"];
+  function taskSubmissionDraft(){
+    return {
+      file:$("taskSubmissionFile").files[0]||null,
+      link:$("taskSubmissionLink").value.trim(),
+      text:$("taskSubmissionText").value.trim(),
+      notes:$("taskSubmissionNotes").value.trim()
+    };
+  }
+  function validateTaskSubmission({file,link,text,notes},requireOutput){
+    const errors={};
+    if(file){
+      try{validateTaskFile(file);}
+      catch(error){errors.taskSubmissionFile=error.message;}
+    }
+    if(link&&!safeTaskLink(link))errors.taskSubmissionLink="Enter a valid link starting with https:// or http://.";
+    if(text.length>5000)errors.taskSubmissionText="Keep your submission to 5,000 characters or fewer.";
+    if(notes.length>5000)errors.taskSubmissionNotes="Keep your notes to 5,000 characters or fewer.";
+    if(requireOutput&&!file&&!link&&!text)errors.taskSubmissionText="Enter your work here or add a file or link above.";
+    for(const id of taskSubmissionInputIds)setFieldError($(id),errors[id]||"");
+    return Object.keys(errors)[0];
+  }
   async function handleTaskSubmission(event){
     event.preventDefault();
     const view=taskDialogView;
-    if(!isCurrentSession()||!view||view.mode!=="member"||view.saving||view.sent)return;
+    const user=currentUser;
+    if(!isCurrentSession(user)||!view||view.mode!=="member"||view.confirming||view.saving||view.sent)return;
     const status=taskStatus(view.task);
     if(status!=="pending"&&status!=="revision_required")return;
+    view.attemptedSubmit=true;
+    const draft=taskSubmissionDraft();
+    const invalidField=validateTaskSubmission(draft,true);
+    if(invalidField){
+      $(invalidField).focus();
+      return;
+    }
+    view.confirming=true;
+    const confirmed=await confirmAction({
+      title:"Submit task?",description:"The Council will review your work. You can edit it if the Council requests a revision.",
+      confirmLabel:"Submit task",details:[["Task",view.task.title||"Untitled task"]]
+    });
+    view.confirming=false;
+    if(!confirmed||!isCurrentSession(user)||taskDialogView!==view||taskStatus(view.task)!==status)return;
     const previousSubmissionId=view.task.latestSubmissionId;
     const form=$("taskSubmissionForm");
     const message=$("taskDialogMessage");
@@ -3981,15 +4715,12 @@ window.signInWithGoogle=async()=>{
     message.replaceChildren();
     renderTaskDialogStatus(view);
     try{
-      await submitTaskWork(view.task.id,{
-        file:$("taskSubmissionFile").files[0]||null,
-        link:$("taskSubmissionLink").value,
-        text:$("taskSubmissionText").value,
-        notes:$("taskSubmissionNotes").value
-      });
+      await submitTaskWork(view.task.id,draft);
       if(taskDialogView!==view||!isCurrentSession())return;
       view.sent=taskStatus(view.task)===status&&view.task.latestSubmissionId===previousSubmissionId;
       form.reset();
+      view.attemptedSubmit=false;
+      validateTaskSubmission(taskSubmissionDraft(),false);
       previewTaskFile();
       previewTaskLink();
       $("taskDialog").querySelector(".task-dialog-body").scrollTop=0;
@@ -4002,21 +4733,39 @@ window.signInWithGoogle=async()=>{
     }
   }
   $("taskSearch").addEventListener("input",renderTasks);
-  $("taskEventFilter").addEventListener("change",renderTasks);
+  $("taskStatusFilter").addEventListener("change",renderTasks);
+  $("taskTypeFilter").addEventListener("change",renderTasks);
   $("taskSort").addEventListener("change",renderTasks);
+  $("taskResetFilters").addEventListener("click",()=>{
+    resetTaskFilters();
+    renderTasks();
+    $("taskSearch").focus();
+  });
   $("taskListViews").addEventListener("click",event=>{
     const button=event.target.closest("[data-task-list-view]");
     if(!button||button.dataset.taskListView===taskListView)return;
     setTaskListView(button.dataset.taskListView);
     renderTasks();
   });
-  $("taskSubmissionFile").addEventListener("change",previewTaskFile);
-  $("taskSubmissionLink").addEventListener("input",previewTaskLink);
+  $("taskSubmissionForm").addEventListener("input",event=>{
+    if(!taskDialogView||event.target.id==="taskSubmissionFile"||!taskSubmissionInputIds.includes(event.target.id))return;
+    validateTaskSubmission(taskSubmissionDraft(),taskDialogView.attemptedSubmit);
+    if(event.target.id==="taskSubmissionLink")previewTaskLink();
+  });
+  $("taskSubmissionFile").addEventListener("change",()=>{
+    if(!taskDialogView)return;
+    validateTaskSubmission(taskSubmissionDraft(),taskDialogView.attemptedSubmit);
+    previewTaskFile();
+  });
   $("taskSubmissionForm").addEventListener("submit",handleTaskSubmission);
+  $("taskFollowupForm").addEventListener("submit",sendTaskFollowup);
+  $("taskFollowupMessage").addEventListener("input",event=>{
+    if(event.target.value.trim())setFieldError(event.target,"");
+  });
   $("taskDialog").addEventListener("close",()=>{if(!$("taskDialog").open)resetTaskView(true);});
   document.addEventListener("click",event=>{
     const button=event.target.closest("[data-task-view]");
-    if(button)openTaskDialog(button.dataset.taskView,button.dataset.taskMode==="review"?"review":"member");
+    if(button)openTaskDialog(button.dataset.taskView,button.dataset.taskMode==="review"?"review":"member",button);
   });
   $("taskDialog").addEventListener("click",event=>{
     const view=taskDialogView;
@@ -4040,6 +4789,7 @@ window.signInWithGoogle=async()=>{
   function taskStatus(task){
     const status=task?.status;
     if(status==="under_review")return "submitted";
+    if(status==="canceled")return "cancelled";
     return Object.hasOwn(taskStatusLabels,status)?status:"pending";
   }
   function fmtTs(ts){try{const d=ts&&ts.toDate?ts.toDate():ts?new Date(ts):null;return d?d.toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"just now";}catch(e){return "";}}
@@ -4125,7 +4875,7 @@ window.signInWithGoogle=async()=>{
       });
     });
   }
-  async function reviewTask(id,status,feedback){
+  async function reviewTask(id,status,feedback,submissionId){
     const visible=visibleTask(id,"review");
     const user=currentUser;
     const text=feedback.trim();
@@ -4134,7 +4884,6 @@ window.signInWithGoogle=async()=>{
       throw new Error("Add feedback up to 2,000 characters when requesting revisions.");
     }
     const taskRef=doc(db,"tasks",id);
-    const submissionId=visible.latestSubmissionId||"legacy";
     const approved=status==="approved";
     const notificationRef=doc(collection(db,"notifications"));
     await runTransaction(db,async transaction=>{
@@ -4170,7 +4919,20 @@ window.signInWithGoogle=async()=>{
   window.copyPartner=async id=>{const p=realtime.partners.find(x=>x.id===id);if(!p)return;try{await navigator.clipboard.writeText([p.name,p.contact,p.email,p.phone,p.notes].filter(Boolean).join("\n"));showToast("Copied to clipboard.");}catch(e){showToast("Could not copy.","error");}};
   window.editPartner=async id=>{const p=realtime.partners.find(x=>x.id===id);if(!p)return;$("partnerEditId").value=p.id;$("partnerName").value=p.name||"";$("partnerContact").value=p.contact||"";$("partnerEmail").value=p.email||"";$("partnerPhone").value=p.phone||"";$("partnerNotes").value=p.notes||"";$("partnerSaveBtn").textContent="Save Changes";$("partnerForm").style.display="block";};
   window.savePartnerForm=async()=>{if(currentProfile?.role!=="admin")return;const name=$("partnerName").value.trim();if(!name){$("partnerFormMsg").textContent="Organization name is required.";return;}const id=$("partnerEditId").value;const data={name,contact:$("partnerContact").value.trim(),email:$("partnerEmail").value.trim(),phone:$("partnerPhone").value.trim(),notes:$("partnerNotes").value.trim(),updatedAt:serverTimestamp()};if(id)await updateDoc(doc(db,"partners",id),data);else await addDoc(collection(db,"partners"),{...data,createdAt:serverTimestamp()});["partnerEditId","partnerName","partnerContact","partnerEmail","partnerPhone","partnerNotes"].forEach(i=>$(i).value="");$("partnerForm").style.display="none";showToast("Partner saved.");};
-  window.deletePartner=async id=>{if(currentProfile?.role!=="admin")return;if(confirm("Remove this partner organization?")){await deleteDoc(doc(db,"partners",id));showToast("Partner removed.");}};
+  async function confirmAdminAction(options){
+    const user=currentUser;
+    if(!isCurrentSession(user)||currentProfile.role!=="admin")return false;
+    return await confirmAction(options)&&isCurrentSession(user)&&currentProfile.role==="admin";
+  }
+  window.deletePartner=async id=>{
+    const partner=realtime.partners.find(item=>item.id===id);
+    if(!partner||!await confirmAdminAction({
+      title:"Remove partner?",description:"This organization will be removed from the Partners list.",
+      confirmLabel:"Remove partner",details:[["Organization",partner.name||"Partner organization"]]
+    }))return;
+    try{await deleteDoc(doc(db,"partners",id));showToast("Partner removed.");}
+    catch(error){console.error("Remove partner",error);showToast("Could not remove the partner.","error");}
+  };
 
   // ---------- Profile ----------
   function renderProfileCard(){
@@ -4197,21 +4959,96 @@ window.signInWithGoogle=async()=>{
     $("profileMsg").textContent="Saved.";
     showToast("Profile updated.");
   };
-  window.changePassword=async()=>{showToast("Use 'Forgot password?' on the login screen to reset your Firebase password.");};
+  window.changePassword=async()=>{
+    const user=currentUser;
+    if(!isCurrentSession(user))return;
+    const button=$("profileResetButton"), message=$("pwMsg");
+    if(button.disabled)return;
+    if(!await confirmAction({
+      title:"Send password reset email?",description:"Use the link in the email to set a new password.",
+      confirmLabel:"Send reset email",details:[["Email",user.email]]
+    })||!isCurrentSession(user))return;
+    button.disabled=true;
+    message.textContent="";
+    try{
+      await sendPasswordResetEmail(auth,user.email);
+      if(isCurrentSession(user))message.textContent="Password reset requested. Check your inbox for a link.";
+    }catch(error){
+      if(isCurrentSession(user))message.textContent=friendlyAuthError(error);
+    }finally{button.disabled=false;}
+  };
 
   // ---------- Admin members ----------
   window.renderMembers=()=>{if(currentProfile?.role!=="admin")return;const q=($("memberSearch")?.value||"").trim().toLowerCase();const list=realtime.members.filter(m=>!q||(m.displayName||"").toLowerCase().includes(q)||(m.email||"").toLowerCase().includes(q));$("membersList").innerHTML=list.length?list.map(memberRowHTML).join(""):'<p class="empty-note">No members match your search.</p>';};
   function memberRowHTML(m){const self=m.id===currentUser.uid;return `<div class="member-row"><div class="member-info"><strong>${esc(m.displayName||m.email)}</strong><span class="member-email">${esc(m.email)}</span></div><span class="status-pill ${m.role==="admin"?"pill-gold":""}">${esc(m.role||"member").toUpperCase()}</span><span class="status-pill ${m.active===false?"pill-off":""}">${m.active===false?"REVOKED":"ACTIVE"}</span><div class="member-actions">${!self?`<button class="btn btn-ghost btn-sm" onclick="toggleMemberAccess('${esc(m.id)}',${m.active!==false})">${m.active===false?"Grant":"Revoke"} Access</button><button class="btn btn-ghost btn-sm" onclick="toggleMemberRole('${esc(m.id)}','${esc(m.role||"member")}')">${m.role==="admin"?"Demote":"Promote"} Role</button>`:""} </div></div>`;}
-  window.toggleMemberAccess=async(uid,active)=>{if(currentProfile?.role!=="admin")return;await updateDoc(doc(db,"users",uid),{active:!active,updatedAt:serverTimestamp()});showToast(active?"Access revoked.":"Access granted.");};
-  window.toggleMemberRole=async(uid,role)=>{if(currentProfile?.role!=="admin")return;await updateDoc(doc(db,"users",uid),{role:role==="admin"?"member":"admin",updatedAt:serverTimestamp()});showToast("Role updated.");};
+  async function changeMemberPermission(uid,{field,previous,value,title,description,confirmLabel,success}){
+    const admin=currentUser;
+    const member=realtime.members.find(item=>item.id===uid);
+    if(!member||uid===admin?.uid)return;
+    if(!await confirmAdminAction({
+      title,description,confirmLabel,details:[["Member",member.displayName||member.email||"Member"]]
+    }))return;
+    const memberRef=doc(db,"users",uid);
+    try{
+      await runTransaction(db,async transaction=>{
+        const snapshot=await transaction.get(memberRef);
+        if(!isCurrentSession(admin)||currentProfile.role!=="admin")throw new Error("Sign in again as a Council Admin.");
+        const current=snapshot.data();
+        const permission=field==="active"?current?.active!==false:current?.role||"member";
+        if(!current||permission!==previous)throw new Error("This member’s permissions changed. Review the current permissions and try again.");
+        transaction.update(memberRef,{[field]:value,updatedAt:serverTimestamp()});
+      });
+      if(isCurrentSession(admin))showToast(success);
+    }catch(error){
+      if(isCurrentSession(admin))showToast(error.message||"Could not update the member’s permissions.","error");
+    }
+  }
+  window.toggleMemberAccess=(uid,active)=>changeMemberPermission(uid,{
+    field:"active",previous:active,value:!active,
+    title:active?"Revoke member access?":"Grant member access?",
+    description:active?"This member will lose access to the TSA External dashboard.":"This member will be able to access the TSA External dashboard.",
+    confirmLabel:active?"Revoke access":"Grant access",
+    success:active?"Access revoked.":"Access granted."
+  });
+  window.toggleMemberRole=(uid,role)=>{
+    const promote=role!=="admin";
+    return changeMemberPermission(uid,{
+      field:"role",previous:role,value:promote?"admin":"member",
+      title:promote?"Promote member to Council Admin?":"Demote Council Admin to member?",
+      description:promote?"This member will gain access to Council Admin actions.":"This member will lose access to Council Admin actions.",
+      confirmLabel:promote?"Promote member":"Demote member",success:"Role updated."
+    });
+  };
   window.addMember=async()=>{if(currentProfile?.role!=="admin")return;const email=$("newMemberEmail").value.trim().toLowerCase(),role=$("newMemberRole").value;if(!email||!email.includes("@")){$("addMemberMsg").textContent="Enter a valid email.";return;}const existing=await rosterByEmail(email);if(existing){$("addMemberMsg").textContent="That email is already on the roster.";return;}await setDoc(doc(db,"roster",emailKey(email)),{email,name:"",role,active:true,createdAt:serverTimestamp(),createdBy:currentUser.uid});$("newMemberEmail").value="";$("addMemberMsg").textContent="Roster entry created. The member can now create a password account or use Google.";showToast("Envoy added to the roster.");};
 
   // ---------- Admin tasks ----------
+  const TASK_TYPES=["Email","MOA","Documentation","Social Media","Coordination","Partnership","Event Preparation","Other"];
   const selectedTaskAssignees=new Set();
-  function activeTaskMembers(){return (realtime.members||[]).filter(member=>member.active!==false);}
+  const assignmentValidationFields=["taskTitle","taskType","taskDue","taskDesc","taskAssigneeSearch","taskReferenceLink","taskReferenceFile"];
+  let confirmingAssignment=false;
+
+  function taskMemberName(member){
+    const name=String(member.displayName||"").trim();
+    const email=String(member.email||"").trim();
+    if(name&&name.toLowerCase()!==email.toLowerCase())return name;
+    const alias=email.split("@")[0].replace(/[._-]+/g," ").trim();
+    return alias||"Unnamed member";
+  }
+  function activeTaskMembers(){
+    return (realtime.members||[]).filter(member=>member.active!==false)
+      .sort((a,b)=>taskMemberName(a).localeCompare(taskMemberName(b),undefined,{sensitivity:"base"}));
+  }
+  function selectedAssignmentMembers(){
+    return activeTaskMembers().filter(member=>selectedTaskAssignees.has(member.id));
+  }
   function taskAssigneeCheckboxes(){return [...$("taskAssigneeList").querySelectorAll("input[type=checkbox]")];}
   function updateTaskAssigneeSelection(){
-    $("taskAssigneeCount").textContent=`${selectedTaskAssignees.size} selected`;
+    const selected=selectedAssignmentMembers();
+    $("taskAssigneeCount").textContent=`${selected.length} ${selected.length===1?"member":"members"} selected`;
+    $("taskAssigneeNames").hidden=!selected.length;
+    $("taskAssigneeNames").textContent=selected.map(taskMemberName).join(", ");
+    const search=$("taskAssigneeSearch");
+    if(search.getAttribute("aria-invalid")==="true")setFieldError(search,assignmentFieldError(search));
     const choices=taskAssigneeCheckboxes();
     const selectButton=$("taskAssigneeSelect");
     const allChecked=choices.length>0&&choices.every(choice=>choice.checked);
@@ -4227,11 +5064,11 @@ window.signInWithGoogle=async()=>{
     const activeIds=new Set(active.map(member=>member.id));
     for(const id of selectedTaskAssignees){if(!activeIds.has(id))selectedTaskAssignees.delete(id);}
     const search=$("taskAssigneeSearch").value.trim().toLowerCase();
-    const matching=active.filter(member=>[member.displayName,member.email].some(value=>String(value||"").toLowerCase().includes(search)));
+    const matching=active.filter(member=>[taskMemberName(member),member.email].some(value=>String(value||"").toLowerCase().includes(search)));
     list.innerHTML=matching.length?matching.map(member=>{
-      const name=member.displayName||member.email||"Envoy";
+      const name=taskMemberName(member);
       return `<label class="task-assignee-option"><input type="checkbox" value="${esc(member.id)}" ${selectedTaskAssignees.has(member.id)?"checked":""}>
-        <span>${esc(name)}${member.displayName&&member.email?`<small>${esc(member.email)}</small>`:""}</span></label>`;
+        <span>${esc(name)}${member.email?`<small>${esc(member.email)}</small>`:""}</span></label>`;
     }).join(""):`<p class="empty-note">${active.length?"No members match your search.":"No active members available."}</p>`;
     list.scrollTop=scrollTop;
     if(focused)taskAssigneeCheckboxes().find(choice=>choice.value===focused)?.focus({preventScroll:true});
@@ -4255,10 +5092,48 @@ window.signInWithGoogle=async()=>{
     }
     updateTaskAssigneeSelection();
   });
+  function assignmentFieldError(field){
+    const value=field.value.trim();
+    switch(field.id){
+      case "taskTitle": return value?"":"Enter a task title.";
+      case "taskType": return TASK_TYPES.includes(value)?"":"Choose a task type.";
+      case "taskDue": return field.validity.valid&&Number.isFinite(taskDateValue(value))?"":"Choose a valid due date.";
+      case "taskDesc": return value?"":"Enter instructions for this task.";
+      case "taskAssigneeSearch": return selectedAssignmentMembers().length?"":"Select at least one member.";
+      case "taskReferenceLink": return value&&!safeTaskLink(value)?"Enter a valid link that starts with http:// or https://.":"";
+      case "taskReferenceFile":
+        try{
+          if(field.files[0])validateTaskFile(field.files[0]);
+          return "";
+        }catch(error){return error.message;}
+    }
+    return "";
+  }
+  function updateAssignmentFileStatus(){
+    const field=$("taskReferenceFile");
+    const file=field.files[0];
+    $("taskReferenceStatus").textContent=file?(assignmentFieldError(field)?"File cannot be attached.":`${file.name} is ready to attach.`):"No file selected.";
+  }
+  $("assignTaskForm").addEventListener("input",event=>{
+    const field=event.target;
+    if(assignmentValidationFields.includes(field.id)&&field.getAttribute("aria-invalid")==="true"){
+      setFieldError(field,assignmentFieldError(field));
+    }
+  });
+  $("taskReferenceFile").addEventListener("change",event=>{
+    setFieldError(event.target,assignmentFieldError(event.target));
+    updateAssignmentFileStatus();
+  });
+  function resetAssignmentForm(){
+    $("assignTaskForm").reset();
+    for(const id of assignmentValidationFields)setFieldError($(id),"");
+    updateAssignmentFileStatus();
+    populateMoaSelectors();
+  }
   window.renderAssign=()=>{
     if(!isCurrentSession()||currentProfile.role!=="admin")return;
     renderTaskAssignees();
-    populateMoaSelectors();
+    populateTaskContextSelectors();
     updateBadge("assignBadge",0);
     renderSubmissions();
   };
@@ -4268,12 +5143,17 @@ window.signInWithGoogle=async()=>{
   let adminTaskListError=false;
   let latestAssignment;
   let assignmentEmailQueue=Promise.resolve();
+  const taskEmailStates=new Map();
+  const taskEmailLabels={
+    pending:"Sending email…",accepted:"Email accepted",queued:"Email queued",unconfirmed:"Email unconfirmed"
+  };
   function resetAdminTaskPanels(){
     adminTaskListError=false;
     submissionFilter="review";
     latestAssignment=undefined;
+    taskEmailStates.clear();
     selectedTaskAssignees.clear();
-    $("assignTaskForm").reset();
+    resetAssignmentForm();
     $("assignTaskFields").disabled=false;
     $("taskAssigneeList").replaceChildren();
     updateTaskAssigneeSelection();
@@ -4338,6 +5218,7 @@ window.signInWithGoogle=async()=>{
   function adminTaskHTML(t){
     const member=taskAssignee(t);
     const title=esc(t.title||"Untitled task");
+    const emailLabel=taskEmailLabels[taskEmailStates.get(t.id)];
     return `<article class="task-card">
       <div class="task-top"><h3>${title}</h3>${taskStatusBadge(t)}</div>
       <div class="admin-task-meta">
@@ -4345,39 +5226,114 @@ window.signInWithGoogle=async()=>{
         <span>Assigned to ${esc(member.name)}</span>
       </div>
       <div class="task-actions">
-        ${member.email?`<button type="button" class="btn btn-ghost btn-sm" data-admin-task-email="${esc(t.id)}">${ic('mail')}Email Member</button>`:""}
+        ${member.email?`<button type="button" class="btn btn-ghost btn-sm" data-admin-task-email="${esc(t.id)}"${emailLabel?" disabled":""}>${emailLabel||ic('mail')+"Email member"}</button>`:""}
         <button type="button" class="btn btn-gold btn-sm" aria-label="View Task: ${title}" data-task-view="${esc(t.id)}" data-task-mode="review">View Task</button>
       </div>
     </article>`;
   }
 
-  function populateMoaSelectors(){
-    const refs=(realtime.documents||[]).filter(d=>d.type==="reference");
-    const s=$("taskMoaRef");
-    if(s){
-      const selected=s.value;
-      s.innerHTML='<option value="">No reference MOA</option>'+refs.map(d=>`<option value="${esc(d.id)}">${esc(d.event)} — ${esc(d.title)}</option>`).join("");
-      if(refs.some(d=>d.id===selected))s.value=selected;
+  function assignmentContextKey(value){return String(value||"").trim().toLowerCase();}
+  function populateAssignmentSelect(select,values,placeholder){
+    const previous=select.value;
+    const distinct=new Map();
+    for(const raw of values){
+      const label=String(raw||"").trim();
+      const key=assignmentContextKey(label);
+      if(key&&!distinct.has(key))distinct.set(key,label);
     }
+    const labels=[...distinct.values()].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));
+    select.replaceChildren(new Option(placeholder,""),...labels.map(label=>new Option(label,label)));
+    select.value=distinct.get(assignmentContextKey(previous))||"";
   }
+  function populateTaskContextSelectors(){
+    const type=$("taskType");
+    if(type.options.length===1)type.append(...TASK_TYPES.map(label=>new Option(label,label)));
+    const tasks=realtime.allTasks||[];
+    const partners=(realtime.partners||[]).map(partner=>partner.name);
+    const partnerKeys=new Set(partners.map(assignmentContextKey));
+    // Older tasks and MOAs used the same field for event and partnership names.
+    const legacyEvents=[
+      ...tasks.filter(task=>!task.taskType).map(task=>task.event),
+      ...(realtime.documents||[]).map(document=>document.event)
+    ].filter(event=>!partnerKeys.has(assignmentContextKey(event)));
+    const events=[...tasks.filter(task=>task.taskType).map(task=>task.event),...legacyEvents];
+    populateAssignmentSelect($("taskEvent"),events,"No event");
+    populateAssignmentSelect($("taskPartnership"),partners,"No partnership");
+    populateMoaSelectors();
+  }
+  function populateMoaSelectors(){
+    const select=$("taskMoaRef");
+    const selected=select.value;
+    const contexts=new Set([$("taskEvent").value,$("taskPartnership").value].map(assignmentContextKey).filter(Boolean));
+    const related=document.createElement("optgroup");
+    related.label="Matching event or partnership";
+    const other=document.createElement("optgroup");
+    other.label="Other reference MOAs";
+    const refs=(realtime.documents||[]).filter(record=>record.type==="reference");
+    select.replaceChildren(new Option("No reference MOA",""));
+    for(const ref of refs){
+      const label=[ref.event,ref.title||ref.fileName||"Untitled MOA"].filter(Boolean).join(" — ");
+      const option=new Option(label,ref.id);
+      (contexts.has(assignmentContextKey(ref.event))?related:other).append(option);
+    }
+    if(related.childElementCount){
+      select.append(related);
+      if(other.childElementCount)select.append(other);
+    }else select.append(...other.children);
+    if(refs.some(record=>record.id===selected))select.value=selected;
+  }
+  $("taskEvent").addEventListener("change",populateMoaSelectors);
+  $("taskPartnership").addEventListener("change",populateMoaSelectors);
 
   window.createTask=async event=>{
     event.preventDefault();
     const button=$("assignTaskButton"), message=$("taskMsg");
-    if(!isCurrentSession()||currentProfile.role!=="admin"||button.disabled)return;
+    if(!isCurrentSession()||currentProfile.role!=="admin"||button.disabled||confirmingAssignment)return;
     const admin=currentUser;
-    const title=$("taskTitle").value.trim();
-    const selectedIds=[...selectedTaskAssignees];
-    if(!title||!selectedIds.length){
-      message.textContent="Add a title and select at least one member.";
-      if(!selectedIds.length)$("taskAssigneeSearch").focus();
+    let firstInvalid;
+    for(const id of assignmentValidationFields){
+      const field=$(id);
+      const error=assignmentFieldError(field);
+      setFieldError(field,error);
+      if(error&&!firstInvalid)firstInvalid=field;
+    }
+    if(firstInvalid){
+      firstInvalid.focus();
       return;
     }
+    const selected=selectedAssignmentMembers();
+    const selectedIds=selected.map(member=>member.id);
     const adminName=currentProfile.displayName||admin.email;
     const task={
-      title,event:$("taskEvent").value.trim(),description:$("taskDesc").value.trim(),dueDate:$("taskDue").value,
+      title:$("taskTitle").value.trim(),
+      taskType:$("taskType").value,
+      event:$("taskEvent").value,
+      partnership:$("taskPartnership").value,
+      description:$("taskDesc").value.trim(),
+      expectedOutput:$("taskExpectedOutput").value.trim(),
+      dueDate:$("taskDue").value,
       moaRefId:$("taskMoaRef").value||null
     };
+    const link=safeTaskLink($("taskReferenceLink").value);
+    const file=$("taskReferenceFile").files[0];
+    confirmingAssignment=true;
+    let confirmed;
+    try{
+      confirmed=await confirmAction({
+        title:"Confirm task assignment",
+        description:"Each selected member will receive this task and an in-app notification.",
+        confirmLabel:"Assign task",
+        details:[
+          ["Task title",task.title],
+          ["Task type",task.taskType],
+          ["Selected members",selected.map(taskMemberName).join(", ")],
+          ["Due date",taskDueFormat.format(taskDateValue(task.dueDate))]
+        ]
+      });
+    }finally{
+      confirmingAssignment=false;
+    }
+    if(!confirmed||!isCurrentSession(admin)||currentProfile.role!=="admin")return;
     const fields=$("assignTaskFields");
     button.disabled=true;
     fields.disabled=true;
@@ -4387,10 +5343,22 @@ window.signInWithGoogle=async()=>{
     let assignmentError;
     message.textContent=`Assigning to ${selectedIds.length} ${selectedIds.length===1?"member":"members"}…`;
     try{
-      const referenceLink=taskLink($("taskReferenceLink").value);
-      const referenceFile=await readTaskFile($("taskReferenceFile").files[0]);
-      if(referenceLink)task.referenceLink=referenceLink;
-      if(referenceFile)task.referenceFile=referenceFile;
+      if(link)task.referenceLink=link;
+      if(file){
+        $("taskReferenceStatus").textContent="Reading the reference file…";
+        try{
+          task.referenceFile=await readTaskFile(file);
+        }catch(error){
+          if(isCurrentSession(admin)){
+            setFieldError($("taskReferenceFile"),error.message);
+            $("taskReferenceStatus").textContent="File cannot be attached.";
+            message.textContent="";
+          }
+          return;
+        }
+        if(!isCurrentSession(admin))return;
+        $("taskReferenceStatus").textContent="Attaching the reference file…";
+      }
       // Each task carries its own reference file. Ten pairs fit within Firestore's 10 MiB request limit.
       const batchSize=10;
       for(let offset=0;offset<selectedIds.length;offset+=batchSize){
@@ -4398,10 +5366,11 @@ window.signInWithGoogle=async()=>{
         const ids=selectedIds.slice(offset,offset+batchSize);
         const activeIds=new Set(activeTaskMembers().map(member=>member.id));
         if(ids.some(id=>!activeIds.has(id)))throw new Error("A selected member is no longer active. Review the selection and try again.");
-        const members=ids.map(id=>({id,...taskAssignee({assignedTo:id})}));
-        await assignTaskBatch(task,members,admin,adminName);
+        const members=selected.slice(offset,offset+batchSize)
+          .map(member=>({id:member.id,name:taskMemberName(member),email:member.email||""}));
+        const assignedMembers=await assignTaskBatch(task,members,admin,adminName);
         if(!isCurrentSession(admin))return;
-        assigned.push(...members);
+        assigned.push(...assignedMembers);
         for(const id of ids)selectedTaskAssignees.delete(id);
         renderTaskAssignees();
         message.textContent=`Assigned to ${assigned.length} of ${selectedIds.length} selected members…`;
@@ -4417,12 +5386,13 @@ window.signInWithGoogle=async()=>{
     if(!isCurrentSession(admin))return;
     if(!assigned.length){
       message.textContent=assignmentError;
+      updateAssignmentFileStatus();
       return;
     }
     if(!assignmentError){
-      $("assignTaskForm").reset();
+      resetAssignmentForm();
       renderTaskAssignees();
-    }
+    }else updateAssignmentFileStatus();
     const memberCount=`${assigned.length} ${assigned.length===1?"member":"members"}`;
     const summary=assignmentError
       ? `Assigned to ${assigned.length} of ${selectedIds.length} selected members. Remaining active members stay selected. ${assignmentError}`
@@ -4434,8 +5404,10 @@ window.signInWithGoogle=async()=>{
 
   async function assignTaskBatch(task,members,admin,adminName){
     const batch=writeBatch(db);
+    const assigned=[];
     for(const member of members){
       const taskRef=doc(collection(db,"tasks"));
+      assigned.push({...member,taskId:taskRef.id});
       batch.set(taskRef,{
         ...task,assignedTo:member.id,assignedToEmail:member.email,assignedToName:member.name,
         status:"pending",submission:null,createdBy:admin.uid,createdByName:adminName,createdAt:serverTimestamp()
@@ -4446,23 +5418,44 @@ window.signInWithGoogle=async()=>{
         taskId:taskRef.id,read:false,createdAt:serverTimestamp()
       });
     }
-    await batch.commit();
+    // Snapshot listeners can render new rows before commit resolves.
+    for(const member of assigned)if(member.email)taskEmailStates.set(member.taskId,"pending");
+    try{
+      await batch.commit();
+      return assigned;
+    }catch(error){
+      if(isCurrentSession(admin))for(const member of assigned)updateTaskEmailState(member.taskId,"failed");
+      throw error;
+    }
+  }
+
+  function updateTaskEmailState(id,state){
+    const label=taskEmailLabels[state];
+    if(label)taskEmailStates.set(id,state);
+    else taskEmailStates.delete(id);
+    for(const button of $("submissionsList").querySelectorAll("[data-admin-task-email]")){
+      if(button.dataset.adminTaskEmail!==id)continue;
+      button.disabled=Boolean(label);
+      button.innerHTML=label||ic('mail')+"Email member";
+    }
   }
 
   function queueAssignmentEmails(task,members,admin,assignment,summary){
     const recipients=members.filter(member=>member.email);
     if(!recipients.length)return;
     $("taskMsg").textContent=`${summary} Sending email notices…`;
-    assignmentEmailQueue=assignmentEmailQueue.then(async()=>{
-      const counts={sent:0,queued:0,failed:0};
+    assignmentEmailQueue=assignmentEmailQueue.catch(()=>{}).then(async()=>{
+      const counts={accepted:0,queued:0,failed:0,unconfirmed:0};
       for(const recipient of recipients){
         if(!isCurrentSession(admin))return;
         const result=await sendAssignmentEmail(task,recipient,admin);
+        if(!isCurrentSession(admin))return;
+        updateTaskEmailState(recipient.taskId,result);
+        if(result==="cancelled")return;
         counts[result]++;
-        // EmailJS accepts one request per second. Keep consecutive assignment sends spaced apart.
-        if(window.emailjs)await new Promise(resolve=>setTimeout(resolve,1000));
       }
-      const delivery=[counts.sent&&`sent to ${counts.sent}`,counts.queued&&`queued for ${counts.queued}`,counts.failed&&`failed for ${counts.failed}`].filter(Boolean);
+      const delivery=[counts.accepted&&`accepted for ${counts.accepted}`,counts.queued&&`queued for ${counts.queued}`,
+        counts.failed&&`failed for ${counts.failed}`,counts.unconfirmed&&`unconfirmed for ${counts.unconfirmed}`].filter(Boolean);
       if(isCurrentSession(admin)&&latestAssignment===assignment)$("taskMsg").textContent=`${summary} Email ${delivery.join(", ")}.`;
     });
   }
@@ -4470,12 +5463,11 @@ window.signInWithGoogle=async()=>{
   async function sendAssignmentEmail(task,recipient,admin){
     const {email,name}=recipient;
     const {title,event:eventName,description,dueDate}=task;
-    try{
-      await sendTaskEmail(email,name,title,description,dueDate);
-      return "sent";
-    }catch{
-      if(!isCurrentSession(admin))return "failed";
-    }
+    const isAllowed=()=>isCurrentSession(admin)&&currentProfile.role==="admin";
+    const result=await sendTaskEmail(email,name,title,description,dueDate,isAllowed);
+    if(result!=="failed")return result;
+    if(!isAllowed())return "cancelled";
+    // A network error may follow provider acceptance. Queue only definite failures.
     try{
       await addDoc(collection(db,"mail"),{
         to:email,
@@ -4485,27 +5477,30 @@ window.signInWithGoogle=async()=>{
         }
       });
       return "queued";
-    }catch{return "failed";}
+    }catch(error){
+      const code=error?.code?.split("/").pop();
+      return ["invalid-argument","permission-denied","unauthenticated","failed-precondition"].includes(code)
+        ?"failed":"unconfirmed";
+    }
   }
 
   async function emailTaskAssignee(button){
     if(!isCurrentSession()||currentProfile.role!=="admin"||button.disabled)return;
     const admin=currentUser;
     const task=(realtime.allTasks||[]).find(t=>t.id===button.dataset.adminTaskEmail);
-    if(!task)return;
+    if(!task||taskEmailStates.has(task.id))return;
     const {name,email}=taskAssignee(task);
     if(!email)return;
-    button.disabled=true;
-    button.textContent="Sending…";
-    try{
-      await sendTaskEmail(email,name,task.title,task.description,task.dueDate);
-      if(isCurrentSession(admin))showToast(`Email sent to ${name}.`);
-      button.textContent="Sent";
-    }catch{
-      if(isCurrentSession(admin))showToast("Could not send email. Please try again.","error");
-      button.disabled=false;
-      button.innerHTML=ic('mail')+"Email Member";
-    }
+    updateTaskEmailState(task.id,"pending");
+    const result=await sendAssignmentEmail(task,{name,email},admin);
+    if(!isCurrentSession(admin))return;
+    updateTaskEmailState(task.id,result);
+    const message={
+      accepted:`Email accepted for ${name}.`,queued:`Email queued for ${name}.`,
+      failed:"Could not send email. Please try again.",
+      unconfirmed:"Delivery could not be confirmed. Check with the member before sending again."
+    }[result];
+    if(message)showToast(message,["failed","unconfirmed"].includes(result)?"error":undefined);
   }
 
   function adminTaskReviewFields(task){
@@ -4526,6 +5521,7 @@ window.signInWithGoogle=async()=>{
     if(!isCurrentSession()||currentProfile.role!=="admin"||!panel||button.disabled)return;
     const task=(realtime.allTasks||[]).find(t=>t.id===panel.dataset.adminTaskReview);
     if(!task||taskStatus(task)!=="submitted")return;
+    const submissionId=task.latestSubmissionId||"legacy";
     const admin=currentUser;
     const dialogStillOpen=()=>taskDialogView?.mode==="review"&&taskDialogView.task.id===task.id;
     const dialogMessage=$("taskDialogMessage");
@@ -4542,12 +5538,21 @@ window.signInWithGoogle=async()=>{
     }
     message.textContent="";
     feedbackInput.removeAttribute("aria-invalid");
+    const approved=action==="approved";
+    const confirmed=await confirmAdminAction({
+      title:approved?"Approve this submission?":"Request revisions?",
+      description:approved?"The task will move to Approved. The member will be notified.":"The member will be notified and can submit revised work.",
+      confirmLabel:approved?"Approve submission":"Request revisions",
+      details:[["Task",task.title||"Untitled task"],["Assigned to",taskAssignee(task).name],
+        ...(feedback?[["Council feedback",feedback]]:[])]
+    });
+    if(!confirmed||!dialogStillOpen()||!panel.isConnected||button.disabled)return;
     const buttons=panel.querySelectorAll("button");
     buttons.forEach(control=>control.disabled=true);
     feedbackInput.readOnly=true;
     panel.setAttribute("aria-busy","true");
     try{
-      await reviewTask(task.id,action,feedback);
+      await reviewTask(task.id,action,feedback,submissionId);
       if(!isCurrentSession(admin))return;
       const result=action==="approved"?"Task approved.":"Revisions requested.";
       if(dialogStillOpen())dialogMessage.textContent=result;
@@ -4576,8 +5581,47 @@ window.signInWithGoogle=async()=>{
   window.renderApplications=()=>{if(currentProfile?.role!=="admin")return;const q=($("applicationSearch")?.value||"").trim().toLowerCase();const list=realtime.applications.filter(a=>!q||((a.name||"")+" "+(a.organization||"")).toLowerCase().includes(q)||(a.email||"").toLowerCase().includes(q));$("applicationsList").innerHTML=list.length?list.map(a=>applicationCardHTML(a)).join(""):'<p class="empty-note">No applications yet.</p>';const pending=list.filter(a=>a.status==="pending").length;updateBadge("applicationBadge",pending);};
   function applicationCardHTML(a){
     return `<div class="application-card"><div class="task-top"><h3>${esc(a.name||a.email)}</h3><span class="status-badge ${a.status==="accepted"?"st-approved":"st-pending"}">${esc(a.status)}</span></div><p><strong>Email:</strong> ${esc(a.email)}</p><p><strong>Year & course:</strong> ${esc(a.course||"—")}</p><p><strong>Why:</strong> ${esc(a.why||"—")}</p>${a.status==="pending"?`<div class="application-actions"><button class="btn btn-gold btn-sm" onclick="acceptApplication('${esc(a.id)}')">Accept & Add to Roster</button><button class="btn btn-ghost btn-sm" onclick="declineApplication('${esc(a.id)}')">Decline</button></div>`:""}</div>`;}
-  window.acceptApplication=async id=>{if(currentProfile?.role!=="admin")return;const a=realtime.applications.find(x=>x.id===id);if(!a)return;await setDoc(doc(db,"roster",emailKey(a.email)),{email:a.email,name:a.name||"",role:"member",active:true,course:a.course||"",createdAt:serverTimestamp(),createdBy:currentUser.uid},{merge:true});await updateDoc(doc(db,"applications",id),{status:"accepted",reviewedBy:currentUser.uid,reviewedAt:serverTimestamp()});showToast("Applicant accepted and added to the roster.");};
-  window.declineApplication=async id=>{if(currentProfile?.role!=="admin")return;if(confirm("Decline this membership application?")){await updateDoc(doc(db,"applications",id),{status:"declined",reviewedBy:currentUser.uid,reviewedAt:serverTimestamp()});showToast("Application declined.");}};
+  window.acceptApplication=async id=>{
+    const admin=currentUser;
+    const application=realtime.applications.find(item=>item.id===id&&item.status==="pending");
+    if(!application||!await confirmAdminAction({
+      title:"Accept membership application?",
+      description:"The applicant will be added to the roster and can create a member account.",
+      confirmLabel:"Accept application",
+      details:[["Applicant",application.name||application.email],["Email",application.email]]
+    }))return;
+    const applicationRef=doc(db,"applications",id);
+    try{
+      await runTransaction(db,async transaction=>{
+        const snapshot=await transaction.get(applicationRef);
+        if(!isCurrentSession(admin)||currentProfile.role!=="admin")throw new Error("Sign in again as a Council Admin.");
+        const record=snapshot.data();
+        if(!record||record.status!=="pending"||record.email!==application.email){
+          throw new Error("This application changed. Review the current application and try again.");
+        }
+        const reviewedAt=serverTimestamp();
+        transaction.set(doc(db,"roster",emailKey(record.email)),{
+          email:record.email,name:record.name||"",role:"member",active:true,course:record.course||"",
+          createdAt:reviewedAt,createdBy:admin.uid
+        },{merge:true});
+        transaction.update(applicationRef,{status:"accepted",reviewedBy:admin.uid,reviewedAt});
+      });
+      if(isCurrentSession(admin))showToast("Applicant accepted and added to the roster.");
+    }catch(error){
+      if(isCurrentSession(admin))showToast(error.message||"Could not accept the application.","error");
+    }
+  };
+  window.declineApplication=async id=>{
+    const application=realtime.applications.find(item=>item.id===id);
+    if(!application||!await confirmAdminAction({
+      title:"Decline application?",description:"The membership application will be marked as declined.",
+      confirmLabel:"Decline application",details:[["Applicant",application.name||application.email]]
+    }))return;
+    try{
+      await updateDoc(doc(db,"applications",id),{status:"declined",reviewedBy:currentUser.uid,reviewedAt:serverTimestamp()});
+      showToast("Application declined.");
+    }catch(error){console.error("Decline application",error);showToast("Could not decline the application.","error");}
+  };
 
   // ---------- MOA documents ----------
   window.setDocFilter=filter=>{docFilter=filter;document.querySelectorAll("#panel-documents .filter-chip").forEach(x=>x.classList.remove("active"));const id=filter==="all"?"docFilterAll":filter==="reference"?"docFilterReference":"docFilterFinal";$(id)?.classList.add("active");renderDocuments();};
@@ -4620,8 +5664,13 @@ window.signInWithGoogle=async()=>{
     }
   };
   window.deleteMoa=async(id)=>{
-    if(currentProfile?.role!=="admin"||!confirm("Delete this MOA from the library?"))return;
-    await deleteDoc(doc(db,"documents",id));showToast("MOA removed.");
+    const record=realtime.documents.find(item=>item.id===id);
+    if(!record||!await confirmAdminAction({
+      title:"Delete MOA?",description:"This document will be removed from the MOA Library.",
+      confirmLabel:"Delete MOA",details:[["Document",record.title||record.fileName||"MOA"]]
+    }))return;
+    try{await deleteDoc(doc(db,"documents",id));showToast("MOA removed.");}
+    catch(error){console.error("Delete MOA",error);showToast("Could not delete the MOA.","error");}
   };
 
   // ---------- Notifications ----------
@@ -4629,76 +5678,180 @@ window.signInWithGoogle=async()=>{
   function updateNotifBadge(){const n=realtime.notifications.filter(x=>!x.read).length;updateBadge("notifCount",n);document.querySelector(".notif-btn")?.classList.toggle("has-unread",n>0);}
   function resetNotifications(){
     realtime.notifications=[];
-    const panel=$("notificationPanel");
-    if(panel){
-      panel.classList.remove("open");
-      panel.replaceChildren();
-    }
+    closeNotifications();
+    $("notificationPanel").replaceChildren();
     updateNotifBadge();
   }
   function renderNotifications(){
     if(!isCurrentSession())return;
-    const panel=$("notificationPanel");if(!panel)return;
-    // Only show UNREAD notifications — once marked read they disappear from the panel entirely
+    const panel=$("notificationPanel");
     const unread=realtime.notifications.filter(n=>!n.read).slice(0,30);
-    panel.innerHTML=`<div class="notification-head"><strong style="color:var(--pro-gold, var(--gold-light));font-family:'Cinzel',serif;">Notifications</strong>${unread.length?`<button class="btn btn-ghost btn-sm" onclick="markAllNotifications()">Mark all read</button>`:""}</div>${unread.length?unread.map(n=>`<div class="notification-item unread" onclick="markNotification('${esc(n.id)}')"><strong>${esc(n.title)}</strong><span>${esc(n.body)}</span><time>${n.createdAt?.toDate?n.createdAt.toDate().toLocaleString():"Just now"}</time><span style="font-size:0.7rem;color:var(--gold);opacity:0.7;margin-top:0.3rem;display:block;">Click to dismiss</span></div>`).join(""):'<p class="empty-note" style="padding:1.2rem 1.1rem;">All caught up — no new notifications.</p>'}`;
+    const focused=panel.contains(document.activeElement)?document.activeElement:null;
+    panel.innerHTML=`<div class="notification-head">
+      <strong tabindex="-1">Notifications</strong>
+      ${unread.length?'<button type="button" class="btn btn-ghost btn-sm" data-notification-all>Mark all read</button>':""}
+    </div>${unread.length?unread.map(n=>`<button type="button" class="notification-item" data-notification-id="${esc(n.id)}">
+      <strong>${esc(n.title)}</strong><span>${esc(n.body)}</span><time>${esc(fmtTs(n.createdAt))}</time>
+    </button>`).join(""):'<p class="empty-note" style="padding:1.2rem 1.1rem;">All caught up — no new notifications.</p>'}`;
+    if(focused&&panel.classList.contains("open")){
+      const replacement=focused.hasAttribute("data-notification-all")?panel.querySelector("[data-notification-all]"):
+        [...panel.querySelectorAll("[data-notification-id]")].find(button=>button.dataset.notificationId===focused.dataset.notificationId);
+      (replacement||panel.querySelector(".notification-item, .notification-head strong"))?.focus({preventScroll:true});
+    }
     updateNotifBadge();
   }
-  window.markNotification=async id=>{
+  function openNotificationTask(notification){
+    if(!notification.taskId)return;
+    const mode=notification.type==="task_submitted"&&currentProfile.role==="admin"?"review":"member";
+    const task=visibleTask(notification.taskId,mode);
+    if(!task)return;
+    if(mode==="member")setTaskListView(taskListGroup(task));
+    showPanel(mode==="review"?"submissions":"tasks");
+    openTaskDialog(task.id,mode);
+  }
+  async function markNotification(id){
     const user=currentUser;
     if(!isCurrentSession(user))return;
-    await updateDoc(doc(db,"notifications",id),{read:true});
-    if(isCurrentSession(user))renderNotifications();
-  };
-  window.markAllNotifications=async()=>{
+    const notification=realtime.notifications.find(item=>item.id===id);
+    if(!notification)return;
+    closeNotifications(true);
+    openNotificationTask(notification);
+    try{await updateDoc(doc(db,"notifications",id),{read:true});}
+    catch(error){if(isCurrentSession(user))showToast("Could not mark the notification as read.","error");}
+  }
+  async function markAllNotifications(){
     const user=currentUser;
     if(!isCurrentSession(user))return;
     const unread=realtime.notifications.filter(n=>!n.read);
-    await Promise.all(unread.map(n=>updateDoc(doc(db,"notifications",n.id),{read:true})));
-    if(!isCurrentSession(user))return;
-    renderNotifications();
-    showToast("Notifications marked as read.");
-  };
+    try{
+      await Promise.all(unread.map(n=>updateDoc(doc(db,"notifications",n.id),{read:true})));
+      if(isCurrentSession(user))showToast("Notifications marked as read.");
+    }catch(error){if(isCurrentSession(user))showToast("Could not mark all notifications as read.","error");}
+  }
+  $("notificationPanel").addEventListener("click",event=>{
+    const button=event.target.closest("button");
+    if(!button)return;
+    if(button.hasAttribute("data-notification-all"))void markAllNotifications();
+    else if(button.dataset.notificationId)void markNotification(button.dataset.notificationId);
+  });
 
 
   // ---------- Media partner applications (from the welcome page) ----------
   // Sent by email to the External Affairs Committee. Nothing is written to Firebase:
   // admins record approved partners in the system themselves (Partners tab).
   const MEDIA_INBOX="tsa.externalcommittee@gmail.com";
-  window.resetMedia=()=>{const f=$("mediaFormWrap"),c=$("mediaConfirm"),fb=$("mediaFallback");if(f)f.style.display="block";if(c)c.style.display="none";if(fb)fb.style.display="none";};
+  let mediaSending=false;
+  let lastMediaAttempt=0;
+  let unconfirmedMediaDraft=null;
+  const mediaUnconfirmedMessage="We could not confirm delivery. Check with the committee before sending this application again.";
+  window.resetMedia=()=>{
+    if(mediaSending)return;
+    $("mediaFormWrap").style.display="block";
+    $("mediaConfirm").style.display="none";
+  };
+  function mediaDraft(){
+    const get=id=>$(id).value.trim();
+    return {
+      org:get("mediaOrg"),term:get("mediaTerm"),contact:get("mediaContact"),role:get("mediaRole"),
+      email:get("mediaEmail"),phone:get("mediaPhone"),link:get("mediaLink"),audience:get("mediaAudience"),why:get("mediaWhy")
+    };
+  }
+  function mediaSubject(draft){return `[TSA Media Partner] ${draft.org} - ${draft.term}`;}
+  function showMediaEmailStatus(message){
+    const status=$("mediaEmailStatus");
+    status.textContent=message;
+    status.hidden=!message;
+  }
+  function updateMediaFallback(visible,draft){
+    $("mediaFallback").hidden=!visible;
+    const link=$("mediaMailto");
+    if(visible){
+      const subject=encodeURIComponent(mediaSubject(draft));
+      const message=encodeURIComponent(mediaMessage(draft));
+      link.href=`mailto:${MEDIA_INBOX}?subject=${subject}&body=${message}`;
+    }else link.removeAttribute("href");
+  }
+  function recordMediaAttempt(){
+    lastMediaAttempt=Date.now();
+    try{localStorage.setItem("tsaMediaLast",String(lastMediaAttempt));}catch{}
+  }
   function mediaMessage(d){
     return `New Media Partner Application (TSA External Affairs)\n\nOrganization: ${d.org}\nPartnership term requested: ${d.term}\nAcknowledged: once availed, the partnership is mutual and applies to both organizations for the whole term.\n\nContact person: ${d.contact} (${d.role})\nEmail: ${d.email}\nPhone / Messenger: ${d.phone||"-"}\nWebsite / social page: ${d.link}\nAudience reach: ${d.audience||"-"}\n\nHow they would like to partner:\n${d.why}\n\nSent from the TSA External website on ${new Date().toLocaleString()}.\nReply directly to the applicant at ${d.email}.`;
   }
   window.handleMediaApply=async e=>{
     e.preventDefault();
-    const g=id=>($(id)?.value||"").trim(),btn=$("mediaSubmitBtn");
-    if(g("mediaHp")){$("mediaFormWrap").style.display="none";$("mediaConfirm").style.display="block";return;}
-    try{const last=Number(localStorage.getItem("tsaMediaLast")||0);if(Date.now()-last<60000){showToast("Please wait a minute before sending another application.","error");return;}}catch(_){}
-    const d={org:g("mediaOrg"),term:g("mediaTerm"),contact:g("mediaContact"),role:g("mediaRole"),email:g("mediaEmail"),phone:g("mediaPhone"),link:g("mediaLink"),audience:g("mediaAudience"),why:g("mediaWhy")};
-    const subject=`[TSA Media Partner] ${d.org} - ${d.term}`,message=mediaMessage(d);
-    if(btn){btn.disabled=true;btn.textContent="Sending…";}
+    if(mediaSending)return;
+    if($("mediaHp").value.trim()){$("mediaFormWrap").style.display="none";$("mediaConfirm").style.display="block";return;}
+    const form=e.currentTarget;
+    if(!validateFormFields(form))return;
+    const draft=mediaDraft();
+    const draftKey=JSON.stringify(draft);
+    if(draftKey===unconfirmedMediaDraft){
+      showMediaEmailStatus(mediaUnconfirmedMessage);
+      return;
+    }
+    let last=lastMediaAttempt;
+    try{last=Math.max(last,Number(localStorage.getItem("tsaMediaLast"))||0);}catch{}
+    if(Date.now()-last<60000){
+      showMediaEmailStatus("Please wait a minute before sending another application.");
+      return;
+    }
+    const button=$("mediaSubmitBtn"),fields=$("mediaFields");
+    mediaSending=true;
+    fields.disabled=true;
+    button.disabled=true;
+    button.textContent="Sending…";
+    form.setAttribute("aria-busy","true");
+    showMediaEmailStatus("");
+    updateMediaFallback(false);
     try{
-      if(!window.emailjs) throw new Error("Email service failed to load.");
-      await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:MEDIA_INBOX,subject,message,reply_to:d.email});
-      try{localStorage.setItem("tsaMediaLast",String(Date.now()));}catch(_){}
-      $("mediaForm").reset();$("mediaFormWrap").style.display="none";$("mediaConfirm").style.display="block";
-      showToast("Application sent to the committee.");
-    }catch(err){
-      console.error(err);
-      const fb=$("mediaFallback"),a=$("mediaMailto");
-      if(a) a.href=`mailto:${MEDIA_INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-      if(fb) fb.style.display="block";
-      showToast("Could not send automatically. Use the email link below the button.","error");
-    }finally{if(btn){btn.disabled=false;btn.textContent="Send Application";}}
+      const result=await sendEmail({
+        to_email:MEDIA_INBOX,subject:mediaSubject(draft),message:mediaMessage(draft),reply_to:draft.email
+      });
+      if(result==="accepted"){
+        recordMediaAttempt();
+        form.reset();
+        $("mediaFormWrap").style.display="none";
+        $("mediaConfirm").style.display="block";
+        showToast("Application sent to the committee.");
+      }else if(result==="failed"){
+        updateMediaFallback(true,mediaDraft());
+      }else{
+        unconfirmedMediaDraft=draftKey;
+        recordMediaAttempt();
+        showMediaEmailStatus(mediaUnconfirmedMessage);
+      }
+    }finally{
+      mediaSending=false;
+      fields.disabled=false;
+      button.disabled=false;
+      button.textContent="Send Application";
+      form.setAttribute("aria-busy","false");
+    }
   };
+  $("mediaForm").addEventListener("input",()=>{
+    if(!$("mediaFallback").hidden)updateMediaFallback(true,mediaDraft());
+  });
+  $("mediaMailto").addEventListener("click",event=>{
+    if(mediaSending||$("mediaFallback").hidden||!validateFormFields($("mediaForm"))){
+      event.preventDefault();
+      return;
+    }
+    updateMediaFallback(true,mediaDraft());
+  });
 
   // ---------- Applications from landing ----------
   window.handleApply=async e=>{
-    e.preventDefault();if(!firebaseConfigured){showToast("Firebase is not configured.","error");return;}
+    e.preventDefault();
+    if(!validateFormFields(e.currentTarget))return;
+    if(!firebaseConfigured){showToast("Firebase is not configured.","error");return;}
     const application={name:$("applyName").value.trim(),course:$("applyYear").value.trim(),email:$("applyEmail").value.trim().toLowerCase(),why:$("applyWhy").value.trim(),status:"pending",submittedAt:serverTimestamp()};
     try{
       const dup=await getDocs(query(collection(db,"applications"),where("email","==",application.email),where("status","==","pending")));
-      if(!dup.empty){showToast("An application from this email is already pending.","error");return;}
+      if(!dup.empty){
+        setFieldError($("applyEmail"),"An application from this email is already pending.");
+        return;
+      }
     }catch(err){/* visitors cannot read applications (rules); skip the duplicate check */}
     try{await addDoc(collection(db,"applications"),application);}catch(err){console.error(err);showToast("Could not send your application. Please try again.","error");return;}
     $("applyFormWrap").style.display="none";$("applyConfirm").style.display="block";showToast("Application submitted.");
