@@ -2078,50 +2078,13 @@ body:has(.task-dialog[open]){overflow:hidden;}
 }
 
 #homepage > .topbar{z-index:40;}
-#homepage .header-user{display:flex; align-items:center; gap:.5rem;}
-#homepage .account-control{position:relative; flex:none;}
-#homepage .header-user .account-toggle{
-  display:inline-flex; align-items:center; justify-content:center; gap:.42rem;
-  min-height:44px; min-width:44px; padding:.3rem .45rem;
-}
+#homepage .header-user{display:flex; align-items:center;}
 #homepage .header-user .notif-btn{min-width:44px; min-height:44px;}
-.account-avatar{
-  flex:none; display:grid; place-items:center; width:30px; height:30px; overflow:hidden;
-  border-radius:50%; background:#FFE3CC; color:#7C3A10; font-weight:750; font-size:.78rem;
+#homepage .tab-btn.sidebar-logout{color:#9D2D15;}
+#homepage .tab-btn.sidebar-logout:hover{background:#FFF1EB;}
+@media(max-width:480px){
+  body.role-member #homepage .dash-tabs .tab-btn{flex:1 0 auto; min-width:44px; padding-inline:.28rem;}
 }
-.account-avatar img{display:block; width:100%; height:100%; object-fit:cover;}
-.account-toggle svg{width:13px; height:13px; flex:none; transition:transform .16s ease;}
-#homepage .header-user .account-toggle[aria-expanded="true"]{
-  border-color:var(--gold-border-strong); background:var(--night-alt);
-}
-.account-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
-.account-menu{
-  position:absolute; top:calc(100% + .55rem); right:0; z-index:2;
-  width:min(19rem, calc(100vw - 1.5rem)); padding:.4rem; border:1px solid var(--gold-border);
-  max-height:calc(100dvh - var(--topbar-h, 65px) - 1rem); overflow-y:auto;
-  border-radius:16px; background:var(--surface-card); color:var(--parchment);
-  box-shadow:0 16px 36px rgba(43,18,6,.14), 0 2px 6px rgba(43,18,6,.05);
-}
-.account-menu-identity{
-  display:flex; align-items:center; gap:.7rem; padding:.75rem;
-  background:var(--night); border-radius:11px;
-}
-.account-menu-identity .account-avatar{width:42px; height:42px; font-size:.9rem;}
-.account-menu-info{min-width:0; overflow-wrap:anywhere;}
-.account-menu-identity strong,.account-menu-identity small{display:block;}
-.account-menu-identity strong{font-size:.95rem; line-height:1.3;}
-.account-menu-identity small{margin-top:.2rem; color:var(--text-muted); font-size:.81rem; line-height:1.4;}
-.account-menu-actions{display:grid; gap:.1rem; padding-top:.35rem;}
-.account-menu button{
-  display:flex; align-items:center; gap:.65rem; width:100%; min-height:44px;
-  border:0; border-radius:9px; padding:.5rem .75rem; background:transparent; color:inherit;
-  text-align:left; font-size:.9rem; font-weight:600;
-  transition:background-color .16s ease;
-}
-.account-menu button svg{flex:none; width:17px; height:17px; color:var(--text-muted);}
-.account-menu button:hover{background:var(--night-alt);}
-.account-menu button:focus-visible{outline:2px solid var(--gold-dark); outline-offset:-2px;}
-.account-menu .account-menu-signout,.account-menu .account-menu-signout svg{color:#9D2D15;}
 #notificationPanel{top:calc(var(--topbar-h, 65px) + .55rem);}
 #notificationPanel .notification-item{
   display:block; width:100%; border:0; border-bottom:1px solid #F4DFD2; border-left:3px solid #E8590C;
@@ -2256,7 +2219,7 @@ h2{font-size:clamp(2.1rem,4.6vw,3.5rem);max-width:15ch}
 .fc .e{font-size:2.4rem}.fc h3{font-size:1.45rem;margin:1rem 0 .5rem}.fc p{font-size:.95rem}
 .c0{background:var(--blos)}.c1{background:var(--linen)}.c2{background:var(--pink)}.c3{background:var(--blos)}
 .pr{background:rgba(255,241,227,.35)}
-.steps{position:relative;margin-top:3.2rem;padding-left:3.4rem;max-width:760px}
+.steps{position:relative;margin:3.2rem auto 0;padding-left:3.4rem;max-width:calc(34rem + 3.4rem)}
 .tr{position:absolute;left:19px;top:8px;bottom:8px;width:4px;border-radius:4px;background:rgba(13,6,2,.15)}
 .tf{position:absolute;left:0;top:0;width:100%;background:var(--pink);border-radius:4px}
 .st{position:relative;padding-bottom:2.6rem}
@@ -2264,7 +2227,11 @@ h2{font-size:clamp(2.1rem,4.6vw,3.5rem);max-width:15ch}
 .dot{position:absolute;left:-3.4rem;top:0;width:42px;height:42px;border-radius:50%;background:var(--linen);border:3px solid var(--gr);display:grid;place-items:center;font-weight:900;transition:background .4s,transform .4s}
 .st.on .dot{background:var(--pink);transform:scale(1.12)}
 .st h3{font-size:1.6rem;margin-bottom:.3rem}.st p{max-width:34rem;opacity:.88}
-.faq{max-width:800px;margin-top:2.8rem}
+.faq-heading,.faq{max-width:800px;margin-inline:auto}
+.how-heading,.faq-heading{text-align:center}
+.how-heading h2{max-width:800px;margin-inline:auto;text-wrap:balance}
+.faq-heading h2{max-width:none}
+.faq{margin-top:2.8rem}
 .fq{border-bottom:2px solid var(--gr)}
 .fq button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;cursor:pointer}
 .fq button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
@@ -2539,7 +2506,7 @@ function How({y}){
   const ref=useRef();let p=0;
   if(ref.current){const r=ref.current.getBoundingClientRect();p=Math.min(1,Math.max(0,(innerHeight*.65-r.top)/r.height))}
   return html`<section className=&quot;sec pr&quot; id=&quot;how&quot;><div className=&quot;wrap&quot;>
-    <${Reveal}><span className=&quot;k&quot;>How we work</span><h2>From hello to signed agreement.</h2><//>
+    <${Reveal} className=&quot;how-heading&quot;><span className=&quot;k&quot;>How we work</span><h2>From hello to signed agreement.</h2><//>
     <div className=&quot;steps&quot; ref=${ref}>
       <div className=&quot;tr&quot;><div className=&quot;tf&quot; style=${{height:(p*100)+'%'}}></div></div>
       ${STEPS.map((s,i)=>html`<${Reveal} key=${i} y=${36}><div className=${'st'+(p>(i/STEPS.length)+.02?' on':'')}><div className=&quot;dot&quot;>${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div><//>`)}
@@ -2601,7 +2568,7 @@ function Team(){
 function Faq(){
   const [o,setO]=useState(0);
   return html`<section className=&quot;sec&quot; id=&quot;faq&quot;><div className=&quot;wrap&quot;>
-    <${Reveal}><span className=&quot;k&quot;>Join the envoys</span><h2>Questions, answered.</h2><//>
+    <${Reveal} className=&quot;faq-heading&quot;><span className=&quot;k&quot;>Join the envoys</span><h2>Questions, answered.</h2><//>
     <div className=&quot;faq&quot;>${QA.map((q,i)=>html`<${Reveal} key=${i} delay=${i*80} y=${24}><div className=${'fq'+(o===i?' o':'')}>
       <button aria-expanded=${o===i} onClick=${()=>setO(o===i?-1:i)}>${q[0]}<span className=&quot;pl&quot;>+</span></button>
       <div className=&quot;bd&quot;><div><p>${q[1]}</p></div></div></div><//>`)}</div>
@@ -2928,35 +2895,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <div class="nav-actions">
       <div class="header-user">
         <button type="button" class="btn btn-ghost notif-btn" id="notificationToggle" onclick="toggleNotifications()" aria-label="Notifications" aria-controls="notificationPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-count" id="notifCount" style="display:none">0</span></button>
-        <div class="account-control" id="accountControl">
-          <button type="button" class="btn btn-ghost account-toggle" id="accountToggle" onclick="toggleAccountMenu(event)" aria-label="Account options" aria-controls="accountMenu" aria-expanded="false">
-            <span class="account-avatar" id="accountAvatar" aria-hidden="true">T</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
-          </button>
-          <div class="account-menu" id="accountMenu" hidden>
-            <div class="account-menu-identity">
-              <span class="account-avatar" id="accountMenuAvatar" aria-hidden="true">T</span>
-              <div class="account-menu-info"><strong id="accountName"></strong><small id="accountEmail"></small></div>
-            </div>
-            <div class="account-menu-actions">
-              <button type="button" onclick="showPanel('profile'); document.getElementById('profileHeading').focus()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                My Profile
-              </button>
-              <button type="button" class="account-menu-signout" onclick="logout()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m5-12 4 4-4 4m4-4H9"/></svg>
-                Log Out
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </header>
 
   <div class="dash-wrap">
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
-    <nav class="dash-tabs" id="dashTabs">
+    <nav class="dash-tabs" id="dashTabs" aria-label="Dashboard">
       <button class="tab-btn active" data-tab="tasks" onclick="showPanel('tasks')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> My Tasks</span><span class="tab-badge" id="taskBadge" style="display:none"></span></button>
       <button class="tab-btn" data-tab="documents" onclick="showPanel('documents')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span> MOA Library</span><span class="tab-badge" id="docBadge" style="display:none"></span></button>
       <button class="tab-btn" data-tab="partners" onclick="showPanel('partners')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Partners</span></button>
@@ -2964,6 +2909,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       <button class="tab-btn admin-only" data-tab="assign" onclick="showPanel('assign')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 5l7 3-7 3"/></svg></span> Assign Tasks</span><span class="tab-badge" id="assignBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="submissions" onclick="showPanel('submissions')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span> Submitted Tasks</span><span class="tab-badge" id="submissionsBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="applications" onclick="showPanel('applications')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></span> Applications</span><span class="tab-badge" id="applicationBadge" style="display:none"></span></button>
+      <hr class="tab-divider" aria-hidden="true">
+      <button type="button" class="tab-btn" data-tab="profile" aria-controls="panel-profile" onclick="showPanel('profile'); document.getElementById('profileHeading').focus({preventScroll:true})">
+        <span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span> My Profile</span>
+      </button>
+      <button type="button" class="tab-btn sidebar-logout" onclick="logout()">
+        <span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m5-12 4 4-4 4m4-4H9"/></svg></span> Log Out</span>
+      </button>
     </nav>
 
     <div class="dash-content">
@@ -3810,7 +3762,6 @@ const EYE_OFF=`<svg viewBox='0 0 24 24' width='18' height='18' fill='none' strok
 window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=showing?"password":"text";btn.innerHTML=showing?EYE:EYE_OFF;btn.setAttribute('aria-label',showing?'Show password':'Hide password');};
   window.openSignup=()=>{closeModal("login");openModal("signup");};
   window.showPanel=name=>{
-    closeAccountMenu();
     closeNotifications();
     document.querySelectorAll(".dash-panel").forEach(p=>p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -3834,46 +3785,26 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
     document.body.classList.toggle("sidebar-lock", open);
   };
 
-  function closeAccountMenu(restoreFocus=false){
-    const menu=$("accountMenu");
-    if(menu.hidden)return;
-    menu.hidden=true;
-    $("accountToggle").setAttribute("aria-expanded","false");
-    if(restoreFocus)$("accountToggle").focus();
-  }
   function closeNotifications(restoreFocus=false){
     if(!$("notificationPanel").classList.contains("open"))return;
     $("notificationPanel").classList.remove("open");
     $("notificationToggle").setAttribute("aria-expanded","false");
     if(restoreFocus)$("notificationToggle").focus();
   }
-  window.toggleAccountMenu=event=>{
-    if(!isCurrentSession())return;
-    const menu=$("accountMenu");
-    if(!menu.hidden){closeAccountMenu(true);return;}
-    closeNotifications();
-    menu.hidden=false;
-    $("accountToggle").setAttribute("aria-expanded","true");
-    if(!event||event.detail===0)menu.querySelector("button").focus();
-  };
   window.toggleNotifications=()=>{
     if(!isCurrentSession())return;
     const panel=$("notificationPanel");
     if(panel.classList.contains("open")){closeNotifications(true);return;}
-    closeAccountMenu();
     renderNotifications();
     panel.classList.add("open");
     $("notificationToggle").setAttribute("aria-expanded","true");
     (panel.querySelector(".notification-item")||panel.querySelector(".notification-head strong"))?.focus();
   };
   document.addEventListener("click",event=>{
-    if(!$("accountControl").contains(event.target))closeAccountMenu();
     if(!$("notificationPanel").contains(event.target)&&!$("notificationToggle").contains(event.target))closeNotifications();
   });
   document.addEventListener("keydown",event=>{
-    if(event.key!=="Escape")return;
-    closeAccountMenu(true);
-    closeNotifications(true);
+    if(event.key==="Escape")closeNotifications(true);
   });
 
   function initials(name,email){ return (name||email||"T").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(); }
@@ -3881,20 +3812,6 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
     if(!isCurrentSession())return;
     const name=currentProfile.displayName||currentUser.email.split("@")[0];
     const fallback=initials(name,currentUser.email);
-    $("accountName").textContent=name;
-    const email=currentUser.email;
-    const domainStart=email.lastIndexOf("@")+1;
-    $("accountEmail").replaceChildren(email.slice(0,domainStart),document.createElement("wbr"),email.slice(domainStart));
-    for(const avatar of [$("accountAvatar"),$("accountMenuAvatar")]){
-      avatar.textContent=fallback;
-      if(!currentUser.photoURL)continue;
-      const photo=document.createElement("img");
-      photo.alt="";
-      photo.referrerPolicy="no-referrer";
-      photo.addEventListener("error",()=>{if(avatar.contains(photo))avatar.textContent=fallback;},{once:true});
-      photo.src=currentUser.photoURL;
-      avatar.replaceChildren(photo);
-    }
     const lanyard=$("idLanyard");
     const updateBadgeProfile=()=>lanyard.dispatchEvent(new Event("badgeprofilechange"));
     $("idCardName").textContent=name;
@@ -4047,7 +3964,6 @@ window.signInWithGoogle=async()=>{
   window.logout=async()=>{
     const user=currentUser;
     if(!isCurrentSession(user))return;
-    closeAccountMenu(true);
     closeNotifications();
     if(!await confirmAction({title:"Log out?",description:"You’ll return to the TSA External welcome page.",confirmLabel:"Log out",action:"logout"}))return;
     if(!isCurrentSession(user))return;
@@ -4061,11 +3977,6 @@ window.signInWithGoogle=async()=>{
     currentUser=null;
     currentProfile=null;
     clearListeners();
-    closeAccountMenu();
-    $("accountName").textContent="";
-    $("accountEmail").textContent="";
-    $("accountAvatar").textContent="T";
-    $("accountMenuAvatar").textContent="T";
     if($("actionConfirmDialog").open)$("actionConfirmDialog").close("cancel");
     resetNotifications();
     resetTaskView();
@@ -6963,7 +6874,7 @@ void main() {
 (function(){try{
   var hp=document.getElementById('homepage'),tabs=document.getElementById('dashTabs'); if(!hp||!tabs) return;
   tabs.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('.tab-btn')){hp.classList.add('opened');window.scrollTo(0,0);var dc=hp.querySelector('.dash-content');if(dc)dc.scrollTop=0;}
+    if(e.target.closest&&e.target.closest('.tab-btn[data-tab]')){hp.classList.add('opened');window.scrollTo(0,0);var dc=hp.querySelector('.dash-content');if(dc)dc.scrollTop=0;}
   });
   new MutationObserver(function(){ if(!hp.classList.contains('active') && hp.classList.contains('opened')) hp.classList.remove('opened'); })
     .observe(hp,{attributes:true,attributeFilter:['class']});
