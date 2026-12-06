@@ -1,5 +1,6 @@
 const badge = document.getElementById('idLanyard');
 const homepage = document.getElementById('homepage');
+const taskPanel = document.getElementById('panel-tasks');
 const stage = document.getElementById('idLanyardStage');
 const flipButton = document.getElementById('idLanyardFlip');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -138,7 +139,7 @@ function removeScene() {
 }
 
 function canMount() {
-  return homepage.classList.contains('active') && !homepage.classList.contains('opened') && !reducedMotion.matches;
+  return homepage.classList.contains('active') && taskPanel.classList.contains('active') && !reducedMotion.matches;
 }
 
 async function syncBadge() {
@@ -200,7 +201,9 @@ async function syncBadge() {
 
 flipButton.addEventListener('click', () => controller?.flip());
 badge.addEventListener('badgeprofilechange', syncBadge);
-new MutationObserver(syncBadge).observe(homepage, { attributes: true, attributeFilter: ['class'] });
+const panelObserver = new MutationObserver(syncBadge);
+panelObserver.observe(homepage, { attributes: true, attributeFilter: ['class'] });
+panelObserver.observe(taskPanel, { attributes: true, attributeFilter: ['class'] });
 reducedMotion.addEventListener('change', syncBadge);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;

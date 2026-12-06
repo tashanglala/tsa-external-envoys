@@ -636,7 +636,20 @@
   }
   #homepage > *{ position:relative; z-index:1; }
   #homepage.active{ display:block; }
-  #landing.hidden{ display:none; }
+  #landing[hidden], .auth-loading[hidden], .auth-loading [hidden]{ display:none; }
+  .auth-loading{
+    min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0.85rem; padding:1.5rem; text-align:center;
+    background:var(--night); color:var(--parchment); font-weight:600;
+  }
+  .auth-loading p{ margin:0; }
+  .auth-loading-spinner{
+    width:1.6rem; height:1.6rem; border:2px solid var(--gold-border);
+    border-top-color:var(--gold); border-radius:50%; animation:auth-spin 0.8s linear infinite;
+  }
+  @keyframes auth-spin{ to{ transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .auth-loading-spinner{ animation:none; } }
 
   /* Dashboard animated background */
   #dashBgCanvas{
@@ -658,7 +671,6 @@
   }
   .cmd-hero-text{ min-width:260px; max-width:calc(100% - 160px); will-change:transform, opacity; }
   .cmd-hero-text #welcomeName{ font-size:clamp(1.7rem,3vw,2.3rem); color:var(--gold-light); margin:0.3rem 0 0.4rem; }
-  .cmd-hero-text #welcomeSub{ color:var(--text-muted); font-size:1rem; margin:0; }
   /* ID card floats independently in the corner so its own height never
      stretches the hero row — previously, since the card is taller than
      the greeting text, the grid row (and everything below it) was pushed
@@ -1217,7 +1229,6 @@
   #homepage .brand-text .t1{ color:#231108; font-size:0.7rem; font-weight:700; }
   #homepage .brand-text .t2{ color:#0D0602; font-size:1.05rem; }
   #homepage .cmd-hero-text #welcomeName, #homepage .home-hero h1{ color:#0D0602; }
-  #homepage .cmd-hero-text p, #homepage #welcomeSub{ color:#231108; font-size:1.05rem; }
   #homepage .dash-panel h2{ color:#0D0602; font-size:1.75rem; font-weight:800; }
   #homepage .dash-panel h3{ color:#0D0602; }
   #homepage .panel-hint{ color:#231108; font-size:1.02rem; }
@@ -1345,13 +1356,12 @@
   #homepage .cmd-hero-text #welcomeName, #homepage .home-hero h1{
     font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; letter-spacing:-0.03em; color:#0D0602;
   }
-  #homepage .cmd-hero-text p, #homepage #welcomeSub{ color:#231108; font-size:1.05rem; opacity:0.9; }
   #homepage .id-lanyard-strap, #homepage .id-card-clip{ display:none; }
   #homepage .id-card{
     border-radius:16px; border:1px solid rgba(13,6,2,0.12); box-shadow:0 1px 3px rgba(13,6,2,0.08);
     background:#FFF1E3;
   }
-  #homepage .dash-panel{ max-width:1040px; }
+  #homepage .dash-panel{ width:100%; max-width:76rem; margin-inline:auto; }
   #homepage .dash-panel h2{ font-size:1.6rem; font-weight:800; letter-spacing:-0.025em; color:#0D0602; }
   #homepage .eyebrow{ font-size:0.74rem; font-weight:700; letter-spacing:0.1em; color:#231108; }
 
@@ -1456,7 +1466,6 @@
   #homepage .dash-content, #homepage .cmd-hero, #homepage .home-hero{ background:transparent; }
   #homepage .eyebrow, #homepage .overview-card .eyebrow{ color:#FF7A1A; }
   #homepage .cmd-hero-text #welcomeName, #homepage .home-hero h1{ color:#FFF1E3; }
-  #homepage .cmd-hero-text p, #homepage #welcomeSub{ color:#FF7A1A; opacity:1; }
   #homepage .dash-panel h2, #homepage .dash-panel h3{ color:#FFF1E3; }
   #homepage .panel-hint{ color:#FF7A1A; }
 
@@ -1610,7 +1619,6 @@
     #homepage .id-card-avatar{ width:30px; height:30px; font-size:0.8rem; }
     #homepage .id-card-name{ font-size:0.6rem; }
     #homepage .cmd-hero-text #welcomeName{ font-size:1.45rem; }
-    #homepage .cmd-hero-text #welcomeSub{ font-size:0.97rem; }
   }
 
   /* ---- Phone bottom bar: scroll arrows pinned to the bar's own edges ---- */
@@ -1627,8 +1635,6 @@
     #homepage .tab-btn{ scroll-snap-align:center; }
   }
 
-  /* ---- Welcome banner vs. page title: clearly different, and the banner goes away once a feature is opened ---- */
-  #homepage.opened .cmd-hero{ display:none; }
   #homepage .cmd-hero{
     margin:0.9rem 1rem 0; border:1px solid rgba(255,122,26,0.28); border-radius:20px;
     background:linear-gradient(135deg, rgba(35,17,8,0.92), rgba(13,6,2,0.55));
@@ -1761,7 +1767,6 @@
   #homepage .tab-divider{ border-top-color:rgba(232,89,12,0.25); }
   #homepage .eyebrow, #homepage .overview-card .eyebrow{ color:#C2410C; }
   #homepage .cmd-hero-text #welcomeName, #homepage .home-hero h1{ color:#2B1206; }
-  #homepage .cmd-hero-text p, #homepage #welcomeSub{ color:#7C3A10; }
   #homepage .dash-panel h2, #homepage .dash-panel h3{ color:#2B1206; }
   #homepage .panel-hint, #homepage .dash-panel .panel-hint{ color:#7C3A10; opacity:1; }
   #homepage .cmd-hero{ background:linear-gradient(135deg,#FFFFFF,#FFF1E3); border:1px solid rgba(232,89,12,0.3); box-shadow:0 10px 30px rgba(232,89,12,0.12); }
@@ -1883,6 +1888,7 @@
 .seal-submit:hover{filter:brightness(1.05);box-shadow:0 10px 24px rgba(232,89,12,.4)}
 .pw-toggle{display:flex;align-items:center;justify-content:center;color:#7C3A10;padding:.4rem}
 .pw-toggle:hover{color:#E8590C}
+#loginPassword::-ms-reveal{display:none;}
    /* center login text */
    #loginOverlay .scroll-modal h3{text-align:center}
    #loginOverlay .modal-sub{text-align:center}
@@ -1901,58 +1907,64 @@ select option:checked, select option:hover{background-color:#FFE9D6 !important;c
 
 /* My Tasks and the shared task dialog */
 #panel-tasks .task-summary{
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:1rem 0;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; margin:.7rem 0;
 }
-.task-summary > div{
-  min-width:0; padding:.6rem .9rem; border:1px solid var(--gold-border);
-  border-radius:10px; background:var(--surface-card);
+.task-summary > button{
+  min-width:0; min-height:44px; padding:.45rem .8rem; border:1px solid var(--gold-border);
+  border-radius:10px; background:var(--surface-card); text-align:start; font:inherit; cursor:pointer;
 }
-.task-summary dt{color:var(--text-muted); font-size:.85rem; font-weight:650; line-height:1.35;}
-.task-summary dd{
+.task-summary > button:hover{background:var(--dash-field);}
+.task-summary > button[aria-pressed="true"]{
+  background:var(--dash-accent-soft); box-shadow:inset 0 -2px var(--dash-accent);
+}
+.task-summary-label{display:block; color:var(--text-muted); font-size:.85rem; font-weight:650; line-height:1.35;}
+.task-summary-count{
+  display:block;
   margin:.1rem 0 0; color:var(--parchment); font-size:1.65rem; font-weight:800;
   line-height:1.15; font-variant-numeric:tabular-nums;
 }
 .task-summary .task-summary-overdue{border-inline-start:3px solid #BB4229;}
-.task-summary .task-summary-overdue dd{color:#982F1B;}
+.task-summary .task-summary-overdue .task-summary-count{color:#982F1B;}
 .task-summary .task-summary-submitted{border-inline-start:3px solid #44734C;}
-.task-summary .task-summary-submitted dd{color:#305D37;}
-#panel-tasks .task-list-views{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem;}
-#panel-tasks .task-list-views .filter-chip{min-height:44px;}
-#panel-tasks .task-list-views .filter-chip[hidden], #panel-tasks .task-reset-filters[hidden]{display:none;}
+.task-summary .task-summary-submitted .task-summary-count{color:#305D37;}
 #panel-tasks .task-list-surface{
-  margin-top:.75rem; padding:.95rem; border:1px solid var(--gold-border);
+  container-type:inline-size;
+  margin-top:.6rem; padding:.75rem; border:1px solid var(--gold-border);
   border-radius:12px; background:var(--surface-card);
 }
 #panel-tasks .task-toolbar{
-  display:grid; grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.9fr)) minmax(0,1.18fr);
-  align-items:end; gap:.65rem;
+  display:grid; grid-template-columns:minmax(8rem,1.4fr) repeat(2,minmax(9.5rem,.9fr)) minmax(13.5rem,1.18fr);
+  align-items:end; gap:.5rem;
 }
-.task-toolbar label{display:block; margin-bottom:.25rem; font-size:.875rem; font-weight:700; color:var(--parchment);}
-.task-toolbar input, .task-toolbar select{
+.task-toolbar label{display:block; margin-bottom:.25rem; font-size:.875rem; line-height:1.35; font-weight:700; color:var(--parchment);}
+.workspace-search-input input, .task-toolbar select{
   width:100%; min-width:0; min-height:44px; padding:.55rem .7rem; background-color:#fff;
   border:1px solid rgba(124,58,16,.36); border-radius:8px; color:var(--parchment); font-size:1rem;
 }
-.task-search-input{position:relative;}
-.task-search-input svg{position:absolute; left:.7rem; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none;}
-.task-search-input input{padding-left:2.15rem;}
+.workspace-search-input{position:relative; min-width:0;}
+.workspace-search-input svg{position:absolute; inset-inline-start:.7rem; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none;}
+.workspace-search-input input{padding-inline-start:2.15rem;}
 .task-list-meta{
-  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
-  min-height:2.9rem; margin-top:.35rem;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.35rem .5rem;
+  margin-block:.3rem;
 }
+.task-list-actions{display:flex; flex-wrap:wrap; gap:.35rem; margin-inline-start:auto;}
 #taskResultCount{color:var(--text-muted); font-size:.9rem; margin:0; font-variant-numeric:tabular-nums;}
-#panel-tasks .task-reset-filters{min-height:44px; padding-inline:.6rem; white-space:nowrap;}
+#panel-tasks .task-list-actions .btn{min-height:44px; padding-inline:.6rem; white-space:nowrap;}
+#panel-tasks .task-list-actions .btn[hidden]{display:none;}
+#panel-tasks #taskPastView[aria-pressed="true"]{background:var(--dash-accent-soft); border-color:var(--dash-accent); color:var(--dash-accent);}
 .my-task-row{
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
-  gap:.65rem 1rem; padding:.65rem 0; border-top:1px solid var(--gold-border);
+  gap:.35rem .75rem; padding:.5rem 0; border-top:1px solid var(--gold-border);
 }
 .my-task-row-heading{display:flex; flex-wrap:wrap; align-items:center; gap:.28rem .55rem;}
 #homepage .my-task-row h3{margin:0; font-size:1.05rem; line-height:1.35; letter-spacing:normal; overflow-wrap:anywhere;}
-.my-task-row-meta{display:flex; flex-wrap:wrap; align-items:center; gap:.2rem .75rem; margin-top:.3rem; color:var(--text-muted); font-size:.9rem;}
+.my-task-row-meta{display:flex; flex-wrap:wrap; align-items:center; gap:.16rem .65rem; margin-top:.2rem; color:var(--text-muted); font-size:.9rem;}
 .my-task-row-meta time{display:inline-flex; align-items:center; gap:.3rem;}
 .my-task-row-meta time[data-overdue]{color:#982F1B; font-weight:650;}
 .my-task-row-meta svg{margin:0 !important;}
 .my-task-row .btn{min-height:44px; padding:.42rem .76rem; white-space:nowrap;}
-.my-task-list .empty-note{margin:0; padding:1.05rem .8rem; border-top:1px solid var(--gold-border);}
+.my-task-list .empty-note{margin:0; padding:.75rem .4rem; border-top:1px solid var(--gold-border);}
 .task-state{
   display:inline-flex; flex:none; align-items:center; padding:.17rem .48rem; border:1px solid #E7B394;
   border-radius:99px; background:#FFF1E3; color:#86360D; font-size:.77rem; font-weight:750; line-height:1.45; white-space:nowrap;
@@ -2038,17 +2050,39 @@ body:has(.task-dialog[open]){overflow:hidden;}
 .task-dialog-message:empty{display:none;}
 .task-dialog [hidden]{display:none !important;}
 #panel-tasks :focus-visible, .task-dialog :focus-visible{outline:2px solid #9A3412; outline-offset:3px;}
-@media(max-width:1050px){
+@container(max-width:740px){
   #panel-tasks .task-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
-@media(max-width:480px){
-  #panel-tasks .task-toolbar{gap:.5rem;}
+@container(max-width:420px){
   .task-toolbar-search, .task-toolbar-sort{grid-column:1/-1;}
-  #panel-tasks .task-summary{gap:.4rem;}
-  .task-summary > div{padding:.55rem .5rem;}
-  #panel-tasks .task-list-surface{padding:.7rem;}
-  .my-task-row{grid-template-columns:minmax(0,1fr); gap:.35rem;}
+  #panel-tasks .task-toolbar select{
+    padding-inline:.55rem 1.25rem !important;
+    background-position:calc(100% - 12px) center, calc(100% - 7px) center;
+  }
+  .my-task-row{
+    grid-template-areas:"heading heading" "meta action";
+    gap:.3rem .6rem;
+  }
+  .my-task-row > div{display:contents;}
+  .my-task-row-heading{grid-area:heading;}
+  .my-task-row-meta{grid-area:meta; margin-top:0;}
+  .my-task-row .btn{grid-area:action;}
+}
+@container(max-width:320px){
+  #panel-tasks .task-toolbar{grid-template-columns:minmax(0,1fr);}
+  #panel-tasks .task-toolbar > div{
+    display:grid; grid-template-columns:3.75rem minmax(0,1fr); align-items:center; gap:.5rem;
+  }
+  #panel-tasks .task-toolbar label{margin:0;}
+}
+@container(max-width:270px){
+  .my-task-row{grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "meta" "action";}
   .my-task-row .btn{justify-self:start;}
+}
+@media(max-width:480px){
+  #panel-tasks .task-summary{gap:.4rem;}
+  .task-summary > button{padding:.45rem .5rem;}
+  #panel-tasks .task-list-surface{padding:.65rem;}
   .task-dialog{width:calc(100% - 1rem); max-height:calc(100dvh - 1rem);}
   .task-dialog-header, .task-dialog-footer{padding:.65rem .8rem;}
   .task-dialog-body{padding-inline:.8rem;}
@@ -2085,13 +2119,36 @@ body:has(.task-dialog[open]){overflow:hidden;}
 @media(max-width:480px){
   body.role-member #homepage .dash-tabs .tab-btn{flex:1 0 auto; min-width:44px; padding-inline:.28rem;}
 }
-#notificationPanel{top:calc(var(--topbar-h, 65px) + .55rem);}
+#notificationPanel{
+  top:calc(var(--topbar-h, 65px) + .55rem);
+  max-height:min(70vh,calc(100dvh - var(--topbar-h, 65px) - 1rem));
+  scroll-padding-top:4rem;
+}
+#notificationPanel .notification-head{
+  position:sticky; top:0; z-index:1; flex-wrap:wrap; gap:.5rem; padding:.55rem .95rem;
+  background:var(--surface-card);
+}
+#notificationPanel .notification-head .btn,#notificationPanel .notification-more .btn{
+  min-height:44px; padding:.4rem .65rem; font-size:.8rem; white-space:nowrap;
+}
+#notificationPanel .notification-head .btn:disabled{opacity:.55; cursor:default; box-shadow:none; transform:none;}
 #notificationPanel .notification-item{
-  display:block; width:100%; border:0; border-bottom:1px solid #F4DFD2; border-left:3px solid #E8590C;
+  display:block; width:100%; border:0; border-bottom:1px solid #F4DFD2; border-left:3px solid transparent;
   background:#fff; text-align:left; white-space:normal; overflow-wrap:anywhere;
 }
+#notificationPanel .notification-item.unread{background:#FFF8F0; border-left-color:#E8590C;}
 #notificationPanel .notification-item:hover,#notificationPanel .notification-item:focus-visible{background:#FFF1E3;}
+#notificationPanel .notification-item:focus-visible{outline:2px solid #9A3412; outline-offset:-2px;}
+#notificationPanel .notification-title{
+  display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; margin:0;
+}
+#notificationPanel .notification-status{
+  flex:none; margin:0; color:#6E584B; font-size:.75rem; font-weight:600;
+}
+#notificationPanel .unread .notification-status{color:#9A3412;}
 #notificationPanel .notification-item time{color:#7C3A10;}
+#notificationPanel .notification-empty{padding:1.2rem 1.1rem;}
+#notificationPanel .notification-more{padding:.55rem .95rem; text-align:center;}
 .field-error{
   margin:.35rem 0 0; color:#A32117; font-size:.85rem; line-height:1.4; font-weight:500;
 }
@@ -2141,18 +2198,25 @@ body:has(.task-dialog[open]){overflow:hidden;}
   .action-confirm-actions .btn{flex:1 1 7rem;}
 }
 </style>
-<link rel="stylesheet" href="./lanyard/badge.css">
+<link rel="stylesheet" href="./lanyard/badge.css?v=20261206-3">
+<link rel="stylesheet" href="./dashboard.css?v=20261206-4">
+<link rel="stylesheet" href="./moa-library.css?v=20261206-3">
 <script type="module" src="./lanyard/badge.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <div class="setup-banner" id="setupBanner"></div>
 <noscript><style>[data-reveal]{opacity:1 !important; transform:none !important;}</style></noscript>
+<main class="auth-loading" id="authLoading">
+  <span class="auth-loading-spinner" id="authLoadingSpinner" aria-hidden="true"></span>
+  <p id="authLoadingMessage" role="status">Checking your session…</p>
+  <button class="btn btn-ghost" type="button" id="authRetry" hidden>Try again</button>
+</main>
 
 <!-- ============ LANDING ============ -->
 <!-- ============ LANDING ============ -->
-<div id="landing">
+<div id="landing" hidden>
 <iframe class="welcome-frame" title="TSA External — welcome page" srcdoc="<!DOCTYPE html>
 <html lang=&quot;en&quot;>
 <head>
@@ -2880,10 +2944,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
   </footer>
 </div>
 
-<div id="homepage">
+<div id="homepage" data-theme="light">
   <header class="topbar">
     <div class="brand">
-      <button class="btn btn-ghost menu-toggle" onclick="toggleSidebar()" aria-label="Open menu">
+      <button type="button" class="btn btn-ghost menu-toggle" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="dashTabs" aria-expanded="false">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <div class="brand-mark brand-tsa brand-logo" role="img" aria-label="TSA"></div>
@@ -2894,7 +2958,20 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     </div>
     <div class="nav-actions">
       <div class="header-user">
-        <button type="button" class="btn btn-ghost notif-btn" id="notificationToggle" onclick="toggleNotifications()" aria-label="Notifications" aria-controls="notificationPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-count" id="notifCount" style="display:none">0</span></button>
+        <button type="button" class="workspace-icon-button" id="themeToggle" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="themeMoon"><path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="themeSun" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" class="workspace-icon-button notif-btn" id="notificationToggle" onclick="toggleNotifications()" aria-label="Notifications" aria-controls="notificationPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-count" id="notifCount" style="display:none">0</span></button>
+        <button type="button" class="workspace-profile" id="workspaceProfileToggle" aria-controls="workspaceProfileMenu" aria-expanded="false">
+          <span class="workspace-avatar" id="workspaceAvatar" aria-hidden="true">T</span>
+          <span class="workspace-account-text"><strong id="workspaceUserName">Envoy</strong><small id="workspaceUserRole">External Envoy</small></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="workspace-profile-menu" id="workspaceProfileMenu" hidden>
+          <button type="button" onclick="showPanel('profile'); document.getElementById('profileHeading').focus({preventScroll:true})">My Profile</button>
+          <button type="button" onclick="logout()">Log Out</button>
+        </div>
       </div>
     </div>
   </header>
@@ -2902,76 +2979,82 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
   <div class="dash-wrap">
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
     <nav class="dash-tabs" id="dashTabs" aria-label="Dashboard">
+      <p class="workspace-nav-label">Workspace</p>
       <button class="tab-btn active" data-tab="tasks" onclick="showPanel('tasks')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> My Tasks</span><span class="tab-badge" id="taskBadge" style="display:none"></span></button>
       <button class="tab-btn" data-tab="documents" onclick="showPanel('documents')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span> MOA Library</span><span class="tab-badge" id="docBadge" style="display:none"></span></button>
       <button class="tab-btn" data-tab="partners" onclick="showPanel('partners')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Partners</span></button>
+      <button type="button" class="tab-btn" data-tab="calendar" onclick="showPanel('calendar')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span> Calendar</span></button>
+      <p class="workspace-nav-label admin-only">Administration</p>
       <button class="tab-btn admin-only" data-tab="members" onclick="showPanel('members')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Manage Members</span></button>
       <button class="tab-btn admin-only" data-tab="assign" onclick="showPanel('assign')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M12 5l7 3-7 3"/></svg></span> Assign Tasks</span><span class="tab-badge" id="assignBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="submissions" onclick="showPanel('submissions')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></span> Submitted Tasks</span><span class="tab-badge" id="submissionsBadge" style="display:none"></span></button>
       <button class="tab-btn admin-only" data-tab="applications" onclick="showPanel('applications')"><span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg></span> Applications</span><span class="tab-badge" id="applicationBadge" style="display:none"></span></button>
-      <hr class="tab-divider" aria-hidden="true">
+      <p class="workspace-nav-label">Account</p>
       <button type="button" class="tab-btn" data-tab="profile" aria-controls="panel-profile" onclick="showPanel('profile'); document.getElementById('profileHeading').focus({preventScroll:true})">
-        <span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span> My Profile</span>
+        <span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--dash-surface)"/><circle cx="15" cy="17" r="2" fill="var(--dash-surface)"/></svg></span> Settings</span>
       </button>
       <button type="button" class="tab-btn sidebar-logout" onclick="logout()">
         <span><span class="tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m5-12 4 4-4 4m4-4H9"/></svg></span> Log Out</span>
       </button>
+      <div class="workspace-help">
+        <strong>Need help?</strong>
+        <p>Ask the TSA External officers about a task or an MOA.</p>
+        <a href="mailto:tsa.externalcommittee@gmail.com">Contact officers</a>
+      </div>
     </nav>
 
-    <div class="dash-content">
+    <main class="dash-content" id="dashboardContent">
       <!-- Animated constellation canvas — decorative dashboard background -->
       <canvas id="dashBgCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.4;"></canvas>
-
-      <!-- ===== COMMAND CENTER HERO BANNER ===== -->
-      <div class="cmd-hero" style="position:relative;z-index:1;">
-        <!-- top row: greeting + id card -->
-        <div class="cmd-hero-top">
-          <div class="cmd-hero-text">
-            <span class="eyebrow" id="cmdGreetingLabel">Member Homepage</span>
-            <h1 id="welcomeName">Welcome back, Envoy</h1>
-            <p id="welcomeSub">The guild hall is open. Here's where things stand.</p>
-          </div>
-          <div class="id-lanyard" id="idLanyard">
-            <div class="id-lanyard-stage" id="idLanyardStage" aria-hidden="true"></div>
-            <div class="id-lanyard-static">
-              <div class="id-lanyard-strap" aria-hidden="true"><span class="id-lanyard-strap-label">TSA</span></div>
-              <div class="id-card" id="idCard">
-                <div class="id-card-slot" aria-hidden="true"></div>
-                <div class="id-card-ring" aria-hidden="true"></div>
-                <div class="id-card-print">TSA EXTERNAL</div>
-                <div class="id-card-avatar" id="idCardAvatar" aria-hidden="true">T</div>
-                <div class="id-card-name" id="idCardName">Envoy</div>
-                <div class="id-card-role" id="idCardRole">External Envoy</div>
-              </div>
-            </div>
-            <div class="id-lanyard-controls" hidden>
-              <span>Drag to swing</span>
-              <button type="button" class="id-lanyard-flip" id="idLanyardFlip" aria-label="Flip ID badge">Flip</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- ===== END COMMAND CENTER ===== -->
 
       <div class="dash-panels">
       <!-- MY TASKS -->
       <section id="panel-tasks" class="dash-panel active">
+        <div class="cmd-hero">
+          <div class="cmd-hero-top">
+            <div class="cmd-hero-text">
+              <span class="eyebrow">Member Homepage</span>
+              <h1 id="welcomeName">Welcome back, Envoy</h1>
+              <p id="welcomeSub">The guild hall is open. Here's where things stand.</p>
+            </div>
+            <div class="id-lanyard" id="idLanyard">
+              <div class="id-lanyard-stage" id="idLanyardStage" aria-hidden="true"></div>
+              <div class="id-lanyard-static">
+                <div class="id-lanyard-strap" aria-hidden="true"><span class="id-lanyard-strap-label">TSA</span></div>
+                <div class="id-card" id="idCard">
+                  <div class="id-card-slot" aria-hidden="true"></div>
+                  <div class="id-card-ring" aria-hidden="true"></div>
+                  <div class="id-card-print">TSA EXTERNAL</div>
+                  <div class="id-card-avatar" id="idCardAvatar" aria-hidden="true">T</div>
+                  <div class="id-card-name" id="idCardName">Envoy</div>
+                  <div class="id-card-role" id="idCardRole">External Envoy</div>
+                </div>
+              </div>
+              <div class="id-lanyard-controls" hidden>
+                <span>Drag to swing</span>
+                <button type="button" class="id-lanyard-flip" id="idLanyardFlip" aria-label="Flip ID badge">Flip</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <h2>My Tasks</h2>
-        <dl class="task-summary" aria-label="My task counts">
-          <div><dt>To do</dt><dd id="taskCountTodo">—</dd></div>
-          <div class="task-summary-overdue"><dt>Overdue</dt><dd id="taskCountOverdue">—</dd></div>
-          <div class="task-summary-submitted"><dt>Submitted</dt><dd id="taskCountSubmitted">—</dd></div>
-        </dl>
-        <div id="taskListViews" class="task-list-views" role="group" aria-label="Task views">
-          <button type="button" class="filter-chip active" data-task-list-view="todo" aria-controls="tasksList" aria-pressed="true">To do</button>
-          <button type="button" class="filter-chip" data-task-list-view="submitted" aria-controls="tasksList" aria-pressed="false">Submitted</button>
-          <button type="button" class="filter-chip" data-task-list-view="past" aria-controls="tasksList" aria-pressed="false" hidden>Past</button>
+        <div class="task-summary" role="group" aria-label="Task views">
+          <button type="button" data-task-list-view="todo" aria-controls="tasksList" aria-pressed="true">
+            <span class="task-summary-label">To do</span><span class="task-summary-count" id="taskCountTodo">—</span>
+          </button>
+          <button type="button" class="task-summary-overdue" data-task-list-view="overdue" aria-controls="tasksList" aria-pressed="false">
+            <span class="task-summary-label">Overdue</span><span class="task-summary-count" id="taskCountOverdue">—</span>
+          </button>
+          <button type="button" class="task-summary-submitted" data-task-list-view="submitted" aria-controls="tasksList" aria-pressed="false">
+            <span class="task-summary-label">Submitted</span><span class="task-summary-count" id="taskCountSubmitted">—</span>
+          </button>
         </div>
         <div class="task-list-surface">
           <div class="task-toolbar">
             <div class="task-toolbar-search">
               <label for="taskSearch">Search tasks</label>
-              <div class="task-search-input">
+              <div class="workspace-search-input">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
                 <input id="taskSearch" type="search" placeholder="Search tasks…">
               </div>
@@ -2995,7 +3078,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
           </div>
           <div class="task-list-meta">
             <p id="taskResultCount" role="status">Loading tasks…</p>
-            <button type="button" class="btn btn-ghost btn-sm task-reset-filters" id="taskResetFilters" hidden>Reset filters</button>
+            <div class="task-list-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="taskPastView" data-task-list-view="past" aria-controls="tasksList" aria-pressed="false" hidden>Past tasks</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="taskResetFilters" hidden>Reset filters</button>
+            </div>
           </div>
           <div id="tasksList" class="my-task-list" aria-busy="true"></div>
         </div>
@@ -3003,64 +3089,207 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 
 
       <!-- PARTNER ORGANIZATIONS -->
-      <section id="panel-partners" class="dash-panel">
-        <h2>Partner Organizations</h2>
-        <p class="panel-hint">TSA's current allies. Copy contact info as needed for outreach.</p>
-        <div class="search-field"><input type="text" id="partnerSearch" placeholder="Search partner organizations…" oninput="renderPartners()"></div>
-        <div id="partnersList"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
-
-        <div id="partnerAdminTools" class="admin-only" style="display:none;">
-          <button class="btn btn-ghost" onclick="toggleForm('partnerForm')">+ Add Partner Organization</button>
-          <div class="inline-form" id="partnerForm" style="display:none;">
-            <input type="hidden" id="partnerEditId" value="">
-            <div class="field"><label>Organization name</label><input type="text" id="partnerName" placeholder="e.g. PNP Polangui"></div>
-            <div class="field"><label>Contact person</label><input type="text" id="partnerContact" placeholder="Name / role"></div>
-            <div class="field"><label>Email</label><input type="email" id="partnerEmail" placeholder="contact@org.ph"></div>
-            <div class="field"><label>Phone</label><input type="text" id="partnerPhone" placeholder="09XXXXXXXXX"></div>
-            <div class="field"><label>Notes</label><textarea id="partnerNotes" placeholder="Anything worth remembering about this partnership"></textarea></div>
-            <button class="btn btn-gold" id="partnerSaveBtn" onclick="savePartnerForm()">Save Partner</button>
-            <p class="form-note" id="partnerFormMsg"></p>
+      <section id="panel-partners" class="dash-panel" aria-labelledby="partnersHeading">
+        <h2 id="partnersHeading">Partner Organizations</h2>
+        <p class="panel-hint">TSA's current allies. View partner details or copy contact info as needed for outreach.</p>
+        <div class="partner-list-surface">
+          <div class="partner-toolbar">
+            <div class="workspace-search-input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+              <input type="search" id="partnerSearch" aria-label="Search partner organizations" placeholder="Search partners…" oninput="renderPartners()">
+            </div>
+            <div id="partnerAdminTools" class="admin-only" style="display:none;">
+              <button type="button" class="btn btn-ghost" aria-controls="partnerForm" onclick="togglePartnerForm()">+ Add Partner</button>
+            </div>
           </div>
+          <div class="inline-form admin-only" id="partnerForm" style="display:none;">
+            <input type="hidden" id="partnerEditId" value="">
+            <div class="partner-form-head">
+              <h3 id="partnerFormTitle">Add Partner</h3>
+            </div>
+            <div class="partner-form-grid">
+              <div class="field partner-form-wide">
+                <label for="partnerLogoFile">Organization logo <small>(optional)</small></label>
+                <div class="partner-logo-picker">
+                  <div class="partner-logo partner-logo-preview" id="partnerLogoPreview" aria-hidden="true"><span>TSA</span></div>
+                  <div class="partner-logo-inputs">
+                    <input type="file" id="partnerLogoFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="partnerLogoHint">
+                    <div class="partner-logo-actions">
+                      <small id="partnerLogoHint">PNG, JPG, WEBP, or GIF up to 5 MB.</small>
+                      <button type="button" class="btn btn-ghost btn-sm" id="partnerLogoRemove" hidden>Remove logo</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="partnerName">Organization name <small>(required)</small></label>
+                <input type="text" id="partnerName" maxlength="140" placeholder="e.g. BUILDS">
+              </div>
+              <div class="field">
+                <label for="partnerType">Kind of partnership with TSA</label>
+                <input type="text" id="partnerType" list="partnerTypeOptions" maxlength="100" placeholder="e.g. Media Partner, Sponsor, Academic Partner">
+                <datalist id="partnerTypeOptions">
+                  <option value="Media Partner"></option>
+                  <option value="Sponsor"></option>
+                  <option value="Academic / Institutional Partner"></option>
+                  <option value="Community / LGU Partner"></option>
+                  <option value="Industry / Tech Partner"></option>
+                  <option value="Student Organization Partner"></option>
+                  <option value="Event Partner"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="partnerYears">Years partnered with TSA <small>(optional)</small></label>
+                <input type="number" id="partnerYears" min="0" max="100" step="1" inputmode="numeric" placeholder="Optional (e.g. 2)">
+              </div>
+              <div class="field">
+                <label for="partnerContact">Focal person</label>
+                <input type="text" id="partnerContact" maxlength="140" placeholder="e.g. Kirby Moraño – External Vice-President">
+              </div>
+              <div class="field">
+                <label for="partnerPhone">Contact number</label>
+                <input type="text" id="partnerPhone" maxlength="60" placeholder="09XXXXXXXXX">
+              </div>
+              <div class="field">
+                <label for="partnerEmail">Email</label>
+                <input type="email" id="partnerEmail" maxlength="160" placeholder="contact@org.ph">
+              </div>
+              <div class="field partner-form-wide">
+                <label for="partnerFacebook">Facebook link</label>
+                <input type="url" id="partnerFacebook" maxlength="2048" placeholder="https://facebook.com/..." inputmode="url">
+              </div>
+              <div class="field partner-form-wide">
+                <label for="partnerNotes">Notes <small>(optional)</small></label>
+                <textarea id="partnerNotes" maxlength="2000" rows="3" placeholder="Anything worth remembering about this partnership"></textarea>
+              </div>
+            </div>
+            <div class="partner-form-actions">
+              <button type="button" class="btn btn-gold" id="partnerSaveBtn" onclick="savePartnerForm()">Save Partner</button>
+              <button type="button" class="btn btn-ghost" onclick="closePartnerForm()">Cancel</button>
+              <p class="form-note" id="partnerFormMsg" role="status"></p>
+            </div>
+          </div>
+          <div id="partnersList"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
         </div>
       </section>
 
       <!-- MOA LIBRARY -->
-      <section id="panel-documents" class="dash-panel">
-        <div class="dashboard-toolbar">
-          <div>
-            <h2>MOA Library</h2>
-            <p class="panel-hint" style="margin-bottom:0;">Reference and final MOAs organized by event. Members can view/download; only admins can upload.</p>
-          </div>
-          <div class="filter-row">
-            <button class="filter-chip active" id="docFilterAll" onclick="setDocFilter('all')">All</button>
-            <button class="filter-chip" id="docFilterReference" onclick="setDocFilter('reference')">Reference</button>
-            <button class="filter-chip" id="docFilterFinal" onclick="setDocFilter('final')">Final</button>
-          </div>
-        </div>
-        <div class="search-field"><input type="search" id="docSearch" aria-label="Search MOA library" placeholder="Search event or MOA title…" oninput="renderDocuments()"></div>
-        <div id="documentsList"><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+      <section id="panel-documents" class="dash-panel" aria-labelledby="moaLibraryHeading">
+        <header class="workspace-heading moa-heading">
+          <h2 id="moaLibraryHeading">MOA Library</h2>
+          <p>Find, view, and download reference and final agreements.</p>
+        </header>
 
-        <div class="admin-only" style="margin-top:2rem;">
-          <hr class="rule-line">
-          <h3>Upload MOA</h3>
-          <p class="panel-hint">Use <strong>Reference</strong> for templates/examples members may consult. Use <strong>Final</strong> only for the approved MOA.</p>
-          <div class="upload-zone" id="moaDropZone">
-            <div style="margin-bottom:.5rem;display:flex;justify-content:center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg></div>
-            <p style="margin:.2rem 0;color:#FFF1E3;">Choose a PDF/DOC/DOCX file or drag it here.</p>
-            <input type="file" id="moaFile" accept=".pdf,.doc,.docx,.odt" onchange="updateMoaFileLabel()">
-            <p class="form-note" id="moaFileLabel">No file selected.</p>
-            <p class="form-note" style="opacity:.7;">Max 700KB per file (stored free, no paid storage plan needed).</p>
-          </div>
-          <div class="field"><label>Event / partnership</label><input id="moaEvent" placeholder="e.g. Tech Summit 2026 with XYZ Organization"></div>
-          <div class="field"><label>MOA title</label><input id="moaTitle" placeholder="e.g. Memorandum of Agreement"></div>
-          <div class="field"><label>Document type</label>
-            <select id="moaType"><option value="reference">Reference MOA</option><option value="final">Final / Approved MOA</option></select>
-          </div>
-          <div class="field"><label>Notes (optional)</label><textarea id="moaNotes" placeholder="What should members know about this document?"></textarea></div>
-          <div class="upload-progress"><span id="moaProgress"></span></div>
-          <button class="btn btn-gold" onclick="uploadMoa()">Upload to MOA Library</button>
-          <p class="form-note" id="moaMsg"></p>
+        <div class="moa-library">
+          <form class="moa-filters" id="moaFilters" aria-label="Filter MOA Library">
+            <div class="moa-filter-row moa-filter-primary">
+              <label class="moa-control" for="docSearch">
+                <span>Search</span>
+                <span class="moa-search">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                  <input type="search" id="docSearch" placeholder="Title, event, partner or file">
+                </span>
+              </label>
+              <label class="moa-control" for="docSort">
+                <span>Sort By</span>
+                <select id="docSort">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="title-asc">MOA Name (A–Z)</option>
+                  <option value="title-desc">MOA Name (Z–A)</option>
+                  <option value="event-asc">Event (A–Z)</option>
+                  <option value="partner-asc">Partner (A–Z)</option>
+                </select>
+              </label>
+            </div>
+            <div class="moa-filter-row moa-filter-dates">
+              <label class="moa-control" for="docYear">
+                <span>Year</span>
+                <select id="docYear"><option value="">All Years</option></select>
+              </label>
+              <label class="moa-control" for="docMonth">
+                <span>Month</span>
+                <select id="docMonth">
+                  <option value="">All Months</option>
+                  <option value="01">January</option><option value="02">February</option>
+                  <option value="03">March</option><option value="04">April</option>
+                  <option value="05">May</option><option value="06">June</option>
+                  <option value="07">July</option><option value="08">August</option>
+                  <option value="09">September</option><option value="10">October</option>
+                  <option value="11">November</option><option value="12">December</option>
+                </select>
+              </label>
+              <div class="moa-control moa-date-filter">
+                <span id="moaDateLabel">Date Range</span>
+                <details class="moa-date-range" id="docDateRange">
+                  <summary aria-labelledby="moaDateLabel moaRangeDisplay">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                    <span id="moaRangeDisplay">Any Date</span>
+                    <svg aria-hidden="true" class="moa-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="moa-date-picker">
+                    <label class="moa-control" for="docStartDate"><span>Start date</span><input type="date" id="docStartDate"></label>
+                    <label class="moa-control" for="docEndDate"><span>End date</span><input type="date" id="docEndDate"></label>
+                    <p id="docRangeError" class="moa-range-error" role="status" hidden></p>
+                    <div class="moa-date-actions">
+                      <button class="moa-button" type="button" id="docClearRange">Clear dates</button>
+                      <button class="moa-button moa-button-primary" type="button" id="docApplyRange">Apply dates</button>
+                    </div>
+                  </div>
+                </details>
+              </div>
+              <button class="moa-button moa-clear-filters" type="button" id="docClearFilters">Clear Filters</button>
+            </div>
+            <div class="moa-type-filters" id="docTypeFilters" role="group" aria-label="Document type">
+              <button type="button" class="moa-button" data-moa-type="all" aria-pressed="true">All types</button>
+              <button type="button" class="moa-button" data-moa-type="reference" aria-pressed="false">Reference</button>
+              <button type="button" class="moa-button" data-moa-type="final" aria-pressed="false">Final</button>
+            </div>
+          </form>
+          <table class="moa-table" id="moaTable" role="table" aria-labelledby="moaLibraryHeading">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">MOA Name</th>
+                <th scope="col" role="columnheader">Event</th>
+                <th scope="col" role="columnheader">Partner</th>
+                <th scope="col" role="columnheader">Date Added</th>
+                <th scope="col" role="columnheader">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="documentsList" role="rowgroup">
+              <tr class="moa-empty-row" role="row"><td colspan="5" role="cell">Loading agreements…</td></tr>
+            </tbody>
+          </table>
+          <footer class="moa-table-footer">
+            <p id="docPageSummary" role="status"></p>
+            <nav class="moa-pagination" id="docPagination" aria-label="MOA Library pages"></nav>
+          </footer>
         </div>
+
+        <details class="moa-admin admin-only" id="moaUploadDetails">
+          <summary>Upload MOA</summary>
+          <form id="moaUploadForm" class="moa-upload-form">
+            <p>Choose Reference for a template or example, or Final for an approved agreement.</p>
+            <label class="moa-control moa-upload-wide" for="moaFile">
+              <span>File</span>
+              <input type="file" id="moaFile" accept=".pdf,.doc,.docx,.odt" required aria-describedby="moaFileHint">
+              <small id="moaFileHint">PDF, DOC, DOCX, or ODT up to 700 KB.</small>
+            </label>
+            <label class="moa-control" for="moaTitle"><span>MOA title</span><input id="moaTitle" required></label>
+            <label class="moa-control" for="moaEvent"><span>Event</span><input id="moaEvent" required></label>
+            <label class="moa-control" for="moaPartner"><span>Partner (optional)</span><input id="moaPartner"></label>
+            <label class="moa-control" for="moaType">
+              <span>Document type</span>
+              <select id="moaType"><option value="reference">Reference MOA</option><option value="final">Final / Approved MOA</option></select>
+            </label>
+            <label class="moa-control moa-upload-wide" for="moaNotes"><span>Notes (optional)</span><textarea id="moaNotes" rows="3"></textarea></label>
+            <div class="upload-progress moa-upload-wide" aria-hidden="true"><span id="moaProgress"></span></div>
+            <div class="moa-upload-wide moa-upload-actions">
+              <button class="moa-button moa-button-primary" id="moaUploadSubmit" type="submit">Upload to MOA Library</button>
+              <p id="moaMsg" role="status"></p>
+            </div>
+          </form>
+        </details>
       </section>
 
       <!-- MANAGE MEMBERS (admin) -->
@@ -3177,9 +3406,33 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
       </section>
 
       <!-- MY PROFILE -->
+      <section id="panel-calendar" class="dash-panel">
+        <div class="workspace-heading">
+          <h2>Calendar</h2>
+          <p class="panel-hint">See when your assigned tasks are due.</p>
+        </div>
+        <div class="workspace-surface">
+          <div class="workspace-calendar-toolbar">
+            <h3 id="workspaceCalendarMonth" aria-live="polite"></h3>
+            <div>
+              <button type="button" class="workspace-icon-button" id="calendarPrevious" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="btn btn-ghost" id="calendarToday">This month</button>
+              <button type="button" class="workspace-icon-button" id="calendarNext" aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <ul class="workspace-calendar-agenda" id="workspaceCalendarAgenda" aria-labelledby="workspaceCalendarMonth"></ul>
+        </div>
+      </section>
+
       <section id="panel-profile" class="dash-panel">
-        <h2 id="profileHeading" tabindex="-1">My Profile</h2>
-        <p class="panel-hint">Update your profile or request a password reset.</p>
+        <h2 id="profileHeading" tabindex="-1">Settings</h2>
+        <p class="panel-hint">Manage your profile, appearance and password.</p>
+
+        <div class="workspace-surface workspace-setting">
+          <div><h3>Appearance</h3><p>Choose how the workspace looks on this device.</p></div>
+          <label for="workspaceThemeSelect">Theme</label>
+          <select id="workspaceThemeSelect"><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
 
         <div class="profile-card">
           <div class="profile-avatar-lg" id="profileAvatarBig">T</div>
@@ -3206,7 +3459,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
         <p class="form-note" id="pwMsg" role="status"></p>
       </section>
     </div>
-    </div>
+    </main>
   </div>
 </div>
 
@@ -3346,7 +3599,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 
 
 
-<div class="notification-panel" id="notificationPanel" role="region" aria-label="Notifications"></div>
+<div class="notification-panel" id="notificationPanel" role="region" aria-labelledby="notificationHeading">
+  <div class="notification-head">
+    <strong id="notificationHeading" tabindex="-1">Notifications</strong>
+    <button type="button" class="btn btn-ghost btn-sm" id="markAllNotificationsButton" data-notification-all disabled>Mark all as read</button>
+  </div>
+  <div id="notificationHistory"></div>
+</div>
 <dialog id="actionConfirmDialog" class="task-dialog" aria-labelledby="actionConfirmTitle" aria-describedby="actionConfirmDescription">
   <div class="action-confirm-body">
     <header class="action-confirm-head">
@@ -3451,7 +3710,50 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
     <button type="submit" class="btn btn-gold" id="taskSubmissionButton" form="taskSubmissionForm" hidden>Submit Task</button>
   </footer>
 </dialog>
-<script type="module">
+<dialog id="partnerDialog" class="task-dialog" aria-labelledby="partnerDialogHeading">
+  <header class="task-dialog-header">
+    <div class="partner-dialog-head">
+      <div class="partner-logo partner-logo-lg" id="partnerDialogLogo" aria-hidden="true"></div>
+      <div class="partner-dialog-title">
+        <h2 id="partnerDialogHeading" tabindex="-1"></h2>
+        <div class="partner-dialog-badges" id="partnerDialogBadges"></div>
+      </div>
+    </div>
+    <button type="button" class="task-dialog-close" data-partner-close aria-label="Close partner details" autofocus>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="task-dialog-body">
+    <section class="task-dialog-section">
+      <h3>Partner details</h3>
+      <dl class="partner-detail-list" id="partnerDialogDetails"></dl>
+    </section>
+    <section class="task-dialog-section" id="partnerDialogNotesSection" hidden>
+      <h3>Notes</h3>
+      <p class="task-dialog-copy" id="partnerDialogNotes"></p>
+    </section>
+  </div>
+  <footer class="task-dialog-footer">
+    <p id="partnerDialogMessage" class="task-dialog-message" role="status"></p>
+    <div class="partner-dialog-admin" id="partnerDialogAdminActions" hidden>
+      <button type="button" class="btn btn-ghost" id="partnerDialogDeleteBtn">Delete</button>
+      <button type="button" class="btn btn-ghost" id="partnerDialogEditBtn">Edit</button>
+    </div>
+    <button type="button" class="btn btn-ghost" data-partner-close>Close</button>
+    <button type="button" class="btn btn-gold" id="partnerDialogCopyBtn">Copy Info</button>
+  </footer>
+</dialog>
+<script>
+  window.addEventListener("error", event=>{
+    if(event.target?.id!=="firebaseDashboard")return;
+    document.getElementById("authLoadingSpinner").hidden=true;
+    document.getElementById("authLoadingMessage").textContent="Could not start sign-in. Try again.";
+    const retry=document.getElementById("authRetry");
+    retry.hidden=false;
+    retry.onclick=()=>window.location.reload();
+  },true);
+</script>
+<script type="module" id="firebaseDashboard">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -3524,21 +3826,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
   let currentUser = null;
   let currentProfile = null;
   let unsubscribers = [];
-  let docFilter = "all";
   let authFlowBusy = false; // true while Google/sign-up is still creating the profile
+  let deferredAuthUser = null;
+  let authRestoreAttempt = 0;
+  const dashboardPanelKey = "tsa-dashboard-panel";
+  const dashboardThemeKey = "tsa-dashboard-theme";
+  const dashboardDrawer = window.matchMedia("(max-width: 840px)");
+  const workspaceMonthFormat = new Intl.DateTimeFormat("en-PH",{month:"long",year:"numeric",timeZone:"UTC"});
+  const workspaceDayFormat = new Intl.DateTimeFormat("en-PH",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+  let calendarMonth = null;
   let realtime = {tasks:[], partners:[], applications:[], documents:[], notifications:[], members:[]};
-
-  if(firebaseConfigured){
-    app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
-    googleProvider = new GoogleAuthProvider();
-    googleProvider.setCustomParameters({prompt:"select_account"});
-  } else {
-    const banner = document.getElementById("setupBanner");
-    banner.textContent = "Firebase is not configured yet. Add your Firebase Web App config to enable secure login, shared data, MOA storage, and email notifications.";
-    banner.classList.add("show");
-  }
 
   const $ = id => document.getElementById(id);
   const P={
@@ -3761,29 +4058,103 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 const EYE_OFF=`<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9.88 9.88a3 3 0 1 0 4.24 4.24'/><path d='M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68'/><path d='M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61'/><line x1='2' x2='22' y1='2' y2='22'/></svg>`;
 window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=showing?"password":"text";btn.innerHTML=showing?EYE:EYE_OFF;btn.setAttribute('aria-label',showing?'Show password':'Hide password');};
   window.openSignup=()=>{closeModal("login");openModal("signup");};
-  window.showPanel=name=>{
+  function getDashboardPanel(name){
+    if(typeof name!=="string")return null;
+    const panel=$("panel-"+name);
+    if(!panel?.classList.contains("dash-panel"))return null;
+    return panel.classList.contains("admin-only")&&currentProfile?.role!=="admin"?null:panel;
+  }
+  function getSavedDashboardPanel(uid){
+    try{
+      const saved=JSON.parse(sessionStorage.getItem(dashboardPanelKey));
+      if(saved?.uid===uid&&getDashboardPanel(saved.panel))return saved.panel;
+    }catch{}
+    return null;
+  }
+  window.showPanel=(name,remember=true)=>{
+    if(!isCurrentSession())return;
+    const p=getDashboardPanel(name);
+    if(!p)return;
     closeNotifications();
+    closeWorkspaceProfile();
     document.querySelectorAll(".dash-panel").forEach(p=>p.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
-    const p=$("panel-"+name); if(!p)return; p.classList.add("active");
-    const b=document.querySelector(`.tab-btn[data-tab="${name}"]`); if(b)b.classList.add("active");
-    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    for(const button of $("dashTabs").querySelectorAll(".tab-btn[data-tab]")){
+      const selected=button.dataset.tab===name;
+      button.classList.toggle("active",selected);
+      if(selected)button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    }
+    p.classList.add("active");
+    if(remember){
+      try{sessionStorage.setItem(dashboardPanelKey,JSON.stringify({uid:currentUser.uid,panel:name}));}catch{}
+      $("homepage").classList.add("opened");
+      window.scrollTo(0,0);
+    }
+    if(remember&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       p.classList.add("panel-enter"); requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove("panel-enter")));
     }
     if(name==="documents") renderDocuments();
     if(name==="tasks") renderTasks();
     if(name==="submissions") renderSubmissions();
+    if(name==="calendar")renderWorkspaceCalendar();
+    const drawerWasOpen=$("dashTabs").classList.contains("open");
     window.toggleSidebar(false);
+    if(drawerWasOpen){
+      const heading=p.querySelector("h2");
+      if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+    }
   };
 
   window.toggleSidebar=(force)=>{
-    const tabs=$("dashTabs"), backdrop=$("sidebarBackdrop");
-    if(!tabs) return;
-    const open = force!==undefined ? force : !tabs.classList.contains("open");
+    const tabs=$("dashTabs"), backdrop=$("sidebarBackdrop"), toggle=$("homepage").querySelector(".menu-toggle");
+    const wasOpen=tabs.classList.contains("open");
+    const open=dashboardDrawer.matches&&(force??!wasOpen);
+    if(open){closeNotifications();closeWorkspaceProfile();}
     tabs.classList.toggle("open", open);
-    if(backdrop) backdrop.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    $("dashboardContent").inert=open;
     document.body.classList.toggle("sidebar-lock", open);
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+    if(open&&!wasOpen)tabs.querySelector('[aria-current="page"]')?.focus();
+    if(!open&&wasOpen&&tabs.contains(document.activeElement))toggle.focus();
   };
+  dashboardDrawer.addEventListener("change",()=>window.toggleSidebar(false));
+
+  function setDashboardTheme(theme,remember=false){
+    const dark=theme==="dark";
+    const value=dark?"dark":"light";
+    $("homepage").dataset.theme=value;
+    if($("homepage").classList.contains("active"))document.body.dataset.dashboardTheme=value;
+    $("workspaceThemeSelect").value=value;
+    $("themeToggle").setAttribute("aria-pressed",String(dark));
+    $("themeToggle").title=dark?"Switch to light mode":"Switch to dark mode";
+    $("themeSun").toggleAttribute("hidden",!dark);
+    $("themeMoon").toggleAttribute("hidden",dark);
+    if(remember){try{localStorage.setItem(dashboardThemeKey,value);}catch{}}
+  }
+  let savedTheme;
+  try{savedTheme=localStorage.getItem(dashboardThemeKey);}catch{}
+  setDashboardTheme(savedTheme);
+  $("themeToggle").addEventListener("click",()=>setDashboardTheme($("homepage").dataset.theme==="dark"?"light":"dark",true));
+  $("workspaceThemeSelect").addEventListener("change",event=>setDashboardTheme(event.target.value,true));
+
+  function closeWorkspaceProfile(restoreFocus=false){
+    const menu=$("workspaceProfileMenu");
+    if(menu.hidden)return;
+    menu.hidden=true;
+    $("workspaceProfileToggle").setAttribute("aria-expanded","false");
+    if(restoreFocus)$("workspaceProfileToggle").focus();
+  }
+  $("workspaceProfileToggle").addEventListener("click",()=>{
+    if(!isCurrentSession())return;
+    const menu=$("workspaceProfileMenu");
+    if(!menu.hidden){closeWorkspaceProfile();return;}
+    closeNotifications();
+    window.toggleSidebar(false);
+    menu.hidden=false;
+    $("workspaceProfileToggle").setAttribute("aria-expanded","true");
+  });
 
   function closeNotifications(restoreFocus=false){
     if(!$("notificationPanel").classList.contains("open"))return;
@@ -3795,16 +4166,51 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
     if(!isCurrentSession())return;
     const panel=$("notificationPanel");
     if(panel.classList.contains("open")){closeNotifications(true);return;}
-    renderNotifications();
+    closeWorkspaceProfile();
+    window.toggleSidebar(false);
     panel.classList.add("open");
     $("notificationToggle").setAttribute("aria-expanded","true");
-    (panel.querySelector(".notification-item")||panel.querySelector(".notification-head strong"))?.focus();
+    renderNotifications();
+    panel.scrollTop=0;
+    (panel.querySelector(".notification-item")||$("notificationHeading")).focus({preventScroll:true});
   };
   document.addEventListener("click",event=>{
-    if(!$("notificationPanel").contains(event.target)&&!$("notificationToggle").contains(event.target))closeNotifications();
+    const path=event.composedPath();
+    if(!path.includes($("notificationPanel"))&&!path.includes($("notificationToggle")))closeNotifications();
+    if(!path.includes($("workspaceProfileMenu"))&&!path.includes($("workspaceProfileToggle")))closeWorkspaceProfile();
   });
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape")closeNotifications(true);
+    if(event.key!=="Escape")return;
+    closeNotifications(true);
+    closeWorkspaceProfile(true);
+    window.toggleSidebar(false);
+  });
+
+  function setCalendarMonth(offset,reset=false){
+    const date=new Date(reset?taskDayStart():calendarMonth??taskDayStart());
+    calendarMonth=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+offset,1);
+    renderWorkspaceCalendar();
+  }
+  function renderWorkspaceCalendar(){
+    if(!isCurrentSession())return;
+    const date=new Date(calendarMonth??taskDayStart());
+    const start=Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),1);
+    const end=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1);
+    $("workspaceCalendarMonth").textContent=workspaceMonthFormat.format(start);
+    const tasks=(realtime.myTasks||[]).map(task=>({task,due:taskDateValue(task.dueDate)}))
+      .filter(({due})=>due>=start&&due<end).sort((a,b)=>a.due-b.due);
+    const empty=taskListError?"Could not load assigned tasks.":realtime.myTasks?"No tasks due this month.":"Loading due dates…";
+    $("workspaceCalendarAgenda").innerHTML=tasks.length?tasks.map(({task,due})=>{
+      const event=taskEventName(task);
+      return `<li class="workspace-calendar-day"><time datetime="${new Date(due).toISOString().slice(0,10)}">${workspaceDayFormat.format(due)}</time><button type="button" class="workspace-calendar-task" data-calendar-task="${esc(task.id)}"><strong>${esc(task.title||"Untitled task")}</strong>${event?`<span>${esc(event)}</span>`:""}</button></li>`;
+    }).join(""):`<li class="workspace-calendar-empty">${empty}</li>`;
+  }
+  $("calendarPrevious").addEventListener("click",()=>setCalendarMonth(-1));
+  $("calendarToday").addEventListener("click",()=>setCalendarMonth(0,true));
+  $("calendarNext").addEventListener("click",()=>setCalendarMonth(1));
+  $("workspaceCalendarAgenda").addEventListener("click",event=>{
+    const button=event.target.closest("[data-calendar-task]");
+    if(button)openTaskDialog(button.dataset.calendarTask,"member",button);
   });
 
   function initials(name,email){ return (name||email||"T").split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(); }
@@ -3814,27 +4220,38 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
     const fallback=initials(name,currentUser.email);
     const lanyard=$("idLanyard");
     const updateBadgeProfile=()=>lanyard.dispatchEvent(new Event("badgeprofilechange"));
+    const role=currentProfile.role==="admin"?"Council Admin":"External Envoy";
+    $("workspaceUserName").textContent=name;
+    $("workspaceUserRole").textContent=role;
+    $("workspaceProfileToggle").setAttribute("aria-label",`${name}, ${role}. Account menu`);
     $("idCardName").textContent=name;
     const idAv=$("idCardAvatar");
     idAv.dataset.initials=fallback;
-    idAv.textContent=fallback;
-    if(currentUser.photoURL){
+    for(const avatar of [$("workspaceAvatar"),idAv]){
+      avatar.textContent=fallback;
+      if(!currentUser.photoURL)continue;
       const photo=document.createElement("img");
       photo.alt="";
       photo.referrerPolicy="no-referrer";
       photo.addEventListener("error",()=>{
-        if(!idAv.contains(photo))return;
-        idAv.textContent=fallback;
-        updateBadgeProfile();
+        if(!avatar.contains(photo))return;
+        avatar.textContent=fallback;
+        if(avatar===idAv)updateBadgeProfile();
       },{once:true});
       photo.src=currentUser.photoURL;
-      idAv.replaceChildren(photo);
+      avatar.replaceChildren(photo);
     }
-    $("idCardRole").textContent=currentProfile.role==="admin"?"Council Admin":"External Envoy";
+    $("idCardRole").textContent=role;
     updateBadgeProfile();
   }
 
   // ---------- Auth ----------
+  function finishInteractiveAuth(){
+    authFlowBusy=false;
+    const user=deferredAuthUser;
+    deferredAuthUser=null;
+    if(user&&auth.currentUser===user)void restoreAuthSession(user);
+  }
   window.handleLogin=async e=>{
     e.preventDefault();
     $("loginError").textContent="";
@@ -3884,7 +4301,7 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
       const profile=await createRosterProfile(cred.user,roster);
       if(auth.currentUser?.uid!==cred.user.uid)return;
       currentUser=cred.user; currentProfile=profile;
-      closeModal("signup"); closeModal("login"); if(currentProfile) await enterHomepage();
+      closeModal("signup"); closeModal("login"); if(currentProfile) enterHomepage();
       showToast("Account created. Welcome to the guild.");
     }catch(error){
       if(createdUser&&auth.currentUser?.uid===createdUser.uid){
@@ -3895,7 +4312,7 @@ window.togglePw=(id,btn)=>{const x=$(id);const showing=x.type==="text";x.type=sh
       else if(error?.code==="auth/weak-password")setFieldError($("signupPassword"),message);
       else $("signupError").textContent=message;
     }
-    finally{authFlowBusy=false;button.disabled=false;}
+    finally{finishInteractiveAuth();button.disabled=false;}
   };
 
 window.signInWithGoogle=async()=>{
@@ -3907,10 +4324,13 @@ window.signInWithGoogle=async()=>{
     return;
   }
   authFlowBusy=true;
+  let googleUser=null;
   try{
     const result=await signInWithPopup(auth,googleProvider);
+    googleUser=result.user;
     const email=(result.user.email||"").toLowerCase();
     const roster=await rosterByEmail(email);
+    if(auth.currentUser?.uid!==result.user.uid)return;
     if(!roster || roster.active===false){
       await signOut(auth);
       $("loginError").textContent="This Google account is not on the active TSA roster. Ask an admin to add you first.";
@@ -3927,7 +4347,7 @@ window.signInWithGoogle=async()=>{
     if(!isCurrentSession()){
       currentUser=result.user; currentProfile=profile;
       closeModal("login"); closeModal("signup");
-      await enterHomepage();
+      enterHomepage();
     }
     showToast("Signed in with Google.");
   }catch(e){
@@ -3935,8 +4355,8 @@ window.signInWithGoogle=async()=>{
     $("loginError").textContent = e?.code==="permission-denied"
       ? "Your roster entry could not be matched to this email. Ask an admin to re-add your exact email to the roster."
       : friendlyAuthError(e);
-    try{ if(auth.currentUser && !currentProfile) await signOut(auth); }catch(_){}
-  }finally{ authFlowBusy=false; }
+    try{ if(googleUser&&auth.currentUser?.uid===googleUser.uid&&!currentProfile) await signOut(auth); }catch(_){}
+  }finally{ finishInteractiveAuth(); }
 };
   window.sendPasswordReset=async()=>{
     const button=$("loginResetButton");
@@ -3965,6 +4385,7 @@ window.signInWithGoogle=async()=>{
     const user=currentUser;
     if(!isCurrentSession(user))return;
     closeNotifications();
+    closeWorkspaceProfile(true);
     if(!await confirmAction({title:"Log out?",description:"You’ll return to the TSA External welcome page.",confirmLabel:"Log out",action:"logout"}))return;
     if(!isCurrentSession(user))return;
     try{await signOut(auth);}
@@ -3973,11 +4394,34 @@ window.signInWithGoogle=async()=>{
   function isCurrentSession(user=currentUser){
     return Boolean(user && currentProfile && currentUser===user && auth?.currentUser?.uid===user.uid);
   }
-  function leaveHomepage(){
+  function showSessionView(view){
+    const dashboard=view==="dashboard";
+    const publicView=view==="public";
+    const failed=view==="error";
+    $("landing").hidden=!publicView;
+    $("homepage").classList.toggle("active",dashboard);
+    if(dashboard)document.body.dataset.dashboardTheme=$("homepage").dataset.theme;
+    else delete document.body.dataset.dashboardTheme;
+    $("authLoading").hidden=dashboard||publicView;
+    $("authLoadingMessage").textContent=failed?"Could not verify your session. Try again.":"Checking your session…";
+    $("authLoadingSpinner").hidden=failed;
+    $("authRetry").hidden=!failed;
+  }
+  function clearDashboardSession(){
+    try{sessionStorage.removeItem(dashboardPanelKey);}catch{}
     currentUser=null;
     currentProfile=null;
     clearListeners();
+    for(const key of ["partners","applications","documents","members"])realtime[key]=[];
     if($("actionConfirmDialog").open)$("actionConfirmDialog").close("cancel");
+    closeWorkspaceProfile();
+    window.toggleSidebar(false);
+    calendarMonth=null;
+    $("workspaceCalendarAgenda").replaceChildren();
+    $("partnerSearch").value="";
+    closePartnerForm();
+    closePartnerDialog();
+    resetMoaLibrary();
     resetNotifications();
     resetTaskView();
     delete realtime.myTasks;
@@ -3988,12 +4432,11 @@ window.signInWithGoogle=async()=>{
     resetAdminTaskPanels();
     resetTaskFilters();
     updateTaskCounts();
-    $("taskListViews").querySelector('[data-task-list-view="past"]').hidden=true;
+    $("taskPastView").hidden=true;
     $("taskResultCount").textContent="Loading tasks…";
     updateBadge("taskBadge",0);
     updateBadge("submissionsBadge",0);
-    $("homepage").classList.remove("active");
-    $("landing").classList.remove("hidden");
+    $("homepage").classList.remove("opened");
     $("idCardName").textContent="Envoy";
     $("idCardRole").textContent="External Envoy";
     $("idCardAvatar").textContent="T";
@@ -4020,30 +4463,45 @@ window.signInWithGoogle=async()=>{
         delete realtime.myTasks;
         if(taskDialogView?.mode==="member")resetTaskView();
         renderTasks();
+        if($("panel-calendar").classList.contains("active"))renderWorkspaceCalendar();
       }
       if(target==="allTasks"){
         adminTaskListError=true;
         delete realtime.allTasks;
         renderSubmissions();
       }
+      if(target==="notifications"){
+        notificationLoadState="error";
+        renderNotifications();
+      }
+      if(target==="documents"){
+        setMoaLoadState("error");
+        renderDocuments();
+      }
     });
     unsubscribers.push(unsub);
   }
   function refreshUI(target){
     if(!currentProfile)return;
-    if(target==="myTasks" || target==="tasks") renderTasks();
+    if(target==="myTasks" || target==="tasks"){
+      renderTasks();
+      if($("panel-calendar").classList.contains("active"))renderWorkspaceCalendar();
+    }
     if(target==="allTasks" && currentProfile.role==="admin") renderAssign();
     if(target==="partners"){
       renderPartners();
+      renderDocuments();
       if(currentProfile.role==="admin")populateTaskContextSelectors();
     }
     if(target==="applications" && currentProfile.role==="admin") renderApplications();
     if(target==="documents"){
+      setMoaLoadState("ready");
       renderDocuments();
       if(currentProfile.role==="admin")populateTaskContextSelectors();
       syncTaskDialog();
     }
     if(target==="notifications"){
+      notificationLoadState="ready";
       renderNotifications();
       if(taskDialogView?.mode==="member")renderTaskDialogFeedback(taskDialogView);
     }
@@ -4055,7 +4513,7 @@ window.signInWithGoogle=async()=>{
     const uid=currentUser.uid;
     listenCollection("myTasks","myTasks",query(collection(db,"tasks"),where("assignedTo","==",uid)));
     listenCollection("partners","partners",query(collection(db,"partners"),orderBy("name")));
-    listenCollection("documents","documents",query(collection(db,"documents"),orderBy("createdAt","desc")));
+    listenCollection("documents","documents",collection(db,"documents"));
     listenCollection("notifications","notifications",query(collection(db,"notifications"),where("userId","==",uid),orderBy("createdAt","desc")));
     if(currentProfile.role==="admin"){
       listenCollection("members","members",query(collection(db,"users"),orderBy("email")));
@@ -4064,45 +4522,105 @@ window.signInWithGoogle=async()=>{
     }
   }
 
-  async function enterHomepage(){
+  function enterHomepage(){
+    const user=currentUser;
+    if(!isCurrentSession(user))return;
+    const savedPanel=getSavedDashboardPanel(user.uid);
     document.body.classList.remove("role-admin","role-member");
     document.body.classList.add(currentProfile.role==="admin"?"role-admin":"role-member");
     $("welcomeName").textContent="Welcome back, "+(currentProfile.displayName||currentUser.email.split("@")[0]);
-    $("welcomeSub").textContent=currentProfile.role==="admin"?"The Council's live ledger is open. Manage tasks, members, applications, and MOAs.":"The guild hall is open. Your tasks, MOA references, and notifications are here.";
-    $("landing").classList.add("hidden"); $("homepage").classList.add("active");
-    renderUserHeader(); showPanel("tasks"); window.scrollTo(0,0); startRealtime();
+    $("welcomeSub").textContent=currentProfile.role==="admin"
+      ?"The Council's live ledger is open. Manage tasks, members, applications, and MOAs."
+      :"The guild hall is open. Your tasks, MOA references, and notifications are here.";
+    renderUserHeader();
+    showPanel(savedPanel||"tasks",false);
+    renderProfile();
+    renderPartners();
+    if(savedPanel!=="documents")renderDocuments();
+    if(savedPanel&&savedPanel!=="tasks")renderTasks();
+    if(currentProfile.role==="admin"){
+      renderMembers();
+      renderAssign();
+      renderApplications();
+    }
+    startRealtime();
+    $("homepage").classList.toggle("opened",Boolean(savedPanel));
+    showSessionView("dashboard");
+    window.scrollTo(0,0);
     requestAnimationFrame(()=>{
       const tb=document.querySelector("#homepage .topbar");
       if(tb) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight+"px");
     });
-    await Promise.all([renderProfile(),renderPartners(),renderDocuments(),renderTasks(),renderOverview()]);
-    if(currentProfile.role==="admin") await Promise.all([renderMembers(),renderAssign(),renderApplications()]);
   }
 
-  if(auth){
-    onAuthStateChanged(auth,async user=>{
-      if(!user || (currentUser && currentUser.uid!==user.uid)) leaveHomepage();
-      if(!user)return;
-      try{
-        let profile=await getProfile(user.uid);
-        if(auth.currentUser!==user)return;
-        if(!profile && authFlowBusy) return;
-        if(!profile&&user.email){
-          const roster=await rosterByEmail(user.email);
-          if(roster&&roster.active===true){
-            if(roster.role==="admin"&&!user.emailVerified){
-              await signOut(auth);
-              showToast("Verify the council admin email address or sign in with Google.","error");
-              return;
-            }
-            profile=await createRosterProfile(user,roster);
+  async function restoreAuthSession(user){
+    if(auth.currentUser!==user)return;
+    const attempt=++authRestoreAttempt;
+    const stillRestoring=()=>authRestoreAttempt===attempt&&auth.currentUser===user;
+    if(!user){
+      deferredAuthUser=null;
+      showSessionView("public");
+      clearDashboardSession();
+      return;
+    }
+    // Interactive sign-up and Google sign-in provision their own profiles.
+    if(authFlowBusy){deferredAuthUser=user;return;}
+    if(isCurrentSession(user)&&$("homepage").classList.contains("active"))return;
+    showSessionView("checking");
+    if(currentUser&&currentUser.uid!==user.uid)clearDashboardSession();
+    closeModal("login");
+    closeModal("signup");
+    try{
+      let profile=await getProfile(user.uid);
+      if(!stillRestoring())return;
+      if(!profile&&user.email){
+        const roster=await rosterByEmail(user.email);
+        if(!stillRestoring())return;
+        if(roster?.active===true){
+          if(roster.role==="admin"&&!user.emailVerified){
+            await signOut(auth);
+            showToast("Verify the council admin email address or sign in with Google.","error");
+            return;
           }
-          if(auth.currentUser!==user)return;
+          profile=await createRosterProfile(user,roster);
+          if(!stillRestoring())return;
         }
-        if(!profile || profile.active===false){await signOut(auth);showToast("Your account is not active.","error");return;}
-        currentUser=user;currentProfile=profile;closeModal("login");closeModal("signup");await enterHomepage();
-      }catch(e){console.error(e);showToast("Could not load your profile.","error");}
-    });
+      }
+      if(!profile||profile.active===false){
+        await signOut(auth);
+        showToast("Your account is not active.","error");
+        return;
+      }
+      currentUser=user;
+      currentProfile=profile;
+      enterHomepage();
+    }catch(error){
+      if(!stillRestoring())return;
+      console.error("Could not verify the session",error);
+      showSessionView("error");
+    }
+  }
+  function startAuthentication(){
+    if(!firebaseConfigured){
+      const banner=$("setupBanner");
+      banner.textContent="Firebase is not configured yet. Add your Firebase Web App config to enable secure login, shared data, MOA storage, and email notifications.";
+      banner.classList.add("show");
+      showSessionView("public");
+      return;
+    }
+    try{
+      app=initializeApp(firebaseConfig);
+      auth=getAuth(app);
+      db=getFirestore(app);
+      googleProvider=new GoogleAuthProvider();
+      googleProvider.setCustomParameters({prompt:"select_account"});
+      onAuthStateChanged(auth,restoreAuthSession);
+      $("authRetry").onclick=()=>restoreAuthSession(auth.currentUser);
+    }catch(error){
+      console.error("Could not initialize Firebase",error);
+      showSessionView("error");
+      $("authRetry").onclick=()=>window.location.reload();
+    }
   }
 
   // ---------- Tasks ----------
@@ -4157,11 +4675,16 @@ window.signInWithGoogle=async()=>{
     return descending?b-a:a-b;
   }
   function setTaskListView(view){
-    taskListView=view;
-    for(const button of $("taskListViews").querySelectorAll("button")){
-      const active=button.dataset.taskListView===view;
-      button.classList.toggle("active",active);
-      button.setAttribute("aria-pressed",String(active));
+    taskListView=view==="overdue"?"todo":view;
+    const statusFilter=updateTaskStatusOptions();
+    if(view==="overdue")statusFilter.value="overdue";
+    else if(view==="todo"&&statusFilter.value==="overdue")statusFilter.value="";
+    updateTaskViewButtons();
+  }
+  function updateTaskViewButtons(){
+    const selected=taskListView==="todo"&&$("taskStatusFilter").value==="overdue"?"overdue":taskListView;
+    for(const button of $("panel-tasks").querySelectorAll("[data-task-list-view]")){
+      button.setAttribute("aria-pressed",String(button.dataset.taskListView===selected));
     }
   }
   function taskListGroup(task){
@@ -4190,11 +4713,17 @@ window.signInWithGoogle=async()=>{
     select.innerHTML=markup;
     if(options.some(([value])=>value===selected))select.value=selected;
   }
+  function updateTaskStatusOptions(){
+    const select=$("taskStatusFilter");
+    setTaskFilterOptions(select,"All statuses",taskViewStatuses[taskListView].map(status=>[status,taskStatusLabels[status]]));
+    return select;
+  }
   function renderTasks(){
     if(!isCurrentSession())return;
     const wrap=$("tasksList");
     const count=$("taskResultCount");
-    const statusFilter=$("taskStatusFilter");
+    const statusFilter=updateTaskStatusOptions();
+    updateTaskViewButtons();
     const typeFilter=$("taskTypeFilter");
     const focusedId=wrap.contains(document.activeElement)?document.activeElement.dataset.taskView:null;
     const loading=!Array.isArray(realtime.myTasks)&&!taskListError;
@@ -4211,12 +4740,11 @@ window.signInWithGoogle=async()=>{
     const groups={todo:[],submitted:[],past:[]};
     const today=taskDayStart();
     for(const task of mine)groups[taskListGroup(task)].push(task);
-    $("taskListViews").querySelector('[data-task-list-view="past"]').hidden=!groups.past.length;
+    $("taskPastView").hidden=!groups.past.length;
     if(taskListView==="past"&&!groups.past.length)setTaskListView("todo");
     const tasks=groups[taskListView];
     const types=[...new Set([...TASK_TYPES,...mine.map(taskTypeName)])];
     setTaskFilterOptions(typeFilter,"All types",types.map(type=>[type,type]));
-    setTaskFilterOptions(statusFilter,"All statuses",taskViewStatuses[taskListView].map(status=>[status,taskStatusLabels[status]]));
     const queryText=$("taskSearch").value.trim().toLowerCase();
     const sort=$("taskSort").value;
     const type=typeFilter.value;
@@ -4652,9 +5180,9 @@ window.signInWithGoogle=async()=>{
     renderTasks();
     $("taskSearch").focus();
   });
-  $("taskListViews").addEventListener("click",event=>{
+  $("panel-tasks").addEventListener("click",event=>{
     const button=event.target.closest("[data-task-list-view]");
-    if(!button||button.dataset.taskListView===taskListView)return;
+    if(!button||button.getAttribute("aria-pressed")==="true")return;
     setTaskListView(button.dataset.taskListView);
     renderTasks();
   });
@@ -4818,18 +5346,362 @@ window.signInWithGoogle=async()=>{
   }
 
   // ---------- Overview ----------
-  window.renderOverview=async()=>{await renderTasks();};
   // ---------- Partners ----------
+  let partnerLogoDataUrl="";
+  let partnerDialogView=null;
+
+  function partnerYearsText(value){
+    if(value===null||value===undefined||value==="")return "";
+    const text=String(value).trim();
+    if(!text)return "";
+    const num=Number(text);
+    if(Number.isFinite(num)&&num>=0){
+      return num===1?"1 year":`${num} years`;
+    }
+    return text;
+  }
+  function safePartnerLogoUrl(value){
+    const text=String(value||"").trim();
+    return /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(text)?text:"";
+  }
+  function partnerLogoHTML(partner,extraClass=""){
+    const src=safePartnerLogoUrl(partner?.logoDataUrl);
+    const label=initials(partner?.name,"TSA");
+    const cls=`partner-logo${extraClass?" "+extraClass:""}`;
+    return src
+      ? `<div class="${cls}"><img src="${esc(src)}" alt="${esc(partner?.name||"Partner")} logo"></div>`
+      : `<div class="${cls}" aria-hidden="true"><span>${esc(label)}</span></div>`;
+  }
+  function setPartnerLogoPreview(dataUrl,name=""){
+    partnerLogoDataUrl=safePartnerLogoUrl(dataUrl);
+    const preview=$("partnerLogoPreview"),removeBtn=$("partnerLogoRemove");
+    if(!preview)return;
+    if(partnerLogoDataUrl){
+      preview.innerHTML=`<img src="${esc(partnerLogoDataUrl)}" alt="${esc(name||"Selected")} logo preview">`;
+    }else{
+      preview.innerHTML=`<span>${esc(initials(name,"TSA"))}</span>`;
+    }
+    if(removeBtn)removeBtn.hidden=!partnerLogoDataUrl;
+  }
+  async function resizePartnerLogoFile(file){
+    if(!file)return "";
+    const allowed=["image/png","image/jpeg","image/webp","image/gif"];
+    if(!allowed.includes((file.type||"").toLowerCase())){
+      throw new Error("Choose a PNG, JPG, WEBP, or GIF image for the logo.");
+    }
+    if(file.size>5*1024*1024){
+      throw new Error("Logo image must be 5 MB or smaller.");
+    }
+    const objectUrl=URL.createObjectURL(file);
+    try{
+      const img=await new Promise((resolve,reject)=>{
+        const image=new Image();
+        image.onload=()=>resolve(image);
+        image.onerror=()=>reject(new Error("Could not read that image file."));
+        image.src=objectUrl;
+      });
+      const maxDim=256;
+      const scale=Math.min(1,maxDim/Math.max(img.naturalWidth||1,img.naturalHeight||1));
+      const width=Math.max(1,Math.round((img.naturalWidth||maxDim)*scale));
+      const height=Math.max(1,Math.round((img.naturalHeight||maxDim)*scale));
+      const canvas=document.createElement("canvas");
+      canvas.width=width;
+      canvas.height=height;
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(img,0,0,width,height);
+      let dataUrl=canvas.toDataURL("image/webp",0.86);
+      if(!dataUrl.startsWith("data:image/webp")||dataUrl.length>250000){
+        dataUrl=canvas.toDataURL("image/png");
+      }
+      if(dataUrl.length>250000){
+        dataUrl=canvas.toDataURL("image/jpeg",0.8);
+      }
+      if(dataUrl.length>350000){
+        throw new Error("Logo image is too large even after resizing. Choose a simpler image.");
+      }
+      return dataUrl;
+    }finally{
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+  $("partnerLogoFile")?.addEventListener("change",async event=>{
+    const file=event.target.files?.[0];
+    $("partnerFormMsg").textContent="";
+    if(!file)return;
+    try{
+      const dataUrl=await resizePartnerLogoFile(file);
+      setPartnerLogoPreview(dataUrl,$("partnerName").value.trim());
+    }catch(error){
+      event.target.value="";
+      $("partnerFormMsg").textContent=error.message||"Could not load logo image.";
+    }
+  });
+  $("partnerLogoRemove")?.addEventListener("click",()=>{
+    if($("partnerLogoFile"))$("partnerLogoFile").value="";
+    setPartnerLogoPreview("",$("partnerName").value.trim());
+  });
+  $("partnerName")?.addEventListener("input",()=>{
+    if(!partnerLogoDataUrl)setPartnerLogoPreview("",$("partnerName").value.trim());
+  });
+
+  function resetPartnerForm(){
+    for(const id of ["partnerEditId","partnerName","partnerType","partnerYears","partnerContact","partnerPhone","partnerEmail","partnerFacebook","partnerNotes"]){
+      const el=$(id);
+      if(el)el.value="";
+    }
+    if($("partnerLogoFile"))$("partnerLogoFile").value="";
+    if($("partnerFormMsg"))$("partnerFormMsg").textContent="";
+    if($("partnerFormTitle"))$("partnerFormTitle").textContent="Add Partner";
+    if($("partnerSaveBtn"))$("partnerSaveBtn").textContent="Save Partner";
+    setPartnerLogoPreview("");
+  }
+  window.closePartnerForm=()=>{
+    const form=$("partnerForm");
+    if(form)form.style.display="none";
+    resetPartnerForm();
+  };
+  window.togglePartnerForm=()=>{
+    if(currentProfile?.role!=="admin")return;
+    const form=$("partnerForm");
+    if(!form)return;
+    const isHidden=form.style.display==="none"||!form.style.display;
+    if(isHidden){
+      resetPartnerForm();
+      form.style.display="block";
+      $("partnerName")?.focus({preventScroll:true});
+    }else{
+      closePartnerForm();
+    }
+  };
+
+  function partnerMatchesSearch(partner,q){
+    if(!q)return true;
+    const years=partnerYearsText(partner.yearsPartnered);
+    return [partner.name,partner.partnershipType,partner.contact,partner.phone,partner.email,partner.facebookUrl,years]
+      .some(value=>String(value||"").toLowerCase().includes(q));
+  }
   window.renderPartners=()=>{
     const wrap=$("partnersList"),q=($("partnerSearch")?.value||"").trim().toLowerCase();
-    const list=realtime.partners.filter(p=>!q||(p.name||"").toLowerCase().includes(q)||(p.contact||"").toLowerCase().includes(q)||(p.email||"").toLowerCase().includes(q));
+    const list=realtime.partners.filter(p=>partnerMatchesSearch(p,q));
     $("partnerAdminTools").style.display=currentProfile?.role==="admin"?"block":"none";
     wrap.innerHTML=list.length?list.map(partnerCardHTML).join(""):'<p class="empty-note">No partner organizations match your search.</p>';
+    syncPartnerDialog();
   };
-  function partnerCardHTML(p){return `<div class="partner-card"><h3>${esc(p.name)}</h3><p>${esc(p.contact||"")}${p.contact&&p.email?" · ":""}${esc(p.email||"")}</p>${p.phone?`<p>${esc(p.phone)}</p>`:""}${p.notes?`<p class="partner-notes">${esc(p.notes)}</p>`:""}<div class="partner-actions"><button class="btn btn-ghost btn-sm" onclick="copyPartner('${esc(p.id)}')">Copy Info</button>${currentProfile?.role==="admin"?`<button class="btn btn-ghost btn-sm" onclick="editPartner('${esc(p.id)}')">Edit</button><button class="btn btn-ghost btn-sm" onclick="deletePartner('${esc(p.id)}')">Delete</button>`:""}</div></div>`;}
-  window.copyPartner=async id=>{const p=realtime.partners.find(x=>x.id===id);if(!p)return;try{await navigator.clipboard.writeText([p.name,p.contact,p.email,p.phone,p.notes].filter(Boolean).join("\n"));showToast("Copied to clipboard.");}catch(e){showToast("Could not copy.","error");}};
-  window.editPartner=async id=>{const p=realtime.partners.find(x=>x.id===id);if(!p)return;$("partnerEditId").value=p.id;$("partnerName").value=p.name||"";$("partnerContact").value=p.contact||"";$("partnerEmail").value=p.email||"";$("partnerPhone").value=p.phone||"";$("partnerNotes").value=p.notes||"";$("partnerSaveBtn").textContent="Save Changes";$("partnerForm").style.display="block";};
-  window.savePartnerForm=async()=>{if(currentProfile?.role!=="admin")return;const name=$("partnerName").value.trim();if(!name){$("partnerFormMsg").textContent="Organization name is required.";return;}const id=$("partnerEditId").value;const data={name,contact:$("partnerContact").value.trim(),email:$("partnerEmail").value.trim(),phone:$("partnerPhone").value.trim(),notes:$("partnerNotes").value.trim(),updatedAt:serverTimestamp()};if(id)await updateDoc(doc(db,"partners",id),data);else await addDoc(collection(db,"partners"),{...data,createdAt:serverTimestamp()});["partnerEditId","partnerName","partnerContact","partnerEmail","partnerPhone","partnerNotes"].forEach(i=>$(i).value="");$("partnerForm").style.display="none";showToast("Partner saved.");};
+  function partnerCardHTML(partner){
+    const years=partnerYearsText(partner.yearsPartnered);
+    const meta=[partner.contact,partner.phone||partner.email].filter(Boolean).join(" · ");
+    const typeBadge=partner.partnershipType?`<span class="partner-badge">${esc(partner.partnershipType)}</span>`:"";
+    const yearsBadge=years?`<span class="partner-badge partner-badge-muted">${esc(years)}</span>`:"";
+    return `<article class="partner-card" data-partner-id="${esc(partner.id)}">
+      ${partnerLogoHTML(partner)}
+      <div class="partner-details">
+        <div class="partner-heading-row">
+          <h3>${esc(partner.name)}</h3>
+          ${typeBadge}${yearsBadge}
+        </div>
+        ${meta?`<p>${esc(meta)}</p>`:""}
+      </div>
+      <div class="partner-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-partner-action="view">View</button>
+      </div>
+    </article>`;
+  }
+
+  function closePartnerDialog(){
+    const dialog=$("partnerDialog");
+    if(dialog?.open)dialog.close();
+    partnerDialogView=null;
+  }
+  function renderPartnerDialog(partner){
+    const logoEl=$("partnerDialogLogo");
+    const src=safePartnerLogoUrl(partner.logoDataUrl);
+    if(src){
+      logoEl.innerHTML=`<img src="${esc(src)}" alt="${esc(partner.name||"Partner")} logo">`;
+    }else{
+      logoEl.innerHTML=`<span>${esc(initials(partner.name,"TSA"))}</span>`;
+    }
+    $("partnerDialogHeading").textContent=partner.name||"Partner Organization";
+    const years=partnerYearsText(partner.yearsPartnered);
+    const badges=[];
+    if(partner.partnershipType)badges.push(`<span class="partner-badge">${esc(partner.partnershipType)}</span>`);
+    if(years)badges.push(`<span class="partner-badge partner-badge-muted">${esc(years)} with TSA</span>`);
+    $("partnerDialogBadges").innerHTML=badges.join("");
+
+    const fbUrl=safeTaskLink(partner.facebookUrl);
+    const email=String(partner.email||"").trim();
+    const rows=[
+      ["Kind of partnership",partner.partnershipType||"—"],
+      ["Years partnered with TSA",years||"—"],
+      ["Focal person",partner.contact||"—"],
+      ["Contact number",partner.phone||"—"],
+      ["Email",email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:"—",true],
+      ["Facebook link",fbUrl?`<a href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer">${esc(fbUrl)}</a>`:"—",true]
+    ];
+    $("partnerDialogDetails").innerHTML=rows.map(([label,value,isHtml])=>
+      `<div><dt>${esc(label)}</dt><dd>${isHtml?value:esc(value)}</dd></div>`
+    ).join("");
+
+    const notes=String(partner.notes||"").trim();
+    $("partnerDialogNotes").textContent=notes;
+    $("partnerDialogNotesSection").hidden=!notes;
+    $("partnerDialogMessage").textContent="";
+    const isAdmin=currentProfile?.role==="admin";
+    $("partnerDialogAdminActions").hidden=!isAdmin;
+  }
+  function syncPartnerDialog(){
+    const dialog=$("partnerDialog");
+    if(!dialog?.open||!partnerDialogView)return;
+    const partner=realtime.partners.find(x=>x.id===partnerDialogView.id);
+    if(!partner){
+      closePartnerDialog();
+      return;
+    }
+    renderPartnerDialog(partner);
+  }
+  function openPartnerDialog(id,trigger=null){
+    const partner=realtime.partners.find(x=>x.id===id);
+    const dialog=$("partnerDialog");
+    if(!partner||!dialog)return;
+    partnerDialogView={id,trigger};
+    renderPartnerDialog(partner);
+    if(!dialog.open)dialog.showModal();
+    $("partnerDialogHeading").focus({preventScroll:true});
+  }
+  $("partnerDialog")?.addEventListener("close",()=>{
+    const trigger=partnerDialogView?.trigger;
+    partnerDialogView=null;
+    if(trigger&&document.contains(trigger))trigger.focus({preventScroll:true});
+  });
+  $("partnerDialog")?.addEventListener("click",event=>{
+    if(event.target.closest("[data-partner-close]")){
+      $("partnerDialog").close();
+      return;
+    }
+    const id=partnerDialogView?.id;
+    if(!id||!isCurrentSession())return;
+    if(event.target.closest("#partnerDialogCopyBtn")){
+      void copyPartner(id);
+      return;
+    }
+    if(currentProfile?.role!=="admin")return;
+    if(event.target.closest("#partnerDialogEditBtn")){
+      $("partnerDialog").close();
+      void editPartner(id);
+      return;
+    }
+    if(event.target.closest("#partnerDialogDeleteBtn")){
+      void deletePartner(id);
+    }
+  });
+
+  $("partnersList").addEventListener("click",event=>{
+    const button=event.target.closest("[data-partner-action]");
+    const id=button?.closest("[data-partner-id]")?.dataset.partnerId;
+    if(!id||!isCurrentSession())return;
+    const action=button.dataset.partnerAction;
+    if(action==="view")openPartnerDialog(id,button);
+  });
+
+  window.copyPartner=async id=>{
+    const p=realtime.partners.find(x=>x.id===id);
+    if(!p)return;
+    const years=partnerYearsText(p.yearsPartnered);
+    const lines=[
+      p.name?`Organization: ${p.name}`:"",
+      p.partnershipType?`Partnership: ${p.partnershipType}`:"",
+      years?`Years partnered with TSA: ${years}`:"",
+      p.contact?`Focal person: ${p.contact}`:"",
+      p.phone?`Number: ${p.phone}`:"",
+      p.email?`Email: ${p.email}`:"",
+      p.facebookUrl?`Facebook: ${p.facebookUrl}`:"",
+      p.notes?`Notes: ${p.notes}`:""
+    ].filter(Boolean);
+    try{
+      await navigator.clipboard.writeText(lines.join("\n"));
+      showToast("Copied to clipboard.");
+    }catch(e){
+      showToast("Could not copy.","error");
+    }
+  };
+  window.editPartner=async id=>{
+    if(currentProfile?.role!=="admin")return;
+    const p=realtime.partners.find(x=>x.id===id);
+    if(!p)return;
+    resetPartnerForm();
+    $("partnerEditId").value=p.id;
+    $("partnerName").value=p.name||"";
+    $("partnerType").value=p.partnershipType||"";
+    $("partnerYears").value=p.yearsPartnered!==undefined&&p.yearsPartnered!==null?String(p.yearsPartnered):"";
+    $("partnerContact").value=p.contact||"";
+    $("partnerPhone").value=p.phone||"";
+    $("partnerEmail").value=p.email||"";
+    $("partnerFacebook").value=p.facebookUrl||"";
+    $("partnerNotes").value=p.notes||"";
+    setPartnerLogoPreview(p.logoDataUrl||"",p.name||"");
+    $("partnerFormTitle").textContent="Edit Partner";
+    $("partnerSaveBtn").textContent="Save Changes";
+    $("partnerForm").style.display="block";
+    $("partnerForm").scrollIntoView({behavior:"smooth",block:"start"});
+    $("partnerName")?.focus({preventScroll:true});
+  };
+  window.savePartnerForm=async()=>{
+    if(currentProfile?.role!=="admin")return;
+    const msg=$("partnerFormMsg");
+    msg.textContent="";
+    const name=$("partnerName").value.trim();
+    if(!name){
+      msg.textContent="Organization name is required.";
+      $("partnerName").focus();
+      return;
+    }
+    const yearsRaw=$("partnerYears").value.trim();
+    let yearsPartnered="";
+    if(yearsRaw!==""){
+      const parsed=Number(yearsRaw);
+      if(!Number.isInteger(parsed)||parsed<0||parsed>100){
+        msg.textContent="Enter a whole number of years between 0 and 100, or leave it blank.";
+        $("partnerYears").focus();
+        return;
+      }
+      yearsPartnered=parsed;
+    }
+    const fbRaw=$("partnerFacebook").value.trim();
+    let facebookUrl="";
+    if(fbRaw){
+      facebookUrl=safeTaskLink(fbRaw);
+      if(!facebookUrl){
+        msg.textContent="Enter a valid Facebook link starting with https:// or http://.";
+        $("partnerFacebook").focus();
+        return;
+      }
+    }
+    const id=$("partnerEditId").value;
+    const data={
+      name,
+      partnershipType:$("partnerType").value.trim(),
+      yearsPartnered,
+      contact:$("partnerContact").value.trim(),
+      phone:$("partnerPhone").value.trim(),
+      email:$("partnerEmail").value.trim(),
+      facebookUrl,
+      notes:$("partnerNotes").value.trim(),
+      logoDataUrl:partnerLogoDataUrl||"",
+      updatedAt:serverTimestamp()
+    };
+    const saveBtn=$("partnerSaveBtn");
+    saveBtn.disabled=true;
+    try{
+      if(id)await updateDoc(doc(db,"partners",id),data);
+      else await addDoc(collection(db,"partners"),{...data,createdAt:serverTimestamp()});
+      closePartnerForm();
+      showToast("Partner saved.");
+    }catch(error){
+      console.error("Save partner",error);
+      msg.textContent="Could not save partner. Please try again.";
+    }finally{
+      saveBtn.disabled=false;
+    }
+  };
   async function confirmAdminAction(options){
     const user=currentUser;
     if(!isCurrentSession(user)||currentProfile.role!=="admin")return false;
@@ -4841,7 +5713,11 @@ window.signInWithGoogle=async()=>{
       title:"Remove partner?",description:"This organization will be removed from the Partners list.",
       confirmLabel:"Remove partner",details:[["Organization",partner.name||"Partner organization"]]
     }))return;
-    try{await deleteDoc(doc(db,"partners",id));showToast("Partner removed.");}
+    try{
+      await deleteDoc(doc(db,"partners",id));
+      if(partnerDialogView?.id===id)closePartnerDialog();
+      showToast("Partner removed.");
+    }
     catch(error){console.error("Remove partner",error);showToast("Could not remove the partner.","error");}
   };
 
@@ -5180,7 +6056,8 @@ window.signInWithGoogle=async()=>{
     related.label="Matching event or partnership";
     const other=document.createElement("optgroup");
     other.label="Other reference MOAs";
-    const refs=(realtime.documents||[]).filter(record=>record.type==="reference");
+    const refs=realtime.documents.filter(record=>record.type==="reference")
+      .sort((first,second)=>compareMoaDates(taskDateValue(first.createdAt),taskDateValue(second.createdAt)));
     select.replaceChildren(new Option("No reference MOA",""));
     for(const ref of refs){
       const label=[ref.event,ref.title||ref.fileName||"Untitled MOA"].filter(Boolean).join(" — ");
@@ -5535,45 +6412,276 @@ window.signInWithGoogle=async()=>{
   };
 
   // ---------- MOA documents ----------
-  window.setDocFilter=filter=>{docFilter=filter;document.querySelectorAll("#panel-documents .filter-chip").forEach(x=>x.classList.remove("active"));const id=filter==="all"?"docFilterAll":filter==="reference"?"docFilterReference":"docFilterFinal";$(id)?.classList.add("active");renderDocuments();};
-  window.updateMoaFileLabel=()=>{const f=$("moaFile").files[0];$("moaFileLabel").textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`:"No file selected.";};
-  function renderDocuments(){if(!currentProfile)return;const q=($("docSearch")?.value||"").trim().toLowerCase();let list=realtime.documents.filter(d=>(docFilter==="all"||d.type===docFilter)&&(!q||(d.event||"").toLowerCase().includes(q)||(d.title||"").toLowerCase().includes(q)));$("documentsList").innerHTML=list.length?list.map(documentCardHTML).join(""):'<p class="empty-note">No MOAs match your search.</p>';updateBadge("docBadge",realtime.documents.length);populateMoaSelectors();}
-  function documentCardHTML(d){
-    const type=d.type==="final"?"Final / Approved MOA":"Reference MOA";
-    const id=esc(d.id);
-    return `<article class="document-card">
-      <div class="document-icon" aria-hidden="true">${ic('file',20)}</div>
-      <div class="doc-details">
-        <h3>${esc(d.title||d.fileName||"Untitled MOA")}</h3>
-        <p class="doc-meta">${esc(d.event||"Uncategorized")} · ${type}</p>
-        ${d.fileName?`<p class="doc-filename">${esc(d.fileName)}</p>`:""}
-        ${d.notes?`<p>${esc(d.notes)}</p>`:""}
-      </div>
-      <div class="doc-actions">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="viewMoaDoc('${id}')">View</button>
-        <button type="button" class="btn btn-gold btn-sm" onclick="downloadMoaDoc('${id}')">Download</button>
-        ${currentProfile?.role==="admin"?`<button type="button" class="btn btn-ghost btn-sm" onclick="deleteMoa('${id}')">Delete</button>`:""}
-      </div>
-    </article>`;
+  const moaPageSize=10;
+  const moaDateFormat=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",dateStyle:"medium"});
+  const moaDayFormat=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"});
+  const moaNameCompare=new Intl.Collator("en-PH",{numeric:true,sensitivity:"base"});
+  const moaSortFields={"title-asc":"title","title-desc":"title","event-asc":"event","partner-asc":"partner"};
+  const moaIcons={
+    view:"<path d='M2.1 12.4a1 1 0 0 1 0-.8C4.4 6.8 8 4.5 12 4.5s7.6 2.3 9.9 7.1a1 1 0 0 1 0 .8c-2.3 4.8-5.9 7.1-9.9 7.1s-7.6-2.3-9.9-7.1Z'/><circle cx='12' cy='12' r='3'/>",
+    download:"<path d='M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/>",
+    delete:P.trash
+  };
+  let moaPage=1;
+  let moaType="all";
+  let moaRange={start:"",end:""};
+  let moaLoadState="loading";
+
+  function setMoaLoadState(state){
+    moaLoadState=state;
   }
-  window.uploadMoa=async()=>{
-    if(currentProfile?.role!=="admin")return;
-    const file=$("moaFile").files[0],event=$("moaEvent").value.trim(),title=$("moaTitle").value.trim(),type=$("moaType").value,notes=$("moaNotes").value.trim();
-    if(!file||!event||!title){$("moaMsg").textContent="File, event, and title are required.";return;}
+  function getMoaPartner(record){
+    const partner=record.partnerId?realtime.partners.find(item=>item.id===record.partnerId):null;
+    return [record.partner,record.partnerName,partner?.name]
+      .find(value=>typeof value==="string"&&value.trim())?.trim()||"";
+  }
+  function moaDayKey(time){
+    if(!Number.isFinite(time))return "";
+    const parts=Object.fromEntries(moaDayFormat.formatToParts(time).map(({type,value})=>[type,value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+  function compareMoaDates(first,second,oldest=false){
+    if(!Number.isFinite(first))return Number.isFinite(second)?1:0;
+    if(!Number.isFinite(second))return -1;
+    return oldest?first-second:second-first;
+  }
+  function compareMoaNames(first,second){
+    if(!first)return second?1:0;
+    if(!second)return -1;
+    return moaNameCompare.compare(first,second);
+  }
+  function compareMoaRows(first,second,sort){
+    const field=moaSortFields[sort];
+    const namedOrder=field?compareMoaNames(first[field],second[field]):0;
+    return (sort==="title-desc"?-namedOrder:namedOrder)||
+      compareMoaDates(first.time,second.time,sort==="oldest")||
+      moaNameCompare.compare(first.record.id,second.record.id);
+  }
+  function updateMoaYears(rows){
+    const select=$("docYear");
+    const selected=select.value;
+    const years=[...new Set([selected,...rows.map(row=>row.day.slice(0,4))].filter(Boolean))].sort().reverse();
+    if([...select.options].slice(1).map(option=>option.value).join()===years.join())return;
+    select.replaceChildren(new Option("All Years",""),...years.map(year=>new Option(year,year)));
+    select.value=selected;
+  }
+  function renderDocuments(){
+    if(!currentProfile)return;
+    const query=$("docSearch").value.trim().toLowerCase();
+    const month=$("docMonth").value,year=$("docYear").value,sort=$("docSort").value;
+    const rows=realtime.documents.map(record=>{
+      const time=taskDateValue(record.createdAt);
+      return {
+        record,time,day:moaDayKey(time),
+        title:record.title||record.fileName||"Untitled MOA",
+        event:record.event||"",partner:getMoaPartner(record)
+      };
+    });
+    updateMoaYears(rows);
+    const matching=rows.filter(row=>
+      (moaType==="all"||(row.record.type==="final"?"final":"reference")===moaType)&&
+      (!query||[row.title,row.event,row.partner,row.record.fileName].some(value=>String(value||"").toLowerCase().includes(query)))&&
+      (!year||row.day.startsWith(year+"-"))&&
+      (!month||row.day.slice(5,7)===month)&&
+      (!moaRange.start||row.day>=moaRange.start)&&
+      (!moaRange.end||row.day&&row.day<=moaRange.end)
+    ).sort((first,second)=>compareMoaRows(first,second,sort));
+    const pageCount=Math.max(1,Math.ceil(matching.length/moaPageSize));
+    moaPage=Math.min(moaPage,pageCount);
+    const firstRow=(moaPage-1)*moaPageSize;
+    const pageRows=matching.slice(firstRow,firstRow+moaPageSize);
+    const emptyText={
+      loading:"Loading agreements…",
+      error:"The MOA Library could not be loaded.",
+      ready:rows.length?"No agreements match these filters.":"No agreements have been added yet."
+    }[moaLoadState];
+    $("documentsList").innerHTML=pageRows.length?pageRows.map(moaRowHTML).join(""):
+      `<tr class="moa-empty-row" role="row"><td colspan="5" role="cell">${emptyText}</td></tr>`;
+    $("docPageSummary").textContent=matching.length?
+      `Showing ${firstRow+1}–${firstRow+pageRows.length} of ${matching.length} ${matching.length===1?"agreement":"agreements"}`:
+      moaLoadState==="ready"?"0 agreements":"";
+    renderMoaPages(pageCount);
+    updateBadge("docBadge",realtime.documents.length);
+    populateMoaSelectors();
+  }
+  function moaActionButton(action,title,disabled=false){
+    const label=`${action[0].toUpperCase()+action.slice(1)} ${title}`;
+    return `<button type="button" class="moa-button moa-icon-button" data-moa-action="${action}"
+           aria-label="${esc(label)}" title="${esc(label)}"${disabled?" disabled":""}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${moaIcons[action]}</svg>
+    </button>`;
+  }
+  function moaRowHTML(row){
+    const {record,title,event,partner,day,time}=row;
+    const date=day?`<time datetime="${day}">${moaDateFormat.format(time)}</time>`:"—";
+    return `<tr role="row" data-moa-id="${esc(record.id)}">
+      <th scope="row" role="rowheader" class="moa-document-name">
+        <strong>${esc(title)}</strong>
+        ${record.fileName?`<span class="moa-filename">${esc(record.fileName)}</span>`:""}
+        ${record.notes?`<span class="moa-document-note">${esc(record.notes)}</span>`:""}
+      </th>
+      <td role="cell" data-label="Event">${esc(event||"—")}</td>
+      <td role="cell" data-label="Partner">${esc(partner||"—")}</td>
+      <td role="cell" class="moa-date-cell" data-label="Date Added">${date}</td>
+      <td role="cell" class="moa-actions-cell" data-label="Actions">
+        <div class="moa-row-actions">
+          ${moaActionButton("view",title,!record.downloadUrl)}
+          ${moaActionButton("download",title,!record.downloadUrl)}
+          ${currentProfile.role==="admin"?moaActionButton("delete",title):""}
+        </div>
+      </td>
+    </tr>`;
+  }
+  function renderMoaPages(count){
+    const start=Math.max(1,Math.min(moaPage-2,count-4));
+    const end=Math.min(count,start+4);
+    const numbers=[];
+    for(let page=start;page<=end;page++){
+      numbers.push(`<button type="button" class="moa-button moa-page-number" data-moa-page="${page}" aria-label="Page ${page}"${moaPage===page?' aria-current="page"':""}>${page}</button>`);
+    }
+    $("docPagination").innerHTML=`
+      <button type="button" class="moa-button moa-page-step" data-moa-page="${moaPage-1}" aria-label="Previous page"${moaPage===1?" disabled":""}><span aria-hidden="true">‹</span><span class="moa-page-text">Previous</span></button>
+      ${numbers.join("")}
+      <button type="button" class="moa-button moa-page-step" data-moa-page="${moaPage+1}" aria-label="Next page"${moaPage===count?" disabled":""}><span class="moa-page-text">Next</span><span aria-hidden="true">›</span></button>`;
+  }
+
+  function applyMoaFilters(){
+    moaPage=1;
+    renderDocuments();
+  }
+  function setMoaType(type){
+    moaType=type;
+    $("docTypeFilters").querySelectorAll("[data-moa-type]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(button.dataset.moaType===type));
+    });
+  }
+  function closeMoaRange(focus=false){
+    const picker=$("docDateRange");
+    picker.open=false;
+    $("docStartDate").value=moaRange.start;
+    $("docEndDate").value=moaRange.end;
+    $("docRangeError").hidden=true;
+    if(focus)picker.querySelector("summary").focus();
+  }
+  function applyMoaRange(start,end){
+    if(start&&end&&end<start){
+      $("docRangeError").textContent="Choose an end date on or after the start date.";
+      $("docRangeError").hidden=false;
+      return;
+    }
+    moaRange={start,end};
+    const format=day=>moaDateFormat.format(new Date(day+"T00:00:00Z"));
+    $("moaRangeDisplay").textContent=start&&end?`${format(start)} – ${format(end)}`:
+      start?`From ${format(start)}`:end?`Through ${format(end)}`:"Any Date";
+    closeMoaRange(true);
+    applyMoaFilters();
+  }
+  function resetMoaFilters(){
+    $("moaFilters").reset();
+    moaRange={start:"",end:""};
+    $("moaRangeDisplay").textContent="Any Date";
+    closeMoaRange();
+    setMoaType("all");
+  }
+  function resetMoaLibrary(){
+    moaLoadState="loading";
+    moaPage=1;
+    $("docYear").replaceChildren(new Option("All Years",""));
+    resetMoaFilters();
+    $("moaUploadDetails").open=false;
+    $("moaUploadForm").reset();
+    $("moaUploadSubmit").disabled=false;
+    $("moaMsg").textContent="";
+    $("moaProgress").style.width="0";
+    updateBadge("docBadge",0);
+  }
+  $("docSearch").addEventListener("input",applyMoaFilters);
+  for(const id of ["docSort","docYear","docMonth"])$(id).addEventListener("change",applyMoaFilters);
+  $("docClearFilters").addEventListener("click",()=>{
+    resetMoaFilters();
+    applyMoaFilters();
+  });
+  $("moaFilters").addEventListener("submit",event=>{
+    event.preventDefault();
+    if($("docDateRange").open)applyMoaRange($("docStartDate").value,$("docEndDate").value);
+  });
+  $("docApplyRange").addEventListener("click",()=>applyMoaRange($("docStartDate").value,$("docEndDate").value));
+  $("docClearRange").addEventListener("click",()=>applyMoaRange("",""));
+  $("docDateRange").addEventListener("toggle",()=>{
+    if(!$("docDateRange").open)closeMoaRange();
+  });
+  $("docDateRange").addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&$("docDateRange").open)closeMoaRange(true);
+  });
+  document.addEventListener("click",event=>{
+    const picker=$("docDateRange");
+    if(picker.open&&!picker.contains(event.target))closeMoaRange();
+  });
+  $("docTypeFilters").addEventListener("click",event=>{
+    const type=event.target.closest("[data-moa-type]")?.dataset.moaType;
+    if(!type)return;
+    setMoaType(type);
+    applyMoaFilters();
+  });
+  $("docPagination").addEventListener("click",event=>{
+    const button=event.target.closest("[data-moa-page]");
+    if(!button||button.disabled)return;
+    moaPage=Number(button.dataset.moaPage);
+    renderDocuments();
+    $("docPagination").querySelector('[aria-current="page"]')?.focus({preventScroll:true});
+  });
+  $("documentsList").addEventListener("click",event=>{
+    const button=event.target.closest("[data-moa-action]");
+    if(!button||button.disabled||!isCurrentSession())return;
+    const id=button.closest("[data-moa-id]").dataset.moaId;
+    const action=button.dataset.moaAction;
+    if(action==="view")viewMoaDoc(id);
+    if(action==="download")downloadMoaDoc(id);
+    if(action==="delete")deleteMoa(id);
+  });
+
+  $("moaUploadForm").addEventListener("submit",async submit=>{
+    submit.preventDefault();
+    const user=currentUser;
+    const button=$("moaUploadSubmit");
+    if(!isCurrentSession(user)||currentProfile.role!=="admin"||button.disabled)return;
+    const file=$("moaFile").files[0];
+    const event=$("moaEvent").value.trim(),title=$("moaTitle").value.trim();
+    const type=$("moaType").value,notes=$("moaNotes").value.trim(),partner=$("moaPartner").value.trim();
+    const message=$("moaMsg"),progress=$("moaProgress");
+    if(!file||!event||!title){message.textContent="File, event, and title are required.";return;}
     // Files are embedded as base64 directly in the Firestore document (no paid
     // Cloud Storage needed). Firestore caps documents at 1MiB total, and base64
     // inflates size by ~33%, so raw files are capped well under that ceiling.
-    if(file.size>700*1024){$("moaMsg").textContent="Please keep MOA files under 700KB (no paid storage plan is used, so files are stored inline).";return;}
-    $("moaMsg").textContent="Uploading…";$("moaProgress").style.width="40%";
+    if(file.size>700*1024){message.textContent="Choose a file up to 700 KB.";return;}
+    button.disabled=true;
+    message.textContent="Uploading…";
+    progress.style.width="40%";
     try{
       const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error||new Error("Could not read file."));r.readAsDataURL(file);});
-      $("moaProgress").style.width="80%";
-      await addDoc(collection(db,"documents"),{title,event,type,notes,fileName:file.name,downloadUrl:dataUrl,size:file.size,contentType:file.type||"",uploadedBy:currentUser.uid,createdAt:serverTimestamp()});
-      $("moaFile").value="";$("moaFileLabel").textContent="No file selected.";$("moaEvent").value="";$("moaTitle").value="";$("moaNotes").value="";$("moaProgress").style.width="0";$("moaMsg").textContent="Uploaded.";showToast("MOA added to the library.");
+      if(!isCurrentSession(user)||currentProfile.role!=="admin")return;
+      progress.style.width="80%";
+      await addDoc(collection(db,"documents"),{
+        title,event,type,notes,...(partner?{partner}:{}),
+        fileName:file.name,downloadUrl:dataUrl,size:file.size,contentType:file.type||"",
+        uploadedBy:user.uid,createdAt:serverTimestamp()
+      });
+      if(!isCurrentSession(user))return;
+      $("moaUploadForm").reset();
+      message.textContent="Uploaded.";
+      showToast("MOA added to the library.");
     }catch(err){
-      $("moaMsg").textContent=err.message||"Upload failed.";$("moaProgress").style.width="0";showToast("Upload failed.","error");
+      if(!isCurrentSession(user))return;
+      console.error("MOA upload",err);
+      message.textContent="Upload failed. Try again.";
+      showToast("Upload failed.","error");
+    }finally{
+      if(isCurrentSession(user)){
+        progress.style.width="0";
+        button.disabled=false;
+      }
     }
-  };
+  });
   window.deleteMoa=async(id)=>{
     const record=realtime.documents.find(item=>item.id===id);
     if(!record||!await confirmAdminAction({
@@ -5585,31 +6693,71 @@ window.signInWithGoogle=async()=>{
   };
 
   // ---------- Notifications ----------
+  const NOTIFICATIONS_PER_PAGE=30;
+  const NOTIFICATION_WRITE_CONCURRENCY=20;
+  let notificationLimit=NOTIFICATIONS_PER_PAGE;
+  let notificationLoadState="loading";
+  let markingNotifications=false;
+
   function updateBadge(id,n){const b=$(id);if(!b)return;b.textContent=n;b.style.display=n?"inline-block":"none";}
-  function updateNotifBadge(){const n=realtime.notifications.filter(x=>!x.read).length;updateBadge("notifCount",n);document.querySelector(".notif-btn")?.classList.toggle("has-unread",n>0);}
+  function updateNotifBadge(count){
+    updateBadge("notifCount",count);
+    $("notificationToggle").classList.toggle("has-unread",count>0);
+    $("notificationToggle").setAttribute("aria-label",count?`Notifications, ${count} unread`:"Notifications");
+  }
   function resetNotifications(){
     realtime.notifications=[];
+    notificationLimit=NOTIFICATIONS_PER_PAGE;
+    notificationLoadState="loading";
+    markingNotifications=false;
     closeNotifications();
-    $("notificationPanel").replaceChildren();
-    updateNotifBadge();
+    $("notificationHistory").replaceChildren();
+    updateNotifBadge(0);
+  }
+  function notificationRow(notification){
+    const status=notification.read?"Read":"Unread";
+    return `<button type="button" class="notification-item${notification.read?"":" unread"}" data-notification-id="${esc(notification.id)}">
+      <span class="notification-title"><strong>${esc(notification.title)}</strong><span class="notification-status">${status}</span></span>
+      <span>${esc(notification.body)}</span><time>${esc(fmtTs(notification.createdAt))}</time>
+    </button>`;
   }
   function renderNotifications(){
     if(!isCurrentSession())return;
+    const notifications=realtime.notifications;
+    const unreadCount=notifications.filter(notification=>!notification.read).length;
+    updateNotifBadge(unreadCount);
     const panel=$("notificationPanel");
-    const unread=realtime.notifications.filter(n=>!n.read).slice(0,30);
-    const focused=panel.contains(document.activeElement)?document.activeElement:null;
-    panel.innerHTML=`<div class="notification-head">
-      <strong tabindex="-1">Notifications</strong>
-      ${unread.length?'<button type="button" class="btn btn-ghost btn-sm" data-notification-all>Mark all read</button>':""}
-    </div>${unread.length?unread.map(n=>`<button type="button" class="notification-item" data-notification-id="${esc(n.id)}">
-      <strong>${esc(n.title)}</strong><span>${esc(n.body)}</span><time>${esc(fmtTs(n.createdAt))}</time>
-    </button>`).join(""):'<p class="empty-note" style="padding:1.2rem 1.1rem;">All caught up — no new notifications.</p>'}`;
-    if(focused&&panel.classList.contains("open")){
-      const replacement=focused.hasAttribute("data-notification-all")?panel.querySelector("[data-notification-all]"):
-        [...panel.querySelectorAll("[data-notification-id]")].find(button=>button.dataset.notificationId===focused.dataset.notificationId);
-      (replacement||panel.querySelector(".notification-item, .notification-head strong"))?.focus({preventScroll:true});
+    if(!panel.classList.contains("open"))return;
+    const history=$("notificationHistory");
+    const markAll=$("markAllNotificationsButton");
+    const focused=document.activeElement;
+    const focusedRow=history.contains(focused)?focused.dataset.notificationId:null;
+    const focusedMore=history.contains(focused)&&focused.hasAttribute("data-notification-more");
+    const focusedBulk=focused===markAll;
+    const scroll=panel.scrollTop;
+
+    markAll.disabled=markingNotifications||unreadCount===0;
+    markAll.textContent=markingNotifications?"Marking as read…":"Mark all as read";
+    const empty=notificationLoadState==="loading"?"Loading notifications…":
+      notificationLoadState==="error"?"Could not load notifications.":"No notifications yet.";
+    const rows=notifications.slice(0,notificationLimit).map(notificationRow).join("");
+    const older=notifications.length>notificationLimit
+      ?'<div class="notification-more"><button type="button" class="btn btn-ghost btn-sm" data-notification-more>Show older notifications</button></div>':"";
+    history.innerHTML=rows?rows+older:`<p class="empty-note notification-empty" role="status">${empty}</p>`;
+    panel.scrollTop=scroll;
+
+    if(focusedRow||focusedMore||(focusedBulk&&markAll.disabled)){
+      const replacement=focusedRow
+        ?[...history.querySelectorAll("[data-notification-id]")].find(button=>button.dataset.notificationId===focusedRow)
+        :focusedMore?history.querySelector("[data-notification-more]"):null;
+      (replacement||$("notificationHeading")).focus({preventScroll:true});
     }
-    updateNotifBadge();
+  }
+  function showOlderNotifications(){
+    const previousLimit=notificationLimit;
+    notificationLimit+=NOTIFICATIONS_PER_PAGE;
+    renderNotifications();
+    $("notificationHistory").querySelectorAll(".notification-item")[previousLimit]?.focus();
   }
   function openNotificationTask(notification){
     if(!notification.taskId)return;
@@ -5627,22 +6775,41 @@ window.signInWithGoogle=async()=>{
     if(!notification)return;
     closeNotifications(true);
     openNotificationTask(notification);
+    if(notification.read)return;
     try{await updateDoc(doc(db,"notifications",id),{read:true});}
     catch(error){if(isCurrentSession(user))showToast("Could not mark the notification as read.","error");}
   }
   async function markAllNotifications(){
     const user=currentUser;
-    if(!isCurrentSession(user))return;
+    if(!isCurrentSession(user)||markingNotifications)return;
     const unread=realtime.notifications.filter(n=>!n.read);
+    if(!unread.length)return;
+    markingNotifications=true;
+    renderNotifications();
+    let failed=false;
     try{
-      await Promise.all(unread.map(n=>updateDoc(doc(db,"notifications",n.id),{read:true})));
-      if(isCurrentSession(user))showToast("Notifications marked as read.");
-    }catch(error){if(isCurrentSession(user))showToast("Could not mark all notifications as read.","error");}
+      for(let offset=0;offset<unread.length;offset+=NOTIFICATION_WRITE_CONCURRENCY){
+        if(!isCurrentSession(user))return;
+        const group=unread.slice(offset,offset+NOTIFICATION_WRITE_CONCURRENCY);
+        const results=await Promise.allSettled(group.map(n=>updateDoc(doc(db,"notifications",n.id),{read:true})));
+        failed=failed||results.some(result=>result.status==="rejected");
+      }
+      if(isCurrentSession(user)){
+        if(failed)showToast("Some notifications could not be marked as read. Try again.","error");
+        else showToast("Notifications marked as read.");
+      }
+    }finally{
+      if(isCurrentSession(user)){
+        markingNotifications=false;
+        renderNotifications();
+      }
+    }
   }
   $("notificationPanel").addEventListener("click",event=>{
     const button=event.target.closest("button");
     if(!button)return;
     if(button.hasAttribute("data-notification-all"))void markAllNotifications();
+    else if(button.hasAttribute("data-notification-more"))showOlderNotifications();
     else if(button.dataset.notificationId)void markNotification(button.dataset.notificationId);
   });
 
@@ -5855,7 +7022,6 @@ window.signInWithGoogle=async()=>{
     let reduceMotion=false;
     try{ reduceMotion=!!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
     if(reduceMotion) return;
-    const heroText=document.querySelector(".cmd-hero-text");
     const scroller=window;
     let raf=0;
     function apply(){
@@ -5864,11 +7030,6 @@ window.signInWithGoogle=async()=>{
       const pct=Math.max(0, Math.min(100, 8+(sy*0.04)));
       document.documentElement.style.setProperty("--homepage-scroll-y", pct+"%");
       document.documentElement.style.setProperty("--homepage-scroll-y-px", (sy*0.35)+"px");
-      if(heroText){
-        const fade=Math.max(0.4, 1-sy*0.006);
-        heroText.style.opacity=String(fade);
-        heroText.style.transform=`translateY(${-Math.min(sy*0.15,18)}px)`;
-      }
     }
     scroller.addEventListener("scroll",()=>{ if(!raf) raf=requestAnimationFrame(apply); },{passive:true});
     apply();
@@ -6321,6 +7482,7 @@ window.signInWithGoogle=async()=>{
     }catch(_){}
   })();
 
+  startAuthentication();
   </script>
 
 <!-- ============ SCROLL-EXPAND HERO ENGINE ============
@@ -6840,8 +8002,7 @@ void main() {
   if(standalone||!window.matchMedia('(max-width: 900px)').matches) return;
   var pill=document.getElementById('installPill'),txt=document.getElementById('installTxt'),
       go=document.getElementById('installGo'),x=document.getElementById('installX'),dp=null;
-  function show(t,b){txt.textContent=t;go.textContent=b;var hp=document.getElementById('homepage');
-    pill.style.bottom=(hp&&hp.classList.contains('active')?'92px':'18px');pill.hidden=false;}
+  function show(t,b){txt.textContent=t;go.textContent=b;pill.hidden=false;}
   function hide(remember){pill.hidden=true;if(remember){try{localStorage.setItem(KEY,'1');}catch(e){}}}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show('Install the app on your phone','Install');});
   if(/iphone|ipad|ipod/i.test(navigator.userAgent)) setTimeout(function(){show('To install: tap Share, then Add to Home Screen','OK');},3000);
@@ -6849,36 +8010,6 @@ void main() {
   x.onclick=function(){hide(true);};
   window.addEventListener('appinstalled',function(){hide(true);});
 })();
-</script>
-<script>
-/* Phone bottom bar: arrows live INSIDE the bar (pinned to its left/right edge) so they can never drift away from it. */
-(function(){try{
-  var hp=document.getElementById('homepage'),tabs=document.getElementById('dashTabs'); if(!hp||!tabs) return;
-  function mk(cls,label,ch){var b=document.createElement('button');b.type='button';b.className='nav-arrow '+cls;b.setAttribute('aria-label',label);b.textContent=ch;b.hidden=true;return b;}
-  var prev=mk('prev','Scroll tabs left','\u2039'), next=mk('next','Scroll tabs right','\u203A');
-  tabs.insertBefore(prev,tabs.firstChild); tabs.appendChild(next);
-  function setHidden(el,v){ if(el.hidden!==v) el.hidden=v; }
-  function upd(){var max=tabs.scrollWidth-tabs.clientWidth; setHidden(prev,!(tabs.scrollLeft>6)); setHidden(next,!(tabs.scrollLeft<max-6));}
-  prev.onclick=function(){tabs.scrollBy({left:-tabs.clientWidth*0.6,behavior:'smooth'});};
-  next.onclick=function(){tabs.scrollBy({left:tabs.clientWidth*0.6,behavior:'smooth'});};
-  tabs.addEventListener('scroll',upd,{passive:true});
-  window.addEventListener('resize',upd);
-  tabs.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab-btn');
-    if(b) setTimeout(function(){tabs.scrollTo({left:b.offsetLeft-(tabs.clientWidth-b.offsetWidth)/2,behavior:'smooth'});},30);});
-  new MutationObserver(function(){setTimeout(upd,50);}).observe(hp,{attributes:true,attributeFilter:['class']});
-  upd(); setInterval(upd,800);
-}catch(e){}})();
-</script>
-<script>
-/* Show the welcome banner only until the person opens a feature; reset it on log out. */
-(function(){try{
-  var hp=document.getElementById('homepage'),tabs=document.getElementById('dashTabs'); if(!hp||!tabs) return;
-  tabs.addEventListener('click',function(e){
-    if(e.target.closest&&e.target.closest('.tab-btn[data-tab]')){hp.classList.add('opened');window.scrollTo(0,0);var dc=hp.querySelector('.dash-content');if(dc)dc.scrollTop=0;}
-  });
-  new MutationObserver(function(){ if(!hp.classList.contains('active') && hp.classList.contains('opened')) hp.classList.remove('opened'); })
-    .observe(hp,{attributes:true,attributeFilter:['class']});
-}catch(e){}})();
 </script>
 </body>
 </html>
